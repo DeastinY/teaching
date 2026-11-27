@@ -1,0 +1,31 @@
+<section id="branch-practice" class="content" data-transition="fade">
+<h2>Branching: The Commands</h2>
+<div class="rowt">
+<div class="col grow">
+<h3>Start one and work on it</h3>
+<div class="term">
+<p class="cmt"># create the branch and move onto it</p>
+<p class="cmd">git switch -c robust-errors</p>
+<p class="cmt sp"># edit, add and commit exactly as before</p>
+<p class="cmd">git commit -m "Use cluster-robust SE"</p>
+</div>
+</div>
+<div class="col grow">
+<h3>Bring it back</h3>
+<div class="term">
+<p class="cmt"># merge it into the main line</p>
+<p class="cmd">git switch main</p>
+<p class="cmd">git merge robust-errors</p>
+<p class="cmt sp"># the branch has served its purpose</p>
+<p class="cmd">git branch -d robust-errors</p>
+</div>
+</div>
+</div>
+<div class="panel">
+<p class="ttl">If a tutorial tells you something different</p>
+<p class="body"><span class="lit">git switch</span> arrived in Git 2.23. Older material uses <span class="lit">git checkout -b</span> and <span class="lit">git checkout main</span>; both still work and do the same thing here. Switch is worth learning because checkout also does several unrelated jobs.</p>
+</div>
+<p class="foot">PART 2 · BRANCHING &amp; COLLABORATION · 60 MIN</p>
+<p class="pageno"></p>
+<aside>About 4 minutes. Demonstrate this rather than reading it, and name the branch after what you are trying, not after yourself — robust-errors tells a collaborator something, richard-branch-2 does not. The deletion at the end surprises people who expect it to destroy work; explain that once the branch is merged, its commits live in main and the branch name was only a label. If someone asks about rebase, note that it exists, that it rewrites history to produce a straight line, and that it is not worth learning until merging feels routine.</aside>
+</section>

@@ -1,0 +1,42 @@
+<section id="undo" class="content" data-transition="fade">
+<div class="col">
+<h2>Undoing Things</h2>
+<p class="lead">Three ways back, depending on how far you need to go.</p>
+</div>
+<div class="row">
+<div class="card">
+<h3>Discard a change</h3>
+<p class="body">Throws away uncommitted edits to a file.</p>
+<div class="grow"></div>
+<div class="code">
+<p class="ln">git restore analysis.py</p>
+<p class="dim">git restore .</p>
+</div>
+</div>
+<div class="card">
+<h3>Undo a commit</h3>
+<p class="body">Adds a new commit that reverses an old one.</p>
+<div class="grow"></div>
+<div class="code">
+<p class="ln">git revert a1f03c7</p>
+<p class="dim">git log --oneline</p>
+</div>
+</div>
+<div class="card">
+<h3>Set work aside</h3>
+<p class="body">Shelves unfinished work so you can switch branches.</p>
+<div class="grow"></div>
+<div class="code">
+<p class="ln">git stash</p>
+<p class="dim">git stash pop</p>
+</div>
+</div>
+</div>
+<div class="panel">
+<p class="ttl">The one to be careful with</p>
+<p class="body">Use revert on anything already pushed. Keep <span class="lit">reset --hard</span> for unpushed work that is yours alone.</p>
+</div>
+<p class="foot">PART 2 · BRANCHING &amp; COLLABORATION · 60 MIN</p>
+<p class="pageno"></p>
+<aside>About 4 minutes, and it answers the question everyone is already holding: what happens when I break something. The distinction that matters is the middle card. Revert does not delete the bad commit; it adds a new one that undoes its changes, so the history grows rather than shrinks and nobody else's clone breaks. That is why it is the safe choice for anything already pushed, and why reset --hard is not. Say plainly that restore is the one with no undo of its own — those edits were never in Git, so Git cannot give them back. Stash is the gentlest of the three: nothing is lost, it is just set down somewhere. Mention git stash list, because a stash left for a week is effectively forgotten, and it shows up in neither status nor log.</aside>
+</section>

@@ -1,0 +1,31 @@
+<section id="setup" class="content" data-transition="fade">
+<h2>Install and Configure</h2>
+<div class="rowt">
+<div class="col grow">
+<h3>Install, once per machine</h3>
+<div class="term">
+<p class="cmt"># Linux</p>
+<p class="cmd">sudo apt install git</p>
+<p class="cmt sp"># macOS</p>
+<p class="cmd">brew install git</p>
+<p class="cmt sp"># Windows</p>
+<p class="cmd">winget install Git.Git</p>
+</div>
+</div>
+<div class="col grow">
+<h3>Configure, once per machine</h3>
+<div class="term">
+<p class="cmd">git config --global user.name "Your Name"</p>
+<p class="cmd sp">git config --global user.email "you@example.org"</p>
+<p class="cmd sp">git config --global init.defaultBranch main</p>
+</div>
+</div>
+</div>
+<div class="panel">
+<p class="ttl">Prefer buttons to commands?</p>
+<p class="body">GitHub Desktop, or the Git panel built into VS Code, covers everything in this workshop. The commands are on the slides because they are identical on every machine, in every tutorial, and over SSH on a cluster.</p>
+</div>
+<p class="foot">PART 1 · THE CORE · 30 MIN</p>
+<p class="pageno"></p>
+<aside>About 3 minutes. If this is a hands-on session, stop here and make sure everyone actually has Git before you move on — the rest of Part 1 is useless to someone still installing. The name and email go into every commit you ever make, so set them before the first commit rather than fixing them afterwards. The default-branch setting is the one people miss: without it, older Git versions still create a branch called master, and every tutorial they read will say main.</aside>
+</section>

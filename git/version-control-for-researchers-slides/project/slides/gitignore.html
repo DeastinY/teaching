@@ -1,0 +1,42 @@
+<section id="gitignore" class="content" data-transition="fade">
+<div class="col">
+<h2>Keeping Data Out of the Repository</h2>
+<p class="lead">Git is built for text you write, not for the files your pipeline produces. A <span class="lit">.gitignore</span> draws that line.</p>
+</div>
+<div class="rowt">
+<div class="col grow">
+<div class="code">
+<p class="mk"># too big, and not ours to redistribute</p>
+<p class="ln">data/</p>
+<p class="ln">*.h5</p>
+<p class="ln">*.nii.gz</p>
+<p class="mk"># notebook and interpreter noise</p>
+<p class="ln">.ipynb_checkpoints/</p>
+<p class="ln">__pycache__/</p>
+<p class="mk"># never, on any host</p>
+<p class="ln">.env</p>
+</div>
+</div>
+<div class="col grow">
+<div class="col">
+<p class="subttl">Write it before the first commit</p>
+<p class="small">A 2 GB file that reaches the history is in every clone forever. Taking it out means rewriting history for everyone.</p>
+</div>
+<div class="col">
+<p class="subttl">The data lives somewhere else</p>
+<p class="small">An archive, an institutional store, or a tool like DVC. The repository records which dataset, not the dataset.</p>
+</div>
+<div class="col">
+<p class="subttl">A pushed secret is a leaked secret</p>
+<p class="small">Keys in public repositories are scraped within minutes. Deleting the commit is not enough — rotate the key.</p>
+</div>
+<div class="col">
+<p class="subttl">If you genuinely must keep a big file</p>
+<p class="small"><span class="lit">git lfs track</span> commits a pointer, not the bytes. <span class="lit">nbstripout</span> keeps notebook diffs readable.</p>
+</div>
+</div>
+</div>
+<p class="foot">PART 3 · RESEARCH PRACTICE · 90 MIN</p>
+<p class="pageno"></p>
+<aside>About 5 minutes. The first point is the one to labour, because it is the only mistake on this slide that is genuinely hard to undo — everything else is a bad habit, this one is a permanent property of the repository. If someone asks how to remove a large file after the fact, name git filter-repo and say honestly that it rewrites every commit hash and requires everyone to re-clone. The secrets point deserves a beat of silence: people assume a deleted commit is a deleted secret, and it is not. The last point is worth a minute of its own in any room doing data analysis: an unstripped notebook makes every commit look enormous and every diff unreadable, and people conclude Git does not work for their field. The setup is one command each — git lfs track "*.h5" and nbstripout --install — and the honest default for most datasets is still that they do not belong in Git at all.</aside>
+</section>

@@ -1,0 +1,29 @@
+<section id="remotes" class="content" data-transition="fade">
+<h2>Remotes: Push, Pull, Clone</h2>
+<div class="term">
+<p class="cmt"># once per repository: point it at a server</p>
+<p class="cmd"><span class="pr">$</span> git remote add origin git@git.rwth-aachen.de:you/sleep-staging.git</p>
+<p class="cmd"><span class="pr">$</span> git push -u origin main</p>
+</div>
+<div class="row">
+<div class="card">
+<h3>push</h3>
+<div class="code"><p class="ln">git push</p></div>
+<p class="body">Sends your commits up. The server now holds everything your machine does.</p>
+</div>
+<div class="card">
+<h3>pull</h3>
+<div class="code"><p class="ln">git pull</p></div>
+<p class="body">Fetches what others pushed and merges it into your branch. This is where conflicts come from.</p>
+</div>
+<div class="card">
+<h3>clone</h3>
+<div class="code"><p class="ln">git clone &lt;url&gt;</p></div>
+<p class="body">Copies a whole repository, history and all, onto a new machine or a cluster.</p>
+</div>
+</div>
+<p class="hint"><span class="lit">origin</span> is only a conventional nickname for your main remote. Nothing in Git treats the word specially.</p>
+<p class="foot">PART 2 · BRANCHING &amp; COLLABORATION · 60 MIN</p>
+<p class="pageno"></p>
+<aside>About 4 minutes. The distinction worth drilling is that your local repository is already complete — the remote is a peer, not a master copy. That is what distinguishes Git from Subversion and it is why you can work on a plane. Mention SSH keys here in one sentence and point forward to the last slide of Part 3: people who type a password on every push give up within a week. If the room is at RWTH, use the institutional GitLab host in the example rather than GitHub, because that is the one they can sign into today.</aside>
+</section>

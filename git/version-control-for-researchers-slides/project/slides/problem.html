@@ -1,0 +1,32 @@
+<section id="problem" class="content" data-transition="fade">
+<h2>Why Version Control</h2>
+<div class="rowt">
+<div class="col grow">
+<h3>Without it</h3>
+<div class="term">
+<p class="cmd"><span class="pr">$</span> ls</p>
+<p class="out">analysis.py</p>
+<p class="out">analysis_v2.py</p>
+<p class="out">analysis_v2_fixed.py</p>
+<p class="out">analysis_FINAL.py</p>
+<p class="out">analysis_FINAL_jk.py</p>
+<p class="out">analysis_FINAL_use_this.py</p>
+</div>
+</div>
+<div class="col grow">
+<h3>With it</h3>
+<div class="term">
+<p class="cmd"><span class="pr">$</span> git log --oneline</p>
+<p class="out">a3f1c09 Use robust SE in table 2</p>
+<p class="out">7b2e4d1 Drop subjects missing covariates</p>
+<p class="out">0c91f3a Raise detection threshold to 0.8</p>
+<p class="out">e45a8b2 Add bootstrap confidence intervals</p>
+<p class="out">1f03c7d Initial analysis</p>
+</div>
+</div>
+</div>
+<p class="lead">Same project, same work. Only one of them can tell you what changed, when it changed, and why.</p>
+<p class="foot">PART 1 · THE CORE · 30 MIN</p>
+<p class="pageno"></p>
+<aside>About 3 minutes. Everyone recognises the left-hand column, so let the laugh happen and then land the point: the filenames are an attempt at version control, just a bad one. They record order but not reason. The right-hand column is the same six states of the file, except each one carries a sentence explaining itself. That sentence is the whole value proposition — not the backup, not the branching. If someone asks about Dropbox or OneDrive history, the answer is that they version files; Git versions a project, and lets you write down why.</aside>
+</section>

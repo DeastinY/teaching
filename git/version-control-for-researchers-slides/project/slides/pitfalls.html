@@ -1,0 +1,35 @@
+<section id="pitfalls" class="content" data-transition="fade">
+<h2>Common Pitfalls</h2>
+<div class="row fragment">
+<div class="card">
+<h3>Large files</h3>
+<p class="body">A dataset committed by accident stays in the history permanently. Write .gitignore early.</p>
+</div>
+<div class="card">
+<h3>Committed secrets</h3>
+<p class="body">Keys pushed to a public repository are compromised. Rotate the credential, do not just delete it.</p>
+</div>
+<div class="card">
+<h3>Force-pushing</h3>
+<p class="body">Rewrites history for everyone else on the branch. Never on main; prefer --force-with-lease.</p>
+</div>
+</div>
+<div class="row fragment">
+<div class="card">
+<h3>Living on main</h3>
+<p class="body">One half-finished commit blocks everyone, you included. Branch even when working alone.</p>
+</div>
+<div class="card">
+<h3>Detached HEAD</h3>
+<p class="body">You checked out a commit, not a branch, so new commits belong to nothing. Fix: git switch main.</p>
+</div>
+<div class="card">
+<h3>Line-ending churn</h3>
+<p class="body">Windows and Linux collaborators can turn every line into a change. A .gitattributes settles it.</p>
+</div>
+</div>
+<p class="hint">Only the first two are hard to undo. The rest are habits, cheap to change once they have a name.</p>
+<p class="foot">PART 3 · RESEARCH PRACTICE · 90 MIN</p>
+<p class="pageno"></p>
+<aside>About 4 minutes, two clicks. Do not read all six — ask which ones the room has already hit, and spend the time there. Detached HEAD is worth a demonstration if anyone looks blank, because the warning message Git prints is long, alarming, and badly written, and people freeze when they see it. The closing line matters: the point of the slide is not to frighten people but to give each failure a name, so they can search for it when it happens at eleven at night.</aside>
+</section>

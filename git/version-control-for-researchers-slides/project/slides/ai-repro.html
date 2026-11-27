@@ -1,0 +1,28 @@
+<section id="ai-repro" class="content" data-transition="fade">
+<h2>What a Reproducible LLM Result Needs</h2>
+<div class="row">
+<div class="card">
+<h3>The prompt</h3>
+<p class="body">System prompts, templates and few-shot examples are source code.</p>
+</div>
+<div class="card">
+<h3>The model version</h3>
+<p class="body">The exact deployment or snapshot name, never just "GPT-4".</p>
+</div>
+<div class="card">
+<h3>Sampling settings</h3>
+<p class="body">Temperature, top_p and any seed. At 0.7 a number is a sample.</p>
+</div>
+<div class="card">
+<h3>Evals and scores</h3>
+<p class="body">Committed with the run, so a change in quality shows as a diff.</p>
+</div>
+</div>
+<div class="panel">
+<p class="ttl">The model is a dependency you do not control</p>
+<p class="body">An LLM pipeline has more unversioned inputs than a classical one, not fewer. Everything above is as much a part of your method as the code is.</p>
+</div>
+<p class="foot">PART 4 · AI-ASSISTED AND LLM WORK · 105 MIN</p>
+<p class="pageno"></p>
+<aside>About 5 minutes. On Azure the thing to record is the deployment name together with the underlying model version, because a deployment can be repointed without the calling code changing at all — that is the specific trap for this room. The temperature point usually gets the most pushback, because people report a single run as a result; say directly that a sampled output reported as a measurement is the same mistake as reporting one bootstrap draw. If anyone asks about caching responses, that is a good answer too: a committed cache of model outputs makes a paper's numbers checkable without re-spending tokens.</aside>
+</section>

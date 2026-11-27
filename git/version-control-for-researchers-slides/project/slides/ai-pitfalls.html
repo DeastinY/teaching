@@ -1,0 +1,27 @@
+<section id="ai-pitfalls" class="content" data-transition="fade">
+<h2>Where LLM Projects Go Wrong</h2>
+<div class="row">
+<div class="card">
+<h3>Keys in the code</h3>
+<p class="body">The rule you already know, with a faster failure mode. Keep them in <span class="lit">.env</span>, and gitignore it before the first commit.</p>
+</div>
+<div class="card">
+<h3>Real data in prompts</h3>
+<p class="body">A template with a genuine case in it is a disclosure the moment it is committed — internal GitLab included. Keep examples synthetic.</p>
+</div>
+</div>
+<div class="row">
+<div class="card">
+<h3>Blaming the code</h3>
+<p class="body">With the model and parameters unpinned, you cannot tell a real regression from sampling noise. The bug hunt goes nowhere.</p>
+</div>
+<div class="card">
+<h3>Prompts that never get committed</h3>
+<p class="body">The prompt behind the figure lives in a chat window. The repository looks complete and cannot reproduce the result.</p>
+</div>
+</div>
+<p class="hint">The first two are about data leaving the building. The last two are about results you cannot defend six months later.</p>
+<p class="foot">PART 4 · AI-ASSISTED AND LLM WORK · 105 MIN</p>
+<p class="pageno"></p>
+<aside>About 5 minutes, and the second card is the one that matters most in a clinical setting. People are careful with datasets and casual with prompts, but a prompt holding a real case description is the same disclosure in a different shape, and committing it to an institutional GitLab still puts it in every clone. Tie the first card back to the environment-variable rule they already know from the Azure session: gitignore is the half of that rule Git is responsible for. Close by pointing back at the tag-to-DOI slide — a citable release of an LLM project has to carry the prompts and the model version, or it is not reproducible by anyone.</aside>
+</section>

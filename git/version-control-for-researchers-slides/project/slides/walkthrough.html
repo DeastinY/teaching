@@ -1,0 +1,22 @@
+<section id="walkthrough" class="content" data-transition="fade">
+<h2>A First Session, Line by Line</h2>
+<div class="termsm">
+<p class="cmd"><span class="pr">$</span> git init sleep-staging</p>
+<p class="out">Initialized empty Git repository in sleep-staging/.git/</p>
+<p class="cmd"><span class="pr">$</span> echo "# Sleep staging pilot" &gt; README.md</p>
+<p class="cmd sp"><span class="pr">$</span> git status</p>
+<p class="out">Untracked files: README.md</p>
+<p class="cmd"><span class="pr">$</span> git add README.md</p>
+<p class="cmd"><span class="pr">$</span> git commit -m "Add project README"</p>
+<p class="out">[main (root-commit) a1f03c7] Add project README</p>
+<p class="cmd sp"><span class="pr">$</span> printf '\nMethods: spectral features\n' &gt;&gt; README.md</p>
+<p class="cmd"><span class="pr">$</span> git diff</p>
+<p class="out">+Methods: spectral features</p>
+<p class="cmd sp"><span class="pr">$</span> git log --oneline</p>
+<p class="out">a1f03c7 Add project README</p>
+</div>
+<p class="small"><span class="lit">add</span> chooses what goes in, <span class="lit">commit</span> writes it down, <span class="lit">diff</span> shows what changed since, <span class="lit">log</span> reads it back.</p>
+<p class="foot">PART 1 · THE CORE · 30 MIN</p>
+<p class="pageno"></p>
+<aside>About 8 minutes, and type it live rather than reading the slide. The slide is the safety net for anyone who falls behind. The last two beats matter most: change a file, then run git diff. That is the moment the "time travel" promise from the opening becomes something they have actually seen. Pause after git status and let people read the output — Git's status messages tell you the next command, and teaching people to read them is worth more than teaching any individual command. If the room is following along on their own machines, this is the moment to slow down and walk the floor. Everything after this point assumes a working repository with at least one commit in it.</aside>
+</section>

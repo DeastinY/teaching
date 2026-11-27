@@ -1,0 +1,44 @@
+<section id="citation" class="content" data-transition="fade">
+<div class="col">
+<h2>From Tag to DOI</h2>
+<p class="lead">A tag makes a result reproducible on your machine. An archive makes it citable by anyone else.</p>
+</div>
+<div class="row-flow">
+<div class="stage">
+<p class="nm">Tag the commit</p>
+<p class="sub">Names the exact state behind the submission.</p>
+</div>
+<div class="arrowcol">
+<p class="lbl">push</p>
+<x-shape kind="arrow-right"></x-shape>
+</div>
+<div class="stage">
+<p class="nm">Cut a release</p>
+<p class="sub">Turns the tag into a release on your host.</p>
+</div>
+<div class="arrowcol">
+<p class="lbl">auto</p>
+<x-shape kind="arrow-right"></x-shape>
+</div>
+<div class="stage">
+<p class="nm">Zenodo copy</p>
+<p class="sub">A frozen archive of that exact release.</p>
+</div>
+<div class="arrowcol">
+<p class="lbl">cite</p>
+<x-shape kind="arrow-right"></x-shape>
+</div>
+<div class="stage">
+<p class="nm">Citable DOI</p>
+<p class="sub">A permanent identifier, not a dead link.</p>
+</div>
+</div>
+<div class="term">
+<p class="cmd"><span class="pr">$</span> git tag -a v1.0-submission -m "Version submitted to NeuroImage"</p>
+<p class="cmd"><span class="pr">$</span> git push origin v1.0-submission</p>
+</div>
+<p class="hint">Connect a repository to zenodo.org once and every later release is archived automatically. For GitLab, upload the release archive by hand — the DOI is the same.</p>
+<p class="foot">PART 3 · RESEARCH PRACTICE · 90 MIN</p>
+<p class="pageno"></p>
+<aside>About 4 minutes, and for many rooms this is the slide that justifies the whole workshop. "Code available on request" is still common and still fails the moment someone leaves the group. A DOI costs one afternoon of setup and makes the code a citable object with its own entry in the reference list. Mention that reviewers and funders increasingly ask for it, and that a CITATION.cff file in the repository tells people how you want to be credited.</aside>
+</section>

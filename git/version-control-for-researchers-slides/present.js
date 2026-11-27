@@ -1,0 +1,325 @@
+/* A small presenter for the Version Control for Researchers deck.
+ *
+ * It reads project/deck.json and project/slides/<id>.html at run time — the
+ * same files the published artifact is built from — so there is no build step
+ * and no generated copy to go stale. Edit a slide, reload, done.
+ *
+ * What it reproduces from the real renderer:
+ *   - one 1920x1080 slide at a time, scaled to fit the window
+ *   - .fragment reveals, stepped one click at a time, in document order
+ *   - .anim arrival animations, replayed each time a slide is entered
+ *   - data-transition="fade|push" on the slide being LEFT
+ *
+ * What it cannot: <x-shape> and <x-icon> are custom elements only the
+ * published renderer draws. Here they are plain blocks.
+ */
+'use strict';
+
+const CANVAS_W = 1920;
+const CANVAS_H = 1080;
+const TRANSITION_MS = 300;
+
+const el = {
+  body: document.body,
+  stage: document.getElementById('stage'),
+  where: document.getElementById('where'),
+  part: document.getElementById('part'),
+  fill: document.getElementById('progress-fill'),
+  notes: document.getElementById('notes'),
+  notesWhere: document.getElementById('notes-where'),
+  notesBody: document.getElementById('notes-body'),
+  help: document.getElementById('help'),
+  jump: document.getElementById('jump'),
+  jumpN: document.getElementById('jump-n'),
+};
+
+/** @type {{id:string, slot:HTMLElement, section:HTMLElement, frags:HTMLElement[], notes:string, transition:string}[]} */
+const slides = [];
+let cur = 0;        // slide index
+let step = 0;       // how many fragments are revealed on the current slide
+let jumpBuf = '';
+
+/* ---------------------------------------------------------------- load */
+
+async function load() {
+  const deck = await fetch('project/deck.json').then(r => r.json());
+  document.title = deck.title || 'Deck';
+
+  const htmls = await Promise.all(
+    deck.order.map(id =>
+      fetch(`project/slides/${id}.html`).then(r => {
+        if (!r.ok) throw new Error(`${id}.html — ${r.status}`);
+        return r.text();
+      })
+    )
+  );
+
+  deck.order.forEach((id, i) => {
+    const slot = document.createElement('div');
+    slot.className = 'slot';
+    slot.dataset.n = String(i + 1);
+    // Each slide sits in its own wrapper, which puts the section's
+    // `counter-increment: page` in a fresh scope. Seed the counter per slot,
+    // or every slide's footer renders its page number as 1.
+    slot.style.counterReset = `page ${i}`;
+    slot.innerHTML = htmls[i];
+
+    const section = slot.querySelector('section');
+    if (!section) throw new Error(`${id}.html has no <section>`);
+
+    const aside = section.querySelector('aside');
+    slides.push({
+      id,
+      slot,
+      section,
+      frags: [...section.querySelectorAll('.fragment')],
+      notes: aside ? aside.textContent.trim() : '',
+      transition: section.dataset.transition || 'fade',
+    });
+    slot.addEventListener('click', () => {
+      if (el.body.dataset.mode === 'overview') show(i, 0, { mode: 'present' });
+    });
+    el.stage.appendChild(slot);
+    matchRenderer(section);
+  });
+
+  el.body.dataset.mode = 'present';
+  fit();
+  show(slideFromHash(), 0, { instant: true });
+}
+
+/* Two corrections the published renderer applies that a plain browser does
+ * not. Without them a slide can measure taller here than it really is.
+ *   - a pinned child listed before the first flow child paints behind it
+ *   - a flex-grow child of a column needs min-height:0 or it cannot shrink */
+function matchRenderer(section) {
+  const first = [...section.children]
+    .find(c => getComputedStyle(c).position !== 'absolute');
+  for (const c of section.children) {
+    if (c === first) break;
+    if (getComputedStyle(c).position === 'absolute') c.style.zIndex = '-1';
+  }
+  const boxes = [section, ...section.querySelectorAll('div, section')];
+  for (const box of boxes) {
+    const cs = getComputedStyle(box);
+    if (cs.display !== 'flex' || cs.flexDirection !== 'column') continue;
+    for (const child of box.children) {
+      if (getComputedStyle(child).flexGrow !== '0') child.style.minHeight = '0';
+    }
+  }
+}
+
+/* ---------------------------------------------------------------- layout */
+
+function fit() {
+  if (el.body.dataset.mode === 'overview') {
+    const slot = slides[0] && slides[0].slot;
+    if (slot) {
+      const w = slot.getBoundingClientRect().width;
+      if (w) el.stage.style.setProperty('--pv-ov', w / CANVAS_W);
+    }
+    return;
+  }
+  const pad = 24;
+  const vw = el.stage.parentElement.clientWidth - pad;
+  const vh = el.stage.parentElement.clientHeight - pad;
+  el.stage.style.setProperty('--pv-s', Math.min(vw / CANVAS_W, vh / CANVAS_H));
+}
+
+/* ------------------------------------------------------------ navigation */
+
+function show(i, atStep, opts = {}) {
+  i = Math.max(0, Math.min(slides.length - 1, i));
+  const from = slides[cur];
+  const to = slides[i];
+  const forward = i >= cur;
+  const changed = i !== cur || opts.instant;
+
+  if (opts.mode) el.body.dataset.mode = opts.mode;
+
+  if (changed && from && from !== to && !opts.instant) {
+    runTransition(from, to, forward);
+  } else if (!to.slot.classList.contains('active')) {
+    slides.forEach(s => s.slot.classList.remove('active', 'leaving'));
+    to.slot.classList.add('active');
+  }
+
+  cur = i;
+  step = Math.max(0, Math.min(to.frags.length, atStep));
+  applyFragments(to, step);
+  if (changed) replayArrival(to);
+  paint();
+}
+
+function runTransition(from, to, forward) {
+  const style = from.transition === 'push' ? 'push' : 'fade';
+
+  from.slot.classList.remove('active');
+  from.slot.classList.add('leaving', 'anim-move');
+  to.slot.classList.add('active');
+
+  if (style === 'push') {
+    // Place the incoming slide off to one side, then let it settle.
+    to.slot.classList.remove('anim-move');
+    to.slot.classList.add(forward ? 'push-from-right' : 'push-from-left');
+    void to.slot.offsetWidth;                       // commit the start state
+    to.slot.classList.add('anim-move');
+    to.slot.classList.remove('push-from-right', 'push-from-left');
+    from.slot.classList.add(forward ? 'push-to-left' : 'push-to-right');
+  }
+
+  window.setTimeout(() => {
+    from.slot.classList.remove(
+      'leaving', 'anim-move', 'push-to-left', 'push-to-right'
+    );
+    to.slot.classList.remove('anim-move');
+  }, TRANSITION_MS + 20);
+}
+
+/** Re-run the deck's own .anim keyframes, which otherwise only play on load. */
+function replayArrival(slide) {
+  slide.section.querySelectorAll('.anim').forEach(node => {
+    node.style.animation = 'none';
+    void node.offsetWidth;
+    node.style.animation = '';
+  });
+}
+
+function applyFragments(slide, n) {
+  slide.frags.forEach((f, idx) => f.classList.toggle('visible', idx < n));
+}
+
+function next() {
+  const s = slides[cur];
+  if (step < s.frags.length) {
+    step += 1;
+    applyFragments(s, step);
+    paint();
+  } else if (cur < slides.length - 1) {
+    show(cur + 1, 0);
+  }
+}
+
+function prev() {
+  if (step > 0) {
+    step -= 1;
+    applyFragments(slides[cur], step);
+    paint();
+  } else if (cur > 0) {
+    // Step back into the previous slide with all of its reveals already shown.
+    show(cur - 1, slides[cur - 1].frags.length);
+  }
+}
+
+const nextSlide = () => show(Math.min(cur + 1, slides.length - 1), 0);
+const prevSlide = () => show(Math.max(cur - 1, 0), 0);
+
+/* ---------------------------------------------------------------- chrome */
+
+function paint() {
+  const s = slides[cur];
+  const total = slides.length;
+  const steps = s.frags.length ? `  ·  ${step}/${s.frags.length}` : '';
+  el.where.textContent = `${cur + 1} / ${total}${steps}`;
+
+  const foot = s.section.querySelector('.foot');
+  el.part.textContent = foot ? foot.textContent.trim() : '';
+
+  el.fill.style.width = `${((cur + 1) / total) * 100}%`;
+
+  el.notesWhere.textContent = `${cur + 1} · ${s.id}`;
+  el.notesBody.textContent = s.notes || 'No speaker notes on this slide.';
+
+  const hash = `#${cur + 1}`;
+  if (location.hash !== hash) history.replaceState(null, '', hash);
+}
+
+function slideFromHash() {
+  const n = parseInt(location.hash.replace('#', ''), 10);
+  return Number.isFinite(n) ? n - 1 : 0;
+}
+
+function setMode(mode) {
+  el.body.dataset.mode = mode;
+  fit();
+  if (mode === 'present') {
+    slides.forEach((s, i) => s.slot.classList.toggle('active', i === cur));
+    applyFragments(slides[cur], step);
+  }
+}
+
+function toggleOverview() {
+  setMode(el.body.dataset.mode === 'overview' ? 'present' : 'overview');
+  if (el.body.dataset.mode === 'overview') {
+    slides[cur].slot.scrollIntoView({ block: 'center' });
+  }
+}
+
+function showJump() {
+  if (!jumpBuf) { el.jump.hidden = true; return; }
+  el.jump.hidden = false;
+  el.jump.textContent = `go to ${jumpBuf}`;
+}
+
+/* ---------------------------------------------------------------- events */
+
+const KEY_NEXT = new Set(['ArrowRight', ' ', 'Spacebar', 'PageDown', 'j', 'n']);
+const KEY_PREV = new Set(['ArrowLeft', 'PageUp', 'k', 'p']);
+
+document.addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+  if (/^[0-9]$/.test(e.key)) {
+    jumpBuf = (jumpBuf + e.key).slice(0, 3);
+    showJump();
+    e.preventDefault();
+    return;
+  }
+  if (e.key === 'Enter' && jumpBuf) {
+    const n = parseInt(jumpBuf, 10);
+    jumpBuf = ''; showJump();
+    show(n - 1, 0, { mode: 'present' });
+    e.preventDefault();
+    return;
+  }
+  if (jumpBuf && e.key !== 'Enter') { jumpBuf = ''; showJump(); }
+
+  if (KEY_NEXT.has(e.key)) { next(); e.preventDefault(); return; }
+  if (KEY_PREV.has(e.key)) { prev(); e.preventDefault(); return; }
+
+  switch (e.key) {
+    case 'ArrowDown': nextSlide(); e.preventDefault(); break;
+    case 'ArrowUp': prevSlide(); e.preventDefault(); break;
+    case 'Home': show(0, 0); e.preventDefault(); break;
+    case 'End': show(slides.length - 1, 0); e.preventDefault(); break;
+    case 'o': case 'O': toggleOverview(); break;
+    case 's': case 'S': el.notes.hidden = !el.notes.hidden; break;
+    case 'f': case 'F':
+      if (document.fullscreenElement) document.exitFullscreen();
+      else document.documentElement.requestFullscreen().catch(() => {});
+      break;
+    case '?': el.help.hidden = !el.help.hidden; break;
+    case 'Escape':
+      if (!el.help.hidden) el.help.hidden = true;
+      else if (el.body.dataset.mode === 'overview') setMode('present');
+      else if (!el.notes.hidden) el.notes.hidden = true;
+      break;
+  }
+});
+
+document.getElementById('edge-next').addEventListener('click', next);
+document.getElementById('edge-prev').addEventListener('click', prev);
+el.help.addEventListener('click', () => { el.help.hidden = true; });
+
+window.addEventListener('resize', fit);
+window.addEventListener('hashchange', () => {
+  const n = slideFromHash();
+  if (n !== cur) show(n, 0);
+});
+
+load().catch(err => {
+  document.getElementById('loading').textContent =
+    `Could not load the deck: ${err.message}. Serve this folder over http — ` +
+    `opening index.html straight from disk will not work.`;
+  el.body.dataset.mode = 'loading';
+});

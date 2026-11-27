@@ -1,0 +1,78 @@
+{
+  "v": 5,
+  "createdOnFiles": { "v": 1, "at": "2026-11-27T08:30:00Z" },
+  "lists": "css",
+  "format": { "v": 1, "shared": ["project/deck.css"] },
+  "title": "Version Control for Researchers",
+  "cover": "cover",
+  "order": [
+    "cover",
+    "timing",
+    "div-core",
+    "problem",
+    "alone",
+    "model",
+    "setup",
+    "workflow",
+    "walkthrough",
+    "core-recap",
+    "stop-30",
+    "div-branch",
+    "branch-idea",
+    "branch-practice",
+    "undo",
+    "conflicts",
+    "remotes",
+    "forges",
+    "lab-a",
+    "div-research",
+    "practices",
+    "gitignore",
+    "citation",
+    "pitfalls",
+    "lab-b",
+    "div-ai",
+    "ai-review",
+    "ai-repro",
+    "ai-pitfalls",
+    "summary",
+    "questions"
+  ],
+  "sections": {
+    "s1": {
+      "description": "Opening: the deck's shape, and how to run the same material at 30, 60, 90 or 105 minutes.",
+      "start": "cover"
+    },
+    "s2": {
+      "description": "Part 1, the 30-minute core: why version control, the mental model, setup, and a first commit.",
+      "start": "div-core"
+    },
+    "s3": {
+      "description": "Part 2, taking it to 60 minutes: branching, undoing changes and commits, merge conflicts, remotes, and a branch-and-merge lab.",
+      "start": "div-branch"
+    },
+    "s4": {
+      "description": "Part 3, taking it to 90 minutes: research habits, keeping data and secrets out, citable releases, pitfalls, and a tag-and-ignore lab.",
+      "start": "div-research"
+    },
+    "s5": {
+      "description": "Part 4, taking it to 105 minutes: reviewing AI-generated code, what a reproducible LLM result needs, and the pitfalls specific to prompts and keys.",
+      "start": "div-ai"
+    },
+    "s6": {
+      "description": "Closing: what to take away, and questions.",
+      "start": "summary"
+    }
+  },
+  "faces": {
+    "rubik": {
+      "family": "Rubik",
+      "href": "https://fonts.googleapis.com/css2?family=Rubik:wght@300..700&family=JetBrains+Mono:wght@400;600&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=Rubik:wght@300..700&family=JetBrains+Mono:wght@400;600&display=swap"
+    }
+  },
+  "designSystems": []
+}
