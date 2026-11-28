@@ -56,6 +56,13 @@ async function load() {
     )
   );
 
+  // Images are artifact assets, addressed as /_blob/<id> so the published
+  // deck resolves them. Locally that path means nothing, so map it back to
+  // the copy in project/assets/.
+  const blobs = await fetch('project/assets/blobmap.json', { cache: 'no-cache' })
+    .then(r => (r.ok ? r.json() : {}))
+    .catch(() => ({}));
+
   deck.order.forEach((id, i) => {
     const slot = document.createElement('div');
     slot.className = 'slot';
@@ -81,6 +88,11 @@ async function load() {
     slot.addEventListener('click', () => {
       if (el.body.dataset.mode === 'overview') show(i, 0, { mode: 'present' });
     });
+    slot.querySelectorAll('img[src^="/_blob/"]').forEach(img => {
+      const name = blobs[img.getAttribute('src').slice(7)];
+      if (name) img.setAttribute('src', `project/assets/${name}`);
+    });
+
     el.stage.appendChild(slot);
     matchRenderer(section);
   });
