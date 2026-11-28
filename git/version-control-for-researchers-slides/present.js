@@ -42,12 +42,14 @@ let jumpBuf = '';
 /* ---------------------------------------------------------------- load */
 
 async function load() {
-  const deck = await fetch('project/deck.json').then(r => r.json());
+  // no-cache: revalidate every load, so editing a slide and hitting reload
+  // actually shows the edit instead of a cached copy.
+  const deck = await fetch('project/deck.json', { cache: 'no-cache' }).then(r => r.json());
   document.title = deck.title || 'Deck';
 
   const htmls = await Promise.all(
     deck.order.map(id =>
-      fetch(`project/slides/${id}.html`).then(r => {
+      fetch(`project/slides/${id}.html`, { cache: 'no-cache' }).then(r => {
         if (!r.ok) throw new Error(`${id}.html — ${r.status}`);
         return r.text();
       })

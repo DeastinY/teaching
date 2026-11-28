@@ -7,7 +7,7 @@
 </div>
 <div class="arrowcol">
 <p class="lbl">add</p>
-<x-shape kind="arrow-right"></x-shape>
+<svg width="110" height="24" viewBox="0 0 110 24" aria-label="An arrow pointing right"><path d="M2 12 H88" stroke="#4A5668" stroke-width="4" stroke-linecap="round"/><polygon points="108,12 82,2 82,22" fill="#4A5668"/></svg>
 </div>
 <div class="stage">
 <p class="nm">Staging area</p>
@@ -15,7 +15,7 @@
 </div>
 <div class="arrowcol">
 <p class="lbl">commit</p>
-<x-shape kind="arrow-right"></x-shape>
+<svg width="110" height="24" viewBox="0 0 110 24" aria-label="An arrow pointing right"><path d="M2 12 H88" stroke="#4A5668" stroke-width="4" stroke-linecap="round"/><polygon points="108,12 82,2 82,22" fill="#4A5668"/></svg>
 </div>
 <div class="stage">
 <p class="nm">Local repo</p>
@@ -23,7 +23,7 @@
 </div>
 <div class="arrowcol">
 <p class="lbl">push</p>
-<x-shape kind="arrow-right"></x-shape>
+<svg width="110" height="24" viewBox="0 0 110 24" aria-label="An arrow pointing right"><path d="M2 12 H88" stroke="#4A5668" stroke-width="4" stroke-linecap="round"/><polygon points="108,12 82,2 82,22" fill="#4A5668"/></svg>
 </div>
 <div class="stage">
 <p class="nm">Remote</p>
@@ -31,10 +31,9 @@
 </div>
 </div>
 <div class="panel">
-<p class="ttl">Each arrow is a git command: add, commit, push</p>
-<p class="body">Staging is the step people skip, and the one worth understanding. It exists so a commit can be smaller than everything you changed: fixed a typo and rewrote a function in the same afternoon? Stage and commit them separately, and the history stays readable.</p>
+<p class="ttl">Why two commands and not one?</p>
+<p class="body">Git requires an explicit staging step — only staged files go into the next commit. That is what lets a commit be smaller than everything you changed: fix a typo and rewrite a function in the same afternoon, and you can still commit them separately.</p>
 </div>
-<p class="foot">PART 1 · THE CORE · 30 MIN</p>
 <p class="pageno"></p>
-<aside>About 3 minutes. Walk left to right once, then make the staging point. The common complaint about Git is that it needs two commands where other tools need one, and the honest answer is on this slide: the extra command buys you control over what a commit contains. Mention git pull as the arrow going the other way, but do not draw it yet — conflicts belong in Part 2 and raising them now invites questions you will have to defer.</aside>
+<aside>Walk left to right once, then make the staging point. The usual complaint about Git is that it needs two commands where other tools need one, and the honest answer is on this slide: the extra command buys you control over what a commit contains. Mention git pull as the arrow going the other way, but leave conflicts for later.</aside>
 </section>

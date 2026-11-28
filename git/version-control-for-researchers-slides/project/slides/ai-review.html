@@ -1,7 +1,42 @@
 <section id="ai-review" class="content" data-transition="fade">
 <div class="col">
-<h2>Git as the Review Surface</h2>
-<p class="lead">An assistant can change six files in four seconds. Generated code is still code you are answerable for.</p>
+<h2>Working with AI Coding Assistants</h2>
+<p class="lead">An assistant can change six files in four seconds. It's still your code, and your name on the commit.</p>
+</div>
+<div class="row" style="gap:20px">
+
+<div class="mcard">
+<svg width="54" height="54" viewBox="0 0 48 48" aria-label="A tick inside a circle">
+<circle cx="24" cy="24" r="17" fill="none" stroke="#F2884E" stroke-width="3"/>
+<path d="M16 24 L22 30 L33 18" fill="none" stroke="#F2884E" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<h3>Commit before you prompt</h3>
+<p class="body">A clean tree is what makes the next diff readable.</p>
+</div>
+
+<div class="mcard">
+<svg width="54" height="54" viewBox="0 0 48 48" aria-label="A document with an added and a removed line">
+<path d="M11 6 H29 L37 14 V42 H11 Z" fill="none" stroke="#F2884E" stroke-width="3" stroke-linejoin="round"/>
+<path d="M29 6 V14 H37" fill="none" stroke="#F2884E" stroke-width="3" stroke-linejoin="round"/>
+<path d="M17 24 H27 M22 19 V29" stroke="#5EA9E8" stroke-width="3" stroke-linecap="round"/>
+<path d="M17 35 H27" stroke="#9AA7B8" stroke-width="3" stroke-linecap="round"/>
+</svg>
+<h3>Read the diff</h3>
+<p class="body">Generated code nobody checked is just faster technical debt.</p>
+</div>
+
+<div class="mcard">
+<svg width="54" height="54" viewBox="0 0 48 48" aria-label="A line splitting into a branch">
+<circle cx="12" cy="36" r="5" fill="none" stroke="#F2884E" stroke-width="3"/>
+<circle cx="36" cy="12" r="5" fill="none" stroke="#F2884E" stroke-width="3"/>
+<circle cx="12" cy="12" r="5" fill="none" stroke="#F2884E" stroke-width="3"/>
+<path d="M12 17 V31" fill="none" stroke="#F2884E" stroke-width="3"/>
+<path d="M17 36 H26 A10 10 0 0 0 36 26 V17" fill="none" stroke="#F2884E" stroke-width="3"/>
+</svg>
+<h3>One branch per task</h3>
+<p class="body">So <span class="key">main</span> stays code a human actually approved.</p>
+</div>
+
 </div>
 <div class="rowt">
 <div class="col grow">
@@ -15,22 +50,9 @@
 </div>
 </div>
 <div class="col grow">
-<div class="col">
-<p class="subttl">Commit before you prompt</p>
-<p class="small">A clean tree is what makes the next diff readable. Without one you cannot tell your work from the model's.</p>
-</div>
-<div class="col">
-<p class="subttl">The diff is the review</p>
-<p class="small">Generated code nobody read is technical debt that merely arrived faster. Read every line before you keep it.</p>
-</div>
-<div class="col">
-<p class="subttl">One branch per task</p>
-<p class="small">Let the assistant work on a branch, so main stays code a human actually approved.</p>
+<p class="small"><span class="key">git add -p</span> stages hunk by hunk, so you can keep the good two thirds. <span class="key">git restore .</span> throws away the rest.</p>
 </div>
 </div>
-</div>
-<p class="hint"><span class="lit">git add -p</span> stages the change hunk by hunk, so you can keep the good two-thirds of a generated edit — and <span class="lit">git restore .</span> throws away everything you have not staged.</p>
-<p class="foot">PART 4 · AI-ASSISTED AND LLM WORK · 105 MIN</p>
 <p class="pageno"></p>
-<aside>About 5 minutes. The loop in the terminal panel is the whole slide: clean, prompt, diff, keep or discard. People new to coding assistants skip the first and third steps, then discover a week later that they cannot explain a function in their own repository. Demonstrate git add -p if you have a terminal handy — most of the room will not have seen it, and it turns "accept all or reject all" into something much more useful. Say plainly that none of this is anti-AI: the faster code arrives, the more the review step is the only thing standing between you and a result you cannot defend.</aside>
+<aside>The loop in the terminal is the whole slide: clean, prompt, diff, keep or discard. People new to coding assistants skip the first and third steps, then discover a week later that they cannot explain a function in their own repository. Demonstrate git add -p if you have a terminal handy — most of the room will not have seen it, and it turns accept-all-or-reject-all into something useful. None of this is anti-AI: the faster code arrives, the more the review step is the only thing between you and a result you cannot defend.</aside>
 </section>

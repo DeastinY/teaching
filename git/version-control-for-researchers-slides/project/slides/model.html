@@ -1,27 +1,45 @@
 <section id="model" class="content" data-transition="fade">
-<h2>The Mental Model: Three Ideas</h2>
-<div class="row">
-<div class="card fragment">
-<p class="chip">ONE</p>
+<h2>Key Concepts</h2>
+<div class="row" style="gap:20px">
+<div class="ccard">
+<svg width="46" height="46" viewBox="0 0 48 48" aria-label="A stack of discs, standing for a repository"><ellipse cx="24" cy="12" rx="16" ry="6" fill="none" stroke="#F2884E" stroke-width="3"/><path d="M8 12 V36 A16 6 0 0 0 40 36 V12" fill="none" stroke="#F2884E" stroke-width="3"/><path d="M8 24 A16 6 0 0 0 40 24" fill="none" stroke="#F2884E" stroke-width="3"/></svg>
 <h3>Repository</h3>
-<p class="body">Your project folder, plus a hidden <span class="lit">.git</span> directory inside it. That directory holds every version of every tracked file.</p>
+<p class="body">A directory with all project files and their history</p>
 </div>
-<div class="card fragment">
-<p class="chip">TWO</p>
+<div class="ccard">
+<svg width="46" height="46" viewBox="0 0 48 48" aria-label="A tick inside a circle, standing for a commit"><circle cx="24" cy="24" r="17" fill="none" stroke="#F2884E" stroke-width="3"/><path d="M16 24 L22 30 L33 18" fill="none" stroke="#F2884E" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
 <h3>Commit</h3>
-<p class="body">A labelled snapshot of the whole project. It records an author, a timestamp, and a message saying why the change was made.</p>
+<p class="body">A snapshot of changes, with a note on why</p>
 </div>
-<div class="card fragment">
-<p class="chip">THREE</p>
-<h3>History</h3>
-<p class="body">Commits in order, each pointing back at the one before. That chain is what you search, compare and roll back to.</p>
+<div class="ccard">
+<svg width="46" height="46" viewBox="0 0 48 48" aria-label="A line splitting in two, standing for a branch"><circle cx="12" cy="36" r="5" fill="none" stroke="#F2884E" stroke-width="3"/><circle cx="36" cy="12" r="5" fill="none" stroke="#F2884E" stroke-width="3"/><circle cx="12" cy="12" r="5" fill="none" stroke="#F2884E" stroke-width="3"/><path d="M12 17 V31" fill="none" stroke="#F2884E" stroke-width="3"/><path d="M17 36 H26 A10 10 0 0 0 36 26 V17" fill="none" stroke="#F2884E" stroke-width="3"/></svg>
+<h3>Branch</h3>
+<p class="body">Parallel versions of the repository</p>
+</div>
+<div class="ccard">
+<svg width="46" height="46" viewBox="0 0 48 48" aria-label="Two lines joining into one, standing for a merge"><circle cx="12" cy="12" r="5" fill="none" stroke="#F2884E" stroke-width="3"/><circle cx="36" cy="12" r="5" fill="none" stroke="#F2884E" stroke-width="3"/><circle cx="24" cy="38" r="5" fill="none" stroke="#F2884E" stroke-width="3"/><path d="M12 17 V24 A6 6 0 0 0 18 30 L21 33" fill="none" stroke="#F2884E" stroke-width="3"/><path d="M36 17 V24 A6 6 0 0 1 30 30 L27 33" fill="none" stroke="#F2884E" stroke-width="3"/></svg>
+<h3>Merge</h3>
+<p class="body">Combining different branches back together</p>
+</div>
+<div class="ccard">
+<svg width="46" height="46" viewBox="0 0 48 48" aria-label="A cloud, standing for a remote"><path d="M14 36 A9 9 0 0 1 16 19 A12 12 0 0 1 38 21 A8 8 0 0 1 40 36 Z" fill="none" stroke="#F2884E" stroke-width="3" stroke-linejoin="round"/></svg>
+<h3>Remote</h3>
+<p class="body">A repository hosted elsewhere, e.g. GitHub</p>
 </div>
 </div>
-<div class="panel">
-<p class="ttl">Everything else is built on these three</p>
-<p class="body">A branch is a movable pointer into the history. A remote is another copy of the same history on a different machine. Neither is a new concept — both are bookkeeping on top of commits.</p>
+<div class="rowt">
+<div class="col grow">
+<div class="termsm">
+<p class="cmt">commit 0127a4e (HEAD -&gt; main)</p>
+<p class="cmt">Author: Your Name &lt;you@example.com&gt;</p>
+<p class="cmt">Date:   Mon Aug 17 13:37:57 2026 +0100</p>
+<p class="cmd sp">    Initial commit</p>
 </div>
-<p class="foot">PART 1 · THE CORE · 30 MIN</p>
+</div>
+<div class="col grow">
+<p class="lead">A commit records who, when, and — if you write a decent message — why.</p>
+</div>
+</div>
 <p class="pageno"></p>
-<aside>About 4 minutes, and the most important slide in Part 1. If people leave with only these three words, the rest is learnable from documentation. Resist the urge to add staging, HEAD, or the object database here — staging arrives on the next slide as part of the workflow, where it makes sense as a step rather than a concept. The closing panel matters: people arrive expecting branches and merges to be hard, and telling them early that branches are just pointers into the history they already understand takes the fear out of Part 2.</aside>
+<aside>If people leave with only these five words, the rest is learnable from documentation. Worth saying out loud that a branch is not a copy of your files, just a second pointer walking forward through the same history — that is why making one is instant, and why people who think of branches as folders get confused about disk space.</aside>
 </section>

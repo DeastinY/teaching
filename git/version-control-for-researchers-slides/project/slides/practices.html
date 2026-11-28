@@ -1,35 +1,57 @@
 <section id="practices" class="content" data-transition="fade">
-<h2>Six Habits Worth Building</h2>
-<div class="row fragment">
-<div class="card">
-<h3>Real messages</h3>
-<p class="body">"Raise detection threshold to 0.8" beats "fixed stuff". You are writing to yourself in a year.</p>
+<h2>Best Practices (for Researchers)</h2>
+<div class="egrid">
+
+<div class="erow fragment">
+<p class="emj">📝</p>
+<div class="etext">
+<h3>Meaningful commit messages</h3>
+<p class="body">"Fix threshold in model A" beats "fixed stuff"</p>
 </div>
-<div class="card">
+</div>
+
+<div class="erow fragment">
+<p class="emj">🌿</p>
+<div class="etext">
 <h3>Branch per experiment</h3>
-<p class="body">Main stays the version that produced your current results. New ideas live somewhere you can abandon.</p>
-</div>
-<div class="card">
-<h3>Tag submissions</h3>
-<p class="body">A tag names the exact state behind a paper, so a reviewer question has a precise answer.</p>
+<p class="body">Keep <span class="key">main</span> clean, so you can always go back</p>
 </div>
 </div>
-<div class="row fragment">
-<div class="card">
-<h3>Push the same day</h3>
-<p class="body">A remote is the cheapest backup you will ever set up, and it costs one command per session.</p>
-</div>
-<div class="card">
-<h3>Version your configs</h3>
-<p class="body">Hyperparameters, random seeds and experiment settings belong in the history beside the code.</p>
-</div>
-<div class="card">
-<h3>Ignore data early</h3>
-<p class="body">Decide what Git should never see before your first commit, not after the repository is 2 GB.</p>
+
+<div class="erow fragment">
+<p class="emj">🏷️</p>
+<div class="etext">
+<h3>Tag paper versions</h3>
+<p class="body"><span class="key">git tag v1.0-submission</span>, and the result stays reproducible</p>
 </div>
 </div>
-<p class="hint">None of these are Git features. They are decisions about how you use it.</p>
-<p class="foot">PART 3 · RESEARCH PRACTICE · 90 MIN</p>
+
+<div class="erow fragment">
+<p class="emj">🔄</p>
+<div class="etext">
+<h3>Push regularly</h3>
+<p class="body">Remote = free backup. Don't lose a week to a dead laptop</p>
+</div>
+</div>
+
+<div class="erow fragment">
+<p class="emj">📁</p>
+<div class="etext">
+<h3>Version configs alongside code</h3>
+<p class="body">Hyperparameters and experiment settings, not just the scripts</p>
+</div>
+</div>
+
+<div class="erow fragment">
+<p class="emj">🚫</p>
+<div class="etext">
+<h3>Use .gitignore</h3>
+<p class="body">Keep large data and temp files out of the repo</p>
+</div>
+</div>
+
+</div>
+<p class="lead">None of these are Git features. They are decisions about how you use it.</p>
 <p class="pageno"></p>
-<aside>About 4 minutes, two clicks. Pick two habits and tell a real story about each — a time a tag saved you, or a message that meant nothing six months later. Abstract advice does not change behaviour; a specific embarrassment does. The configs habit is the one most often missed in research code: people version the script faithfully and leave the parameters that produced the figure in a shell history that is long gone.</aside>
+<aside>Pick two and tell a real story about each — a time a tag saved you, or a message that meant nothing six months later. Abstract advice does not change behaviour; a specific embarrassment does. The configs habit is the one most often missed in research code: people version the script faithfully and leave the parameters that produced the figure in a shell history that is long gone.</aside>
 </section>

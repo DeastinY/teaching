@@ -1,7 +1,7 @@
 <section id="conflicts" class="content" data-transition="fade">
 <div class="col">
-<h2>Resolving Merge Conflicts</h2>
-<p class="lead">When two branches changed the same lines, Git stops and asks you to decide. It is not an error — it is the one case Git refuses to guess.</p>
+<h2>Merge Conflicts</h2>
+<p class="lead">When two branches change the same lines, Git can't merge automatically. It's not an error — it's the one case Git refuses to guess.</p>
 </div>
 <div class="rowt">
 <div class="col grow">
@@ -15,19 +15,28 @@
 <p class="dim">smooth = True</p>
 </div>
 </div>
-<div class="col grow">
-<ol class="steps">
-<li>Open the file and decide what the merged version should actually say.</li>
-<li>Delete the three marker lines and the version you do not want.</li>
-<li>Stage the file with <span class="lit">git add</span>, then <span class="lit">git commit</span> to finish the merge.</li>
-</ol>
+<div class="col grow" style="gap:26px">
+<div class="nstep">
+<p class="ncirc">1</p>
+<p class="body">Edit the file to keep what you want, and delete the three marker lines</p>
+</div>
+<div class="nstep">
+<p class="ncirc">2</p>
+<p class="body"><span class="key">git add analysis.py</span> — mark it resolved</p>
+</div>
+<div class="nstep">
+<p class="ncirc">3</p>
+<p class="body"><span class="key">git commit</span> — complete the merge</p>
+</div>
+<div class="nstep">
+<p class="ncirc">?</p>
+<p class="body"><span class="key">git status</span> lists every file still in conflict</p>
+</div>
 </div>
 </div>
 <div class="panel">
-<p class="ttl">Two commands worth remembering</p>
-<p class="body"><span class="lit">git status</span> lists every file still in conflict. <span class="lit">git merge --abort</span> puts everything back exactly as it was before you started.</p>
+<p class="body"><span class="key">git merge --abort</span> puts everything back exactly as it was before you started.</p>
 </div>
-<p class="foot">PART 2 · BRANCHING &amp; COLLABORATION · 60 MIN</p>
 <p class="pageno"></p>
-<aside>About 4 minutes. Conflicts are what people fear most and they are mostly fear of the unfamiliar, so the goal here is to make the markers boring. Point out that the content between the markers is ordinary text in an ordinary file — any editor can fix it, no special tool required. The abort command is the one to emphasise: knowing you can always get back to the starting state is what makes people willing to try a merge at all. If you have time, cause a real conflict live; it takes ninety seconds and it defuses the topic completely.</aside>
+<aside>Conflicts are what people fear most, and it is mostly fear of the unfamiliar, so the goal here is to make the markers boring. Point out that the content between them is ordinary text in an ordinary file — any editor can fix it, no special tool needed. Emphasise abort: knowing you can always get back to the starting state is what makes people willing to try a merge at all. If there is time, cause a real conflict live; it takes ninety seconds and defuses the topic completely.</aside>
 </section>

@@ -1,35 +1,64 @@
 <section id="pitfalls" class="content" data-transition="fade">
 <h2>Common Pitfalls</h2>
-<div class="row fragment">
-<div class="card">
-<h3>Large files</h3>
-<p class="body">A dataset committed by accident stays in the history permanently. Write .gitignore early.</p>
-</div>
-<div class="card">
-<h3>Committed secrets</h3>
-<p class="body">Keys pushed to a public repository are compromised. Rotate the credential, do not just delete it.</p>
-</div>
-<div class="card">
-<h3>Force-pushing</h3>
-<p class="body">Rewrites history for everyone else on the branch. Never on main; prefer --force-with-lease.</p>
+<div class="egrid">
+
+<div class="erow fragment">
+<p class="emj">🐘</p>
+<div class="etext">
+<h3>Large files, committed by accident</h3>
+<p class="body">Permanent and painful to remove. Write <span class="key">.gitignore</span> first</p>
 </div>
 </div>
-<div class="row fragment">
-<div class="card">
-<h3>Living on main</h3>
-<p class="body">One half-finished commit blocks everyone, you included. Branch even when working alone.</p>
+
+<div class="erow fragment">
+<p class="emj">🔑</p>
+<div class="etext">
+<h3>Committing secrets</h3>
+<p class="body">Keys and <span class="key">.env</span> files in a public repo are compromised immediately</p>
 </div>
-<div class="card">
+</div>
+
+<div class="erow fragment">
+<p class="emj">😱</p>
+<div class="etext">
 <h3>Detached HEAD</h3>
-<p class="body">You checked out a commit, not a branch, so new commits belong to nothing. Fix: git switch main.</p>
-</div>
-<div class="card">
-<h3>Line-ending churn</h3>
-<p class="body">Windows and Linux collaborators can turn every line into a change. A .gitattributes settles it.</p>
+<p class="body">You checked out a commit, not a branch. Fix: <span class="key">git switch main</span></p>
 </div>
 </div>
-<p class="hint">Only the first two are hard to undo. The rest are habits, cheap to change once they have a name.</p>
-<p class="foot">PART 3 · RESEARCH PRACTICE · 90 MIN</p>
+
+<div class="erow fragment">
+<p class="emj">💥</p>
+<div class="etext">
+<h3>Force-pushing shared branches</h3>
+<p class="body">Rewrites history for everyone. Never on <span class="key">main</span></p>
+</div>
+</div>
+
+<div class="erow fragment">
+<p class="emj">📝</p>
+<div class="etext">
+<h3>Vague commit messages</h3>
+<p class="body">"fixed it" tells future-you nothing and cannot be searched</p>
+</div>
+</div>
+
+<div class="erow fragment">
+<p class="emj">🔀</p>
+<div class="etext">
+<h3>Working directly on main</h3>
+<p class="body">One bad commit blocks everyone. Branch even when alone</p>
+</div>
+</div>
+
+<div class="erow fragment">
+<p class="emj">↩️</p>
+<div class="etext">
+<h3>Line-ending chaos (CRLF vs LF)</h3>
+<p class="body">Add <span class="key">.gitattributes</span> with <span class="key">* text=auto</span></p>
+</div>
+</div>
+
+</div>
 <p class="pageno"></p>
-<aside>About 4 minutes, two clicks. Do not read all six — ask which ones the room has already hit, and spend the time there. Detached HEAD is worth a demonstration if anyone looks blank, because the warning message Git prints is long, alarming, and badly written, and people freeze when they see it. The closing line matters: the point of the slide is not to frighten people but to give each failure a name, so they can search for it when it happens at eleven at night.</aside>
+<aside>Do not read all seven — ask which ones the room has already hit and spend the time there. Detached HEAD is worth a demonstration if anyone looks blank, because the warning Git prints is long, alarming and badly written, and people freeze when they see it. Only the first two are genuinely hard to undo; the rest are habits, and habits are cheap to change once you know the name of the problem.</aside>
 </section>

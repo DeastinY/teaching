@@ -298,3 +298,146 @@ a { color: var(--accent2); }
   opacity: 1;
   transform: translateY(0);
 }
+
+/* Inline keyword label, the goldenrod-bold pattern from the original deck. */
+.key { color: var(--accent); font-weight: 600; }
+.light .key { color: var(--lightaccent); }
+
+/* ---------- file cards, and the pile of them ---------- */
+
+.filecard {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 20px;
+}
+.filecard x-icon { width: 30px; height: 30px; color: var(--dim); flex-shrink: 0; }
+.filecard .fname {
+  font-family: var(--mono);
+  font-size: 24px;
+  color: var(--mute);
+  white-space: nowrap;
+}
+.pile { position: relative; width: 880px; height: 430px; }
+.pile .filecard { position: absolute; width: 470px; }
+
+.filecard.one { border-color: #784A34; background: #251F20; padding: 20px 26px; }
+.filecard.one x-icon { width: 38px; height: 38px; color: var(--accent); }
+.filecard.one .fname { color: var(--ink); font-size: 30px; }
+
+/* ---------- a history as a spine of commits ---------- */
+
+.hist { border-left: 2px solid var(--line); display: flex; flex-direction: column; gap: 22px; }
+.hrow { display: flex; align-items: center; gap: 18px; margin-left: -13px; }
+.hdot { width: 24px; height: 24px; border-radius: 100px; background: var(--accent); flex-shrink: 0; }
+.hdot.old { width: 24px; height: 24px; border-radius: 100px; background: var(--bg2); border: 3px solid #4A5668; flex-shrink: 0; }
+.hmsg { font-size: 26px; line-height: 1.3; color: var(--mute); white-space: nowrap; }
+
+/* ---------- concept cards with an icon ---------- */
+
+.ccard {
+  flex: 1;
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.ccard x-icon { width: 44px; height: 44px; color: var(--accent); }
+.ccard h3 { font-size: 30px; }
+.ccard .body { font-size: 25px; line-height: 1.4; color: var(--mute); }
+
+/* ---------- machines exchanging commits ---------- */
+
+.node {
+  flex: 1;
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 30px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+.node x-icon { width: 52px; height: 52px; color: var(--accent2); }
+.node .nname { font-size: 30px; font-weight: 600; color: var(--ink); }
+.node .nsub { font-size: 24px; line-height: 1.35; color: var(--dim); text-align: center; }
+.xchg { width: 190px; display: flex; flex-direction: column; gap: 22px; }
+.xrow { display: flex; flex-direction: column; gap: 8px; }
+.xrow .xlbl { font-family: var(--mono); font-size: 24px; color: var(--accent); }
+.xrow x-shape { width: 190px; height: 22px; background: #4A5668; }
+
+/* ---------- illustrated cards ---------- */
+
+.icard {
+  flex: 1;
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 26px 20px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+.icard h3 { font-size: 28px; line-height: 1.2; text-align: center; }
+.icard .body { font-size: 24px; line-height: 1.35; color: var(--mute); text-align: center; }
+
+/* Inline SVG glyphs render in the published deck AND in the local presenter;
+   <x-icon> only renders in the published one. Prefer SVG for anything the
+   slide's meaning depends on. */
+.filecard svg { flex-shrink: 0; }
+.ccard svg, .node svg { flex-shrink: 0; }
+.arrowcol svg { flex-shrink: 0; }
+.xrow svg { flex-shrink: 0; }
+/* Let the illustration carry the card; overrides the SVG's own width/height. */
+.icard svg { width: 172px; height: 172px; }
+
+/* ---------- mini icon card: a small drawing, a label, a line ---------- */
+
+.mcard {
+  flex: 1;
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 24px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.mcard svg { width: 64px; height: 64px; flex-shrink: 0; }
+.mcard h3   { font-size: 27px; line-height: 1.2; }
+.mcard .body { font-size: 24px; line-height: 1.38; color: var(--mute); }
+
+/* ---------- emoji feature grid ----------
+   The emoji has to be its own block: a size set on a phrase inside a line is
+   dropped by the renderer, so an inline emoji can never be made large. */
+
+.egrid { display: grid; grid-template-columns: 1fr 1fr; gap: 46px 44px; }
+.erow  {
+  display: flex; gap: 20px; align-items: flex-start;
+  background: var(--bg2); border: 1px solid var(--line);
+  border-radius: 16px; padding: 22px 24px;
+}
+.erow .emj   { font-size: 52px; line-height: 1.1; width: 58px; flex-shrink: 0; }
+.erow .etext { display: flex; flex-direction: column; gap: 6px; }
+.erow h3     { font-size: 27px; line-height: 1.2; }
+.erow .body  { font-size: 24px; line-height: 1.4; color: var(--mute); }
+
+/* ---------- numbered step ---------- */
+
+.nstep { display: flex; gap: 18px; align-items: flex-start; }
+.nstep .ncirc {
+  width: 46px; height: 46px; flex-shrink: 0;
+  border: 2px solid var(--accent); border-radius: 100px;
+  color: var(--accent); font-size: 25px; font-weight: 600;
+  line-height: 42px; text-align: center;
+}
+.nstep .body { font-size: 26px; line-height: 1.4; color: var(--mute); }
+.rowc svg { flex-shrink: 0; }

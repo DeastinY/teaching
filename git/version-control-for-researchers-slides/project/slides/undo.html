@@ -1,7 +1,7 @@
 <section id="undo" class="content" data-transition="fade">
 <div class="col">
 <h2>Undoing Things</h2>
-<p class="lead">Three ways back, depending on how far you need to go.</p>
+<p class="lead">Broke something? Mid-change and need to switch branches? Don't panic-commit.</p>
 </div>
 <div class="row">
 <div class="card">
@@ -23,8 +23,8 @@
 </div>
 </div>
 <div class="card">
-<h3>Set work aside</h3>
-<p class="body">Shelves unfinished work so you can switch branches.</p>
+<h3>Shelve it for later</h3>
+<p class="body">Puts unfinished work aside, then hands it back.</p>
 <div class="grow"></div>
 <div class="code">
 <p class="ln">git stash</p>
@@ -33,10 +33,9 @@
 </div>
 </div>
 <div class="panel">
-<p class="ttl">The one to be careful with</p>
-<p class="body">Use revert on anything already pushed. Keep <span class="lit">reset --hard</span> for unpushed work that is yours alone.</p>
+<p class="ttl">⚠️ The one to be careful with</p>
+<p class="body">Use <span class="key">revert</span> on anything already pushed — <span class="key">git reset --hard</span> throws away commits too.</p>
 </div>
-<p class="foot">PART 2 · BRANCHING &amp; COLLABORATION · 60 MIN</p>
 <p class="pageno"></p>
-<aside>About 4 minutes, and it answers the question everyone is already holding: what happens when I break something. The distinction that matters is the middle card. Revert does not delete the bad commit; it adds a new one that undoes its changes, so the history grows rather than shrinks and nobody else's clone breaks. That is why it is the safe choice for anything already pushed, and why reset --hard is not. Say plainly that restore is the one with no undo of its own — those edits were never in Git, so Git cannot give them back. Stash is the gentlest of the three: nothing is lost, it is just set down somewhere. Mention git stash list, because a stash left for a week is effectively forgotten, and it shows up in neither status nor log.</aside>
+<aside>This answers the question everyone is already holding: what happens when I break something. The middle card is the one that matters — revert does not delete the bad commit, it adds one that undoes it, so history grows rather than shrinks and nobody else's clone breaks. Mention git stash list too: a stash shows up in neither status nor log, so one left for a week is effectively lost.</aside>
 </section>

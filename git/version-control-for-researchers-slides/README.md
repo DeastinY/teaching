@@ -72,21 +72,20 @@ goes stale.
 
 ## Structure
 
-Four cumulative blocks, so the same deck runs at several lengths. Every content
-slide is marked with its part along the bottom edge, and each block ends on a
-recap or a lab rather than mid-topic.
+22 slides, straight through, no dividers and no timings on the slides:
 
-| Part | Slides | Block | Running total |
-| ---- | ------ | ----- | ------------- |
-| 1 · The Core | 4–11 | 29 min | 30 min |
-| 2 · Branching & Collaboration | 13–19 | 31 min | 60 min |
-| 3 · Research Practice | 21–25 | 27 min | 90 min |
-| 4 · AI-Assisted and LLM Work | 27–29 | 15 min | 105 min |
+1. **Why version control** — the filename mess, key concepts, setup, the basic
+   workflow, a worked example
+2. **Branching and merging** — the idea, the commands, undoing things, merge
+   conflicts, remotes, where to host
+3. **Research practice** — best practices, keeping data out of the repo, Zenodo
+   and DOIs, common pitfalls
+4. **AI and LLM work** — reviewing what an assistant wrote, what a reproducible
+   LLM result needs, the pitfalls specific to prompts and keys
 
-Plus cover, the timing map, three part dividers, a summary and a questions
-slide. The three-part run is 89 minutes with the summary; the full run is 104.
-Per-slide time budgets and cuts-if-short are in the speaker notes.
+Then a summary and a questions slide. Speaker notes carry the teaching cues —
+what to emphasise, what to demonstrate live, what people usually push back on.
 
-Part 4 depends only on Part 1 and the `.gitignore` material, not on the
-branching detail, so it can follow a 60-minute run as a shorter "Git and AI"
-version.
+The wording follows the original Slidev deck in
+`../version-control-for-researchers`: **bold label:** then explanation, with
+the same emoji and the same titles wherever a slide corresponds to one there.
