@@ -441,3 +441,38 @@ a { color: var(--accent2); }
 }
 .nstep .body { font-size: 26px; line-height: 1.4; color: var(--mute); }
 .rowc svg { flex-shrink: 0; }
+
+/* ---------- more arrival stagger steps ---------- */
+
+.a5 { animation-delay: 450ms; }
+.a6 { animation-delay: 540ms; }
+.a7 { animation-delay: 630ms; }
+.a8 { animation-delay: 720ms; }
+
+/* Terminal and code lines fade in place — a rise reads as a glitch when the
+   line below it is already sitting on the baseline. */
+.term .fragment, .termsm .fragment, .code .fragment { transform: none; }
+.term .fragment.visible, .termsm .fragment.visible, .code .fragment.visible { transform: none; }
+
+/* Pile cards keep their rotation when they fade in; the shared .fragment rule
+   would otherwise replace the transform and straighten them. */
+.pile .filecard.fragment { transform: none; }
+
+/* ---------- cheat sheet ---------- */
+
+.sheet { display: flex; gap: 24px; }
+.scol {
+  flex: 1;
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 24px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.scol .shead {
+  font-size: 25px; font-weight: 600; color: var(--accent);
+  letter-spacing: 0.6px; margin-bottom: 4px;
+}
+.scol .scmd { font-family: var(--mono); font-size: 24px; line-height: 1.45; color: var(--ink); }

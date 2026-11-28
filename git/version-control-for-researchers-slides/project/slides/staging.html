@@ -1,0 +1,31 @@
+<section id="staging" class="content" data-transition="fade">
+<div class="col">
+<h2>Why Stage at All?</h2>
+<p class="lead">Git makes you choose what goes into a commit. That is the point, not an inconvenience.</p>
+</div>
+<div class="rowt">
+<div class="col grow">
+<h3>Your afternoon</h3>
+<div class="code">
+<p class="dim">modified:   analysis.py<span class="mk">     ← the real fix</span></p>
+<p class="dim">modified:   config.yaml<span class="mk">     ← the real fix</span></p>
+<p class="dim">modified:   notes.md<span class="mk">        ← unrelated typo</span></p>
+</div>
+</div>
+<div class="col grow">
+<h3>Two commits, not one</h3>
+<div class="termsm">
+<p class="cmd">git add analysis.py config.yaml</p>
+<p class="cmd">git commit -m "Use robust SE in table 2"</p>
+<p class="cmd sp">git add notes.md</p>
+<p class="cmd">git commit -m "Fix typo in methods note"</p>
+</div>
+</div>
+</div>
+<div class="panel fragment">
+<p class="ttl">A commit should be one idea</p>
+<p class="body">Staging is how you make that true when your afternoon wasn't. <span class="key">git add -p</span> goes further and lets you stage part of a file, hunk by hunk.</p>
+</div>
+<p class="pageno"></p>
+<aside>This is the slide that answers the two-commands complaint properly. Everyone has had an afternoon like the left-hand column — one real change and one unrelated tidy-up, tangled together. Without staging you either commit them as one unreadable lump or you unpick the files by hand. Mention git add -p at the end but do not dwell; it is the thing people come back to once committing is a habit.</aside>
+</section>

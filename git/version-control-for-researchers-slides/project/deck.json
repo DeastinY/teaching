@@ -20,43 +20,56 @@
     "model",
     "setup",
     "workflow",
+    "staging",
     "walkthrough",
+    "walkthrough2",
+    "history",
     "branch-idea",
     "branch-practice",
     "undo",
     "conflicts",
+    "conflict-fix",
     "remotes",
+    "remote-cmds",
+    "ssh",
+    "review",
     "forges",
     "practices",
     "gitignore",
+    "bigfiles",
     "citation",
     "pitfalls",
     "ai-review",
     "ai-repro",
     "ai-pitfalls",
+    "cheatsheet",
     "summary",
     "questions"
   ],
   "sections": {
     "s1": {
-      "description": "Why version control exists, what Git is made of, and getting to a first commit.",
+      "description": "Why version control exists, what Git is made of, and the edit-stage-commit loop.",
       "start": "cover"
     },
     "s2": {
-      "description": "Branching, undoing, merge conflicts and working with remotes.",
+      "description": "Branching, undoing, and resolving the collisions that follow.",
       "start": "branch-idea"
     },
     "s3": {
-      "description": "Research practice: habits, keeping data out, citable releases and common pitfalls.",
-      "start": "practices"
+      "description": "Remotes, SSH, review, and choosing somewhere to host.",
+      "start": "remotes"
     },
     "s4": {
+      "description": "Research practice: habits, keeping data out, citable releases and pitfalls.",
+      "start": "practices"
+    },
+    "s5": {
       "description": "Git when the code is written by a model, and when the results come from one.",
       "start": "ai-review"
     },
-    "s5": {
-      "description": "Summary and questions.",
-      "start": "summary"
+    "s6": {
+      "description": "A cheat sheet, the summary, and questions.",
+      "start": "cheatsheet"
     }
   },
   "faces": {

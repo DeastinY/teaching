@@ -1,0 +1,40 @@
+<section id="remote-cmds" class="content" data-transition="fade">
+<div class="col">
+<h2>Working with a Remote</h2>
+<p class="lead">Two situations: you have a repo and want it on a server, or the repo already exists and you want it locally.</p>
+</div>
+<div class="rowt">
+<div class="col grow">
+<h3>Starting from your machine</h3>
+<div class="term">
+<div class="fragment">
+<p class="cmt"># once per repository</p>
+<p class="cmd">git remote add origin &lt;url&gt;</p>
+</div>
+<div class="fragment">
+<p class="cmt sp"># -u remembers it, so later it's just `git push`</p>
+<p class="cmd">git push -u origin main</p>
+</div>
+</div>
+</div>
+<div class="col grow">
+<h3>Joining something that exists</h3>
+<div class="term">
+<div class="fragment">
+<p class="cmt"># history and all, in one command</p>
+<p class="cmd">git clone &lt;url&gt;</p>
+</div>
+<div class="fragment">
+<p class="cmt sp"># before you start work, every time</p>
+<p class="cmd">git pull</p>
+</div>
+</div>
+</div>
+</div>
+<div class="panel fragment">
+<p class="ttl">The habit that avoids most conflicts</p>
+<p class="body"><span class="key">git pull</span> before you start, <span class="key">git push</span> when you stop. Two branches only collide when they have both moved on without talking.</p>
+</div>
+<p class="pageno"></p>
+<aside>The pull-before-you-start habit is the single most useful thing on this slide, and it is the one people skip. Most conflicts in a small research group are not disagreements about code, they are two people working from a week-old copy. Mention that clone sets up origin for you, so the left-hand column is only for repositories that started life on your laptop.</aside>
+</section>

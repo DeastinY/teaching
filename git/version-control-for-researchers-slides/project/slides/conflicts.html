@@ -15,28 +15,22 @@
 <p class="dim">smooth = True</p>
 </div>
 </div>
-<div class="col grow" style="gap:26px">
-<div class="nstep">
-<p class="ncirc">1</p>
-<p class="body">Edit the file to keep what you want, and delete the three marker lines</p>
+<div class="col grow" style="gap:22px">
+<div class="col fragment">
+<p class="subttl">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</p>
+<p class="small">Everything below this line is your side — the branch you are merging into.</p>
 </div>
-<div class="nstep">
-<p class="ncirc">2</p>
-<p class="body"><span class="key">git add analysis.py</span> — mark it resolved</p>
+<div class="col fragment">
+<p class="subttl">=======</p>
+<p class="small">The divider. Nothing more than a separator.</p>
 </div>
-<div class="nstep">
-<p class="ncirc">3</p>
-<p class="body"><span class="key">git commit</span> — complete the merge</p>
-</div>
-<div class="nstep">
-<p class="ncirc">?</p>
-<p class="body"><span class="key">git status</span> lists every file still in conflict</p>
+<div class="col fragment">
+<p class="subttl">&gt;&gt;&gt;&gt;&gt;&gt;&gt; robust-errors</p>
+<p class="small">Everything above this came from the branch you are merging in.</p>
 </div>
 </div>
 </div>
-<div class="panel">
-<p class="body"><span class="key">git merge --abort</span> puts everything back exactly as it was before you started.</p>
-</div>
+<p class="lead">It is an ordinary text file with seven extra lines in it. Any editor can fix it.</p>
 <p class="pageno"></p>
-<aside>Conflicts are what people fear most, and it is mostly fear of the unfamiliar, so the goal here is to make the markers boring. Point out that the content between them is ordinary text in an ordinary file — any editor can fix it, no special tool needed. Emphasise abort: knowing you can always get back to the starting state is what makes people willing to try a merge at all. If there is time, cause a real conflict live; it takes ninety seconds and defuses the topic completely.</aside>
+<aside>Conflicts are what people fear most, and it is mostly fear of the unfamiliar, so the goal here is to make the markers boring. Nobody tells people what the markers actually mean, which is why they freeze — spend the time on the right-hand column. Point out that the content between them is ordinary text in an ordinary file; no special tool is required, though editors do offer one.</aside>
 </section>

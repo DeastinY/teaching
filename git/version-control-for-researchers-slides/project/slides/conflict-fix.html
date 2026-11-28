@@ -1,0 +1,40 @@
+<section id="conflict-fix" class="content" data-transition="fade">
+<div class="col">
+<h2>Resolving a Conflict</h2>
+<p class="lead">Three steps, and one escape hatch.</p>
+</div>
+<div class="rowt">
+<div class="col grow" style="gap:30px">
+<div class="nstep fragment">
+<p class="ncirc">1</p>
+<p class="body">Edit the file so it says what you actually want, and delete all three marker lines</p>
+</div>
+<div class="nstep fragment">
+<p class="ncirc">2</p>
+<p class="body">Stage it with <span class="key">git add</span> — that is how you tell Git it is resolved</p>
+</div>
+<div class="nstep fragment">
+<p class="ncirc">3</p>
+<p class="body">Commit, and the merge is complete</p>
+</div>
+</div>
+<div class="col grow">
+<div class="termsm">
+<p class="cmd"><span class="pr">$</span> git merge robust-errors</p>
+<p class="out">CONFLICT in analysis.py</p>
+<p class="out">Automatic merge failed.</p>
+<p class="cmt sp"># ... edit the file ...</p>
+<p class="cmd sp"><span class="pr">$</span> git add analysis.py</p>
+<p class="cmd"><span class="pr">$</span> git commit</p>
+<p class="cmd sp"><span class="pr">$</span> git status</p>
+<p class="out">nothing to commit, working tree clean</p>
+</div>
+</div>
+</div>
+<div class="panel fragment">
+<p class="ttl">If it all goes wrong</p>
+<p class="body"><span class="key">git merge --abort</span> puts everything back exactly as it was before you started.</p>
+</div>
+<p class="pageno"></p>
+<aside>Emphasise abort above everything else on this slide. The reason people avoid merging is that it feels irreversible, and it is not. git status is the other thing to keep pointing at: during a conflict it lists exactly which files are still unresolved, so nobody has to guess whether they are finished. If there is time, cause a real conflict live — it takes ninety seconds and defuses the topic completely.</aside>
+</section>
