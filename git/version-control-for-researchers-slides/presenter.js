@@ -15,14 +15,16 @@ const cuesBox = el('cues'), fullBody = el('full-body'), nextCues = el('next-cues
 let cues = {};
 let deck = [];
 let seen = false;
+let last = null;              // the deck can announce before the cues have loaded
 
+const redraw = () => { if (last) render(last); };
 fetch('project/cues.json', { cache: 'no-cache' })
   .then(r => (r.ok ? r.json() : {}))
-  .then(j => { cues = j; })
+  .then(j => { cues = j; redraw(); })
   .catch(() => {});
 fetch('project/deck.json', { cache: 'no-cache' })
   .then(r => r.json())
-  .then(j => { deck = j.order || []; })
+  .then(j => { deck = j.order || []; redraw(); })
   .catch(() => {});
 
 /* ---------------------------------------------------------------- frames */
@@ -48,6 +50,7 @@ function frameTo(id, n) {
 /* ----------------------------------------------------------------- state */
 function render(s) {
   seen = true;
+  last = s;
   el('offline').hidden = true;
   el('pos').textContent = `${s.slide} / ${s.total}`;
   el('title').textContent = s.title || s.id;

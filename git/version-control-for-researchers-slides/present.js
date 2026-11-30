@@ -225,7 +225,7 @@ function openPresenter() {
   if (PREVIEW) return;
   if (presenterWin && !presenterWin.closed) { presenterWin.focus(); return; }
   presenterWin = window.open('presenter.html', 'vcfr-presenter',
-    'width=1280,height=800,noopener=no');
+    'width=1280,height=800');
   window.setTimeout(announce, 600);
 }
 

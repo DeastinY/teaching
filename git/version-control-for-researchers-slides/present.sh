@@ -21,5 +21,26 @@ if lsof -nP -iTCP:"$PORT" -sTCP:LISTEN >/dev/null 2>&1; then
   exit 1
 fi
 
-echo "Presenting at http://localhost:$PORT/   (? for keys, Ctrl-C to stop)"
-python3 -m http.server "$PORT"
+echo "Presenting at http://localhost:$PORT/   (? for keys, P for the presenter view)"
+echo "Ctrl-C to stop."
+
+# Serve with caching switched off. python3 -m http.server sends no
+# Cache-Control, so the browser falls back to heuristic freshness and happily
+# keeps an old present.js or deck.css after you have edited it — which looks
+# exactly like a change that did not work.
+exec python3 -c '
+import sys, functools
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+
+class NoCache(SimpleHTTPRequestHandler):
+    def end_headers(self):
+        self.send_header("Cache-Control", "no-store, must-revalidate")
+        self.send_header("Pragma", "no-cache")
+        self.send_header("Expires", "0")
+        super().end_headers()
+    def log_message(self, fmt, *args):
+        pass
+
+port = int(sys.argv[1])
+ThreadingHTTPServer(("", port), NoCache).serve_forever()
+' "$PORT"
