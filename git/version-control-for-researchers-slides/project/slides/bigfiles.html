@@ -1,4 +1,4 @@
-<section id="bigfiles" class="content" data-transition="fade">
+<section id="bigfiles" class="content tight" data-transition="fade">
 <div class="col">
 <h2>Large Files and Notebooks</h2>
 <p class="lead">The two things that make researchers conclude Git doesn't work for their field.</p>
@@ -13,7 +13,7 @@
 </svg>
 <h3>Git LFS, for files you must keep</h3>
 <div class="code"><p class="ln">git lfs track "*.h5"</p></div>
-<p class="body">Commits a small pointer and keeps the bytes on a side channel. Good for model weights and a handful of reference files. It does not make a 50 GB dataset reasonable.</p>
+<p class="body">Commits a small pointer and keeps the bytes on a side channel. Good for model weights, not for a 50 GB dataset.</p>
 </div>
 
 <div class="mcard fragment">
@@ -25,7 +25,7 @@
 </svg>
 <h3>nbstripout, for notebooks</h3>
 <div class="code"><p class="ln">nbstripout --install</p></div>
-<p class="body">Strips outputs before each commit, so a diff shows the code you changed rather than a wall of re-encoded images. Pair it with nbdime to read notebook diffs at all.</p>
+<p class="body">Strips outputs before each commit, so a diff shows code rather than a wall of re-encoded images. Add nbdime to read them.</p>
 </div>
 
 </div>
