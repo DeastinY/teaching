@@ -6,7 +6,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="presenter.css?v=7">
+<link rel="stylesheet" href="presenter.css?v=8">
 </head>
 <body>
 <header>
@@ -44,7 +44,7 @@
 </footer>
 
 <div id="offline" hidden><div><p class="big"><strong id="headline">Not connected to the deck.</strong></p><p id="why"></p><p class="fix">Reload the deck window with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> (it may be running a cached script), then press <kbd>P</kbd> there again. The deck must be open in this same browser.</p></div></div>
-<script src="presenter.js?v=7" type="module"></script>
+<script src="presenter.js?v=8" type="module"></script>
 <script>
 /* Inline on purpose: this travels with the page, so it cannot be served from
  * a cache that is older than the page itself. If the module above is stale or
@@ -53,7 +53,6 @@ setTimeout(function () {
   var box = document.getElementById('offline');
   var why = document.getElementById('why');
   if (!box || box.hidden) return;                 // connected, nothing to say
-  if (why && why.textContent.trim()) return;      // the module already said it
   var op;
   try {
     var o = window.opener;
@@ -65,7 +64,7 @@ setTimeout(function () {
   var st;
   try { st = localStorage.getItem('vcfr-state') ? 'storage has state' : 'STORAGE EMPTY'; }
   catch (e) { st = 'STORAGE BLOCKED (' + e.name + ')'; }
-  var line = op + '  ·  ' + st + '  ·  page b7, script b' + (window.__PBUILD || '?');
+  var line = op + '  ·  ' + st + '  ·  page b8, script b' + (window.__PBUILD || '?');
   var h = document.getElementById('headline');
   if (h) h.textContent = line;
   if (why) why.textContent = line;

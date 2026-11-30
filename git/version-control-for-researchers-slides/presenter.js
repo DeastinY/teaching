@@ -7,7 +7,7 @@
  * have run the thing once and know where it actually goes.
  */
 const CH = 'vcfr-deck';
-const PBUILD = 7;
+const PBUILD = 8;
 window.__PBUILD = PBUILD;
 const bus = new BroadcastChannel(CH);
 

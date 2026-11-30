@@ -43,7 +43,7 @@ let step = 0;       // how many fragments are revealed on the current slide
  * this window owns the position and announces it, and echoes back arrow keys
  * sent from over there. ?preview=1 strips the chrome so the same page can be
  * used as a thumbnail inside it. */
-const BUILD = 7;                       // bump when present.js changes materially
+const BUILD = 8;                       // bump when present.js changes materially
 const PREVIEW = new URLSearchParams(location.search).has('preview');
 if (PREVIEW) document.body.classList.add('preview');
 const bus = 'BroadcastChannel' in window ? new BroadcastChannel('vcfr-deck') : null;
