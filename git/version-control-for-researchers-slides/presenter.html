@@ -6,7 +6,30 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="presenter.css?v=8">
+<script>
+/* First thing on the page: catch anything the module throws and put it on
+   screen. A presenter that fails silently has cost us six rounds. */
+window.__errs = [];
+function __showErr(txt) {
+  window.__errs.push(txt);
+  var box = document.getElementById('errbox');
+  if (!box) {
+    box = document.createElement('div');
+    box.id = 'errbox';
+    box.style.cssText = 'position:fixed;inset:0;z-index:99;background:#2A1512;color:#FFD9D2;'
+      + 'font:15px/1.6 ui-monospace,Menlo,monospace;padding:28px;overflow:auto;white-space:pre-wrap';
+    (document.body || document.documentElement).appendChild(box);
+  }
+  box.textContent = 'PRESENTER SCRIPT ERROR\n\n' + window.__errs.join('\n\n');
+}
+addEventListener('error', function (e) {
+  __showErr((e.message || 'error') + '\n  at ' + (e.filename || '?') + ':' + (e.lineno || '?'));
+});
+addEventListener('unhandledrejection', function (e) {
+  __showErr('unhandled rejection: ' + (e.reason && (e.reason.stack || e.reason.message) || e.reason));
+});
+</script>
+<link rel="stylesheet" href="presenter.css?v=9">
 </head>
 <body>
 <header>
@@ -44,7 +67,7 @@
 </footer>
 
 <div id="offline" hidden><div><p class="big"><strong id="headline">Not connected to the deck.</strong></p><p id="why"></p><p class="fix">Reload the deck window with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> (it may be running a cached script), then press <kbd>P</kbd> there again. The deck must be open in this same browser.</p></div></div>
-<script src="presenter.js?v=8" type="module"></script>
+<script src="presenter.js?v=9" type="module"></script>
 <script>
 /* Inline on purpose: this travels with the page, so it cannot be served from
  * a cache that is older than the page itself. If the module above is stale or
@@ -64,7 +87,7 @@ setTimeout(function () {
   var st;
   try { st = localStorage.getItem('vcfr-state') ? 'storage has state' : 'STORAGE EMPTY'; }
   catch (e) { st = 'STORAGE BLOCKED (' + e.name + ')'; }
-  var line = op + '  ·  ' + st + '  ·  page b8, script b' + (window.__PBUILD || '?');
+  var line = op + '  ·  ' + st + '  ·  page b9, script b' + (window.__PBUILD || '?');
   var h = document.getElementById('headline');
   if (h) h.textContent = line;
   if (why) why.textContent = line;
