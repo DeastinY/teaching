@@ -7,22 +7,28 @@ organisation and RWTH GitLab. `github-logo.png`, `gitlab-logo.png` and
 `git-logo.svg` are the projects' own marks, used to identify them.
 `image.png` is xkcd 1597, CC BY-NC 2.5, https://xkcd.com/1597/
 
-## Photographs on "But I Work Alone..."
+## Images on "But I Work Alone..."
 
-All five are from Wikimedia Commons. The credit line printed at the foot of
-that slide names each author and licence.
+Five tiles, five sources, three of them other people's copyright. The credit
+line printed at the foot of the slide names each one; this table is the
+long version.
 
-| File | Source | Author | Licence |
+| File | Subject | Source | Rights |
 | --- | --- | --- | --- |
-| `photo-tardis.jpg` | [Police Box "Tardis".jpg](https://commons.wikimedia.org/wiki/File:Police_Box_%22Tardis%22.jpg) | Scaider | CC BY-SA 4.0 |
-| `photo-goggles.jpg` | [Empiral Vision Grey goggles.jpg](https://commons.wikimedia.org/wiki/File:Empiral_Vision_Grey_goggles.jpg) | Wishofflying | CC BY-SA 4.0 |
-| `photo-copier.jpg` | [Xerox AltaLink C8045 photocopier.jpg](https://commons.wikimedia.org/wiki/File:Xerox_AltaLink_C8045_photocopier.jpg) | Baron Maddock | CC BY 4.0 |
-| `photo-servers.jpg` | [BalticServers data center.jpg](https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg) | BalticServers.com | CC BY-SA 3.0 |
-| `photo-bottle.jpg` | [Message Bottle on Sand.jpg](https://commons.wikimedia.org/wiki/File:Message_Bottle_on_Sand.jpg) | Snapwire | CC0 |
+| `photo-tardis.jpg` | A police box | [Police Box "Tardis".jpg](https://commons.wikimedia.org/wiki/File:Police_Box_%22Tardis%22.jpg) | Photo by Scaider, CC BY-SA 4.0. The police box design is a BBC trade mark. |
+| `photo-docbrown.jpg` | Doc Brown | Still from *Back to the Future* (1985) | © Universal Pictures |
+| `photo-dolly.jpg` | Dolly the sheep | [Dolly the Sheep National Museum of Scotland.jpg](https://commons.wikimedia.org/wiki/File:Dolly_the_Sheep_National_Museum_of_Scotland.jpg) | Photo by Sgerbic, CC BY-SA 4.0 |
+| `photo-disastergirl.jpg` | The Disaster Girl meme | Photograph taken in Mebane, North Carolina, 2005 | © Dave Roth |
+| `photo-rickmorty.jpg` | The "20 minute adventure" meme | Still from *Rick and Morty* | © Adult Swim / Cartoon Network |
 
-Each was centre-cropped to a square and scaled to 560px; no other changes.
-The CC BY-SA photographs are reproduced here under those licences, which is
-why the slide names the authors on the slide itself and not only in this file.
+The two Commons photographs were centre-cropped to a square and scaled to
+560px; nothing else was changed. The three copyrighted stills are reproduced
+at tile size for teaching, with the rights holder named on the slide.
 
-The police box design is a trade mark of the BBC. The photograph above is
-freely licensed; the design in it is not, and the slide says so.
+One thing to decide before this deck goes on the public site: using film
+stills and a meme in a lecture to a known group of students is the ordinary
+teaching exception (§60a UrhG in Germany, fair dealing for instruction in the
+UK). Publishing the same slides openly on the web is not covered by it. If
+the deck is going to gh-pages, the safe move is to swap those three tiles for
+freely licensed images in the published copy, or to publish without slide 3's
+pictures.
