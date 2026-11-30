@@ -7,6 +7,7 @@
  * have run the thing once and know where it actually goes.
  */
 const CH = 'vcfr-deck';
+const PBUILD = 5;
 const bus = new BroadcastChannel(CH);
 
 const el = id => document.getElementById(id);
@@ -143,6 +144,7 @@ function tick() {
 }
 setInterval(tick, 250);
 tick();
+el('pbuild').textContent = `b${PBUILD} ·`;
 
 addEventListener('keydown', e => {
   if (e.key === ' ') {

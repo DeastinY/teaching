@@ -43,7 +43,7 @@ let step = 0;       // how many fragments are revealed on the current slide
  * this window owns the position and announces it, and echoes back arrow keys
  * sent from over there. ?preview=1 strips the chrome so the same page can be
  * used as a thumbnail inside it. */
-const BUILD = 4;                       // bump when present.js changes materially
+const BUILD = 5;                       // bump when present.js changes materially
 const PREVIEW = new URLSearchParams(location.search).has('preview');
 if (PREVIEW) document.body.classList.add('preview');
 const bus = 'BroadcastChannel' in window ? new BroadcastChannel('vcfr-deck') : null;
@@ -227,7 +227,9 @@ function applyFragments(slide, n, instant) {
 function openPresenter() {
   if (PREVIEW) return;
   if (presenterWin && !presenterWin.closed) { presenterWin.focus(); return; }
-  presenterWin = window.open('presenter.html', 'vcfr-presenter',
+  // The build goes in the url so the presenter page itself cannot be served
+  // from a cache that predates the no-store headers.
+  presenterWin = window.open(`presenter.html?b=${BUILD}`, 'vcfr-presenter',
     'width=1280,height=800');
   window.setTimeout(announce, 600);
 }
