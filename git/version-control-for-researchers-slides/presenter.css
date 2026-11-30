@@ -61,7 +61,10 @@ main { display: grid; grid-template-columns: 1fr 460px; gap: 28px; padding: 28px
   position: fixed; inset: 0; display: grid; place-items: center;
   background: var(--bg); color: var(--mute); font-size: 24px;
 }
-#offline p { margin: 0; }
+#offline > div { max-width: 520px; text-align: center; padding: 0 24px; }
+#offline p { margin: 0 0 12px; }
+#offline #why { color: var(--accent); }
+#offline .fix { font-size: 17px; color: var(--dim); line-height: 1.6; }
 kbd {
   font-family: 'JetBrains Mono', monospace; border: 1px solid var(--line);
   border-radius: 5px; padding: 1px 7px; color: var(--ink);

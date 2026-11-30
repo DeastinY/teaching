@@ -24,6 +24,7 @@ const el = {
   stage: document.getElementById('stage'),
   where: document.getElementById('where'),
   part: document.getElementById('part'),
+  hint: document.getElementById('hint'),
   fill: document.getElementById('progress-fill'),
   notes: document.getElementById('notes'),
   notesWhere: document.getElementById('notes-where'),
@@ -42,6 +43,7 @@ let step = 0;       // how many fragments are revealed on the current slide
  * this window owns the position and announces it, and echoes back arrow keys
  * sent from over there. ?preview=1 strips the chrome so the same page can be
  * used as a thumbnail inside it. */
+const BUILD = 4;                       // bump when present.js changes materially
 const PREVIEW = new URLSearchParams(location.search).has('preview');
 if (PREVIEW) document.body.classList.add('preview');
 const bus = 'BroadcastChannel' in window ? new BroadcastChannel('vcfr-deck') : null;
@@ -314,6 +316,7 @@ function paint() {
 
   el.fill.style.width = `${((cur + 1) / total) * 100}%`;
 
+  el.hint.dataset.build = String(BUILD);
   el.notesWhere.textContent = `${cur + 1} · ${s.id}`;
   el.notesBody.textContent = s.notes || 'No speaker notes on this slide.';
 

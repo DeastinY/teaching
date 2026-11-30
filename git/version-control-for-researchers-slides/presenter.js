@@ -110,10 +110,20 @@ function poke() {
 /* Keep asking until the deck answers: if it is in a background tab its
  * message handler can take a moment to run. */
 let tries = 0;
-const hello = setInterval(() => {
-  if (seen || tries++ > 30) { clearInterval(hello); return; }
-  poke();
-  if (tries > 4) el('offline').hidden = false;
+setInterval(() => {
+  readStored();                       // the one mechanism with nothing to go wrong
+  if (seen) return;
+  if (tries++ < 10) poke();           // and still nudge the deck, early on
+  if (tries > 4) {
+    el('offline').hidden = false;
+    let why;
+    try {
+      why = localStorage.getItem('vcfr-state')
+        ? 'The deck has announced, but this page could not read it.'
+        : 'The deck window has not announced its position yet.';
+    } catch { why = 'This browser is blocking storage for the page.'; }
+    el('why').textContent = why;
+  }
 }, 400);
 poke();
 
