@@ -172,6 +172,7 @@ function show(i, atStep, opts = {}) {
   applyFragments(to, step, changed);
   if (changed) replayArrival(to);
   paint();
+  announce();
 }
 
 function runTransition(from, to, forward) {
@@ -249,6 +250,7 @@ function next() {
     step += 1;
     applyFragments(s, step);
     paint();
+    announce();
   } else if (cur < slides.length - 1) {
     show(cur + 1, 0);
   }
@@ -270,15 +272,21 @@ const prevSlide = () => show(Math.max(cur - 1, 0), 0);
 
 /* ---------------------------------------------------------------- chrome */
 
+window.__deckAnnounce = () => announce();
+
 function announce() {
-  if (!bus || PREVIEW) return;
+  if (PREVIEW || !slides.length) return;
   const s = slides[cur];
   const h = s.section.querySelector('h1, h2');
-  bus.postMessage({
+  const msg = {
     type: 'state', slide: cur + 1, total: slides.length, id: s.id,
     title: h ? h.textContent.trim() : s.id,
     step, steps: s.frags.length, notes: s.notes,
-  });
+  };
+  if (bus) bus.postMessage(msg);
+  if (presenterWin && !presenterWin.closed) {
+    try { presenterWin.postMessage(msg, location.origin); } catch { /* closed */ }
+  }
 }
 
 function paint() {

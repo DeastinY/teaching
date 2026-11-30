@@ -77,17 +77,30 @@ function render(s) {
   fitFrames();
 }
 
-bus.onmessage = e => { if (e.data && e.data.type === 'state') render(e.data); };
+const take = d => { if (d && d.type === 'state') render(d); };
+bus.onmessage = e => take(e.data);
+addEventListener('message', e => {        // the deck window talking to us directly
+  if (e.origin === location.origin) take(e.data);
+});
+
+/* Ask the deck straight out, if it opened us. BroadcastChannel should carry
+ * the handshake on its own, but a window.open boundary is exactly the kind of
+ * place where "should" is not worth betting a talk on. */
+function poke() {
+  try { if (window.opener && window.opener.__deckAnnounce) window.opener.__deckAnnounce(); }
+  catch { /* different origin, nothing to do */ }
+  bus.postMessage({ type: 'hello' });
+}
 
 /* Keep asking until the deck answers: if it is in a background tab its
  * message handler can take a moment to run. */
 let tries = 0;
 const hello = setInterval(() => {
-  if (seen || tries++ > 20) { clearInterval(hello); return; }
-  bus.postMessage({ type: 'hello' });
-  if (tries > 3) el('offline').hidden = false;
+  if (seen || tries++ > 30) { clearInterval(hello); return; }
+  poke();
+  if (tries > 4) el('offline').hidden = false;
 }, 400);
-bus.postMessage({ type: 'hello' });
+poke();
 
 /* ----------------------------------------------------------------- clock */
 const pad = n => String(n).padStart(2, '0');
