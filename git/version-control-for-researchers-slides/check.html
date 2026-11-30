@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Deck check</title>
+<style>
+ body{background:#14181F;color:#E8ECF2;font:16px/1.6 -apple-system,system-ui,sans-serif;margin:0;padding:34px}
+ h1{font-size:22px;margin:0 0 18px}
+ table{border-collapse:collapse;width:100%;max-width:900px}
+ td{padding:9px 12px;border-bottom:1px solid #2A323D;vertical-align:top}
+ td:first-child{color:#9AA7B8;white-space:nowrap;width:230px}
+ .ok{color:#64C98A}.bad{color:#E0574B;font-weight:600}.warn{color:#F2884E}
+ code{font-family:ui-monospace,Menlo,monospace;font-size:14px}
+ p{color:#7E8A9C;max-width:900px}
+</style>
+</head>
+<body>
+<h1>Deck check</h1>
+<table id="t"></table>
+<p id="verdict"></p>
+<script>
+// No modules, no imports, nothing external: this page is entirely self-contained
+// so there is no second file that could be stale.
+var T = document.getElementById('t');
+function row(k, v, cls) {
+  var tr = T.insertRow();
+  tr.insertCell().textContent = k;
+  var c = tr.insertCell();
+  c.innerHTML = '<code class="' + (cls || '') + '">' + String(v).replace(/</g,'&lt;') + '</code>';
+}
+function grab(url, re, label) {
+  return fetch(url, {cache: 'reload'}).then(function (r) {
+    return r.text();
+  }).then(function (t) {
+    var m = t.match(re);
+    row(label, m ? m[1] : 'NOT FOUND', m ? 'ok' : 'bad');
+    return m ? m[1] : null;
+  }).catch(function (e) {
+    row(label, 'fetch failed: ' + e.message, 'bad');
+    return null;
+  });
+}
+row('this page', location.href);
+row('browser', navigator.userAgent.slice(0, 95));
+
+var store;
+try {
+  localStorage.setItem('vcfr-probe', '1');
+  localStorage.removeItem('vcfr-probe');
+  store = 'works';
+  row('localStorage', store, 'ok');
+} catch (e) {
+  store = 'BLOCKED (' + e.name + ')';
+  row('localStorage', store, 'bad');
+}
+try {
+  var st = localStorage.getItem('vcfr-state');
+  row('deck position in storage', st ? st.slice(0, 120) + '…' : 'EMPTY — no deck has written one',
+      st ? 'ok' : 'warn');
+} catch (e) { row('deck position in storage', 'unreadable', 'bad'); }
+
+row('BroadcastChannel', ('BroadcastChannel' in window) ? 'available' : 'MISSING', ('BroadcastChannel' in window) ? 'ok' : 'bad');
+
+Promise.all([
+  grab('present.js', /BUILD = (\d+)/, 'present.js on the server'),
+  grab('presenter.js', /PBUILD = (\d+)/, 'presenter.js on the server'),
+  grab('index.html', /present\.js\?v=(\d+)/, 'index.html asks for present.js v')
+]).then(function (v) {
+  var w = window.open('presenter.html?check=' + Date.now(), 'vcfr-probe', 'width=500,height=360');
+  setTimeout(function () {
+    var r;
+    if (!w) r = 'window.open was BLOCKED by the browser';
+    else if (w.closed) r = 'the opened window closed itself';
+    else {
+      try { r = 'opened, and this page can reach it: ' + (typeof w.document); }
+      catch (e) { r = 'opened, but this page CANNOT reach it (' + e.name + ')'; }
+    }
+    row('window.open test', r, /BLOCK|CANNOT/.test(r) ? 'bad' : 'ok');
+    if (w && !w.closed) w.close();
+    document.getElementById('verdict').textContent =
+      'Send Richard a screenshot of this table, or just the red lines.';
+  }, 1500);
+});
+</script>
+</body>
+</html>
