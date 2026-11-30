@@ -32,3 +32,20 @@ UK). Publishing the same slides openly on the web is not covered by it. If
 the deck is going to gh-pages, the safe move is to swap those three tiles for
 freely licensed images in the published copy, or to publish without slide 3's
 pictures.
+
+## VS Code screenshots
+
+| File | Source | Rights |
+| --- | --- | --- |
+| `vscode-scm.png` | [Source Control overview](https://code.visualstudio.com/docs/sourcecontrol/overview), Visual Studio Code documentation | © Microsoft |
+| `vscode-conflict.png` | same page, merge conflict editor | © Microsoft |
+
+Both are reproduced unmodified at tile size to show the GUI equivalent of a
+command on the slide, and the slide says whose they are.
+
+## The comic
+
+`xkcd-git.png` is xkcd 1597, https://xkcd.com/1597/, CC BY-NC 2.5. It replaces
+the smaller `image.png` from the original deck and comes from xkcd's own 2x
+file, so it is rendered down rather than up.
+

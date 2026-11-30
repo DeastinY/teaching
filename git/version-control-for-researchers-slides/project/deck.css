@@ -337,6 +337,72 @@ a { color: var(--accent2); }
 .node.visible .xrow.rev { animation: xin-l 420ms ease 140ms both; }
 .node.visible .xrow.d2  { animation-delay: 300ms; }
 
+
+/* ---------- pseudo-live terminals ---------- */
+/* A session with a $ prompt types itself out; its output lines land after.
+   Pure CSS, because the published renderer runs no script of ours: the width
+   of a monospace span is animated from 0 to its character count in ch, with
+   a caret riding the right edge until the line is done. Annotated command
+   lists (no prompt) are left alone — they are reference, not a session. */
+@keyframes typing { from { width: 0; } }
+@keyframes caret  { from, 96% { border-right-color: var(--accent); }
+                    to        { border-right-color: transparent; } }
+.ty {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: bottom;
+  border-right: 2px solid transparent;
+}
+.visible .ty-out { animation: fadeline 240ms ease both; }
+
+.c8 { width: 8ch; }
+.c10 { width: 10ch; }
+.c13 { width: 13ch; }
+.c19 { width: 19ch; }
+.c22 { width: 22ch; }
+.c23 { width: 23ch; }
+.c25 { width: 25ch; }
+.c27 { width: 27ch; }
+.c39 { width: 39ch; }
+.c45 { width: 45ch; }
+.c58 { width: 58ch; }
+
+.visible .c8 { animation: typing 288ms linear both, caret 288ms step-end both; }
+.visible .c10 { animation: typing 360ms linear both, caret 360ms step-end both; }
+.visible .c13 { animation: typing 468ms linear both, caret 468ms step-end both; }
+.visible .c19 { animation: typing 684ms linear both, caret 684ms step-end both; }
+.visible .c22 { animation: typing 792ms linear both, caret 792ms step-end both; }
+.visible .c23 { animation: typing 828ms linear both, caret 828ms step-end both; }
+.visible .c25 { animation: typing 900ms linear both, caret 900ms step-end both; }
+.visible .c27 { animation: typing 972ms linear both, caret 972ms step-end both; }
+.visible .c39 { animation: typing 1404ms linear both, caret 1404ms step-end both; }
+.visible .c45 { animation: typing 1620ms linear both, caret 1620ms step-end both; }
+.visible .c58 { animation: typing 2088ms linear both, caret 2088ms step-end both; }
+
+/* Delays must stay below the rules above: they override the shorthand. */
+.visible .d520 { animation-delay: 520ms; }
+.visible .d740 { animation-delay: 740ms; }
+.visible .d952 { animation-delay: 952ms; }
+.visible .d960 { animation-delay: 960ms; }
+.visible .d988 { animation-delay: 988ms; }
+.visible .d1208 { animation-delay: 1208ms; }
+.visible .d1408 { animation-delay: 1408ms; }
+.visible .d1428 { animation-delay: 1428ms; }
+.visible .d1648 { animation-delay: 1648ms; }
+.visible .d1780 { animation-delay: 1780ms; }
+.visible .d1928 { animation-delay: 1928ms; }
+.visible .d2000 { animation-delay: 2000ms; }
+.visible .d2220 { animation-delay: 2220ms; }
+.visible .d2248 { animation-delay: 2248ms; }
+.visible .d2492 { animation-delay: 2492ms; }
+.visible .d2696 { animation-delay: 2696ms; }
+.visible .d3012 { animation-delay: 3012ms; }
+.visible .d3280 { animation-delay: 3280ms; }
+.visible .d3500 { animation-delay: 3500ms; }
+.visible .d3532 { animation-delay: 3532ms; }
+.visible .d4632 { animation-delay: 4632ms; }
+
 /* ---------- the screenshot, full size, as the last click ---------- */
 /* A second <img> on the same source rather than scaling the first: there is
    no z-index here, so an overlay has to be the last thing in the section and
@@ -352,8 +418,11 @@ a { color: var(--accent2); }
   border-radius: 18px;
   padding: 24px;
   display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
-.zoom img { width: 100%; height: 100%; object-fit: contain; }
+.zoom img { width: 100%; height: 100%; flex: 1; min-height: 0; object-fit: contain; }
+.zoomcap { font-size: 24px; line-height: 1.35; color: var(--dim); text-align: center; }
 .light .zoom { background: var(--lightbg); }
 
 .fragment {
