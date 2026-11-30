@@ -329,7 +329,7 @@ function showJump() {
 /* ---------------------------------------------------------------- events */
 
 const KEY_NEXT = new Set(['ArrowRight', ' ', 'Spacebar', 'PageDown', 'j', 'n']);
-const KEY_PREV = new Set(['ArrowLeft', 'PageUp', 'k', 'p']);
+const KEY_PREV = new Set(['ArrowLeft', 'PageUp', 'k']);   // 'p' opens the presenter
 
 document.addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
