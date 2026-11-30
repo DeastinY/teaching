@@ -408,6 +408,7 @@ a { color: var(--accent2); }
 .c64 { width: 64ch; }
 .c68 { width: 68ch; }
 
+.visible .c7 { animation: typing 210ms linear both, caret 210ms step-end forwards; }
 .visible .c8 { animation: typing 240ms linear both, caret 240ms step-end forwards; }
 .visible .c9 { animation: typing 270ms linear both, caret 270ms step-end forwards; }
 .visible .c10 { animation: typing 300ms linear both, caret 300ms step-end forwards; }
@@ -419,6 +420,7 @@ a { color: var(--accent2); }
 .visible .c19 { animation: typing 570ms linear both, caret 570ms step-end forwards; }
 .visible .c20 { animation: typing 600ms linear both, caret 600ms step-end forwards; }
 .visible .c21 { animation: typing 630ms linear both, caret 630ms step-end forwards; }
+.visible .c22 { animation: typing 660ms linear both, caret 660ms step-end forwards; }
 .visible .c23 { animation: typing 690ms linear both, caret 690ms step-end forwards; }
 .visible .c25 { animation: typing 750ms linear both, caret 750ms step-end forwards; }
 .visible .c26 { animation: typing 780ms linear both, caret 780ms step-end forwards; }
@@ -429,7 +431,9 @@ a { color: var(--accent2); }
 .visible .c35 { animation: typing 1050ms linear both, caret 1050ms step-end forwards; }
 .visible .c39 { animation: typing 1170ms linear both, caret 1170ms step-end forwards; }
 .visible .c40 { animation: typing 1200ms linear both, caret 1200ms step-end forwards; }
+.visible .c41 { animation: typing 1230ms linear both, caret 1230ms step-end forwards; }
 .visible .c42 { animation: typing 1260ms linear both, caret 1260ms step-end forwards; }
+.visible .c43 { animation: typing 1290ms linear both, caret 1290ms step-end forwards; }
 .visible .c44 { animation: typing 1320ms linear both, caret 1320ms step-end forwards; }
 .visible .c45 { animation: typing 1350ms linear both, caret 1350ms step-end forwards; }
 .visible .c48 { animation: typing 1440ms linear both, caret 1440ms step-end forwards; }
@@ -444,44 +448,32 @@ a { color: var(--accent2); }
 
 .anim.c5 { animation: typing 80ms linear both, caret 80ms step-end forwards; }
 .anim.c7 { animation: typing 112ms linear both, caret 112ms step-end forwards; }
-.anim.c9 { animation: typing 144ms linear both, caret 144ms step-end forwards; }
 .anim.c12 { animation: typing 192ms linear both, caret 192ms step-end forwards; }
 .anim.c13 { animation: typing 208ms linear both, caret 208ms step-end forwards; }
-.anim.c16 { animation: typing 256ms linear both, caret 256ms step-end forwards; }
 .anim.c18 { animation: typing 288ms linear both, caret 288ms step-end forwards; }
 .anim.c19 { animation: typing 304ms linear both, caret 304ms step-end forwards; }
 .anim.c20 { animation: typing 320ms linear both, caret 320ms step-end forwards; }
-.anim.c22 { animation: typing 352ms linear both, caret 352ms step-end forwards; }
 .anim.c23 { animation: typing 368ms linear both, caret 368ms step-end forwards; }
 .anim.c24 { animation: typing 384ms linear both, caret 384ms step-end forwards; }
 .anim.c25 { animation: typing 400ms linear both, caret 400ms step-end forwards; }
 .anim.c30 { animation: typing 480ms linear both, caret 480ms step-end forwards; }
 .anim.c38 { animation: typing 608ms linear both, caret 608ms step-end forwards; }
-.anim.c41 { animation: typing 656ms linear both, caret 656ms step-end forwards; }
-.anim.c42 { animation: typing 672ms linear both, caret 672ms step-end forwards; }
-.anim.c43 { animation: typing 688ms linear both, caret 688ms step-end forwards; }
-.anim.c44 { animation: typing 704ms linear both, caret 704ms step-end forwards; }
-.anim.c48 { animation: typing 768ms linear both, caret 768ms step-end forwards; }
 .anim.c50 { animation: typing 800ms linear both, caret 800ms step-end forwards; }
 .anim.c53 { animation: typing 848ms linear both, caret 848ms step-end forwards; }
 .anim.c54 { animation: typing 864ms linear both, caret 864ms step-end forwards; }
 
 /* Delays stay below the rules above, which would otherwise reset them. */
-.visible .d182, .anim.d182 { animation-delay: 182ms; }
 .visible .d278, .anim.d278 { animation-delay: 278ms; }
+.visible .d350, .anim.d350 { animation-delay: 350ms; }
 .visible .d390, .anim.d390 { animation-delay: 390ms; }
 .visible .d410, .anim.d410 { animation-delay: 410ms; }
 .visible .d440, .anim.d440 { animation-delay: 440ms; }
 .visible .d530, .anim.d530 { animation-delay: 530ms; }
-.visible .d572, .anim.d572 { animation-delay: 572ms; }
 .visible .d640, .anim.d640 { animation-delay: 640ms; }
 .visible .d650, .anim.d650 { animation-delay: 650ms; }
 .visible .d652, .anim.d652 { animation-delay: 652ms; }
 .visible .d668, .anim.d668 { animation-delay: 668ms; }
 .visible .d680, .anim.d680 { animation-delay: 680ms; }
-.visible .d726, .anim.d726 { animation-delay: 726ms; }
-.visible .d742, .anim.d742 { animation-delay: 742ms; }
-.visible .d754, .anim.d754 { animation-delay: 754ms; }
 .visible .d770, .anim.d770 { animation-delay: 770ms; }
 .visible .d830, .anim.d830 { animation-delay: 830ms; }
 .visible .d850, .anim.d850 { animation-delay: 850ms; }
@@ -492,18 +484,17 @@ a { color: var(--accent2); }
 .visible .d1010, .anim.d1010 { animation-delay: 1010ms; }
 .visible .d1058, .anim.d1058 { animation-delay: 1058ms; }
 .visible .d1070, .anim.d1070 { animation-delay: 1070ms; }
-.visible .d1080, .anim.d1080 { animation-delay: 1080ms; }
 .visible .d1090, .anim.d1090 { animation-delay: 1090ms; }
 .visible .d1190, .anim.d1190 { animation-delay: 1190ms; }
 .visible .d1192, .anim.d1192 { animation-delay: 1192ms; }
 .visible .d1290, .anim.d1290 { animation-delay: 1290ms; }
-.visible .d1294, .anim.d1294 { animation-delay: 1294ms; }
+.visible .d1370, .anim.d1370 { animation-delay: 1370ms; }
+.visible .d1400, .anim.d1400 { animation-delay: 1400ms; }
+.visible .d1440, .anim.d1440 { animation-delay: 1440ms; }
 .visible .d1460, .anim.d1460 { animation-delay: 1460ms; }
-.visible .d1484, .anim.d1484 { animation-delay: 1484ms; }
 .visible .d1490, .anim.d1490 { animation-delay: 1490ms; }
 .visible .d1512, .anim.d1512 { animation-delay: 1512ms; }
 .visible .d1550, .anim.d1550 { animation-delay: 1550ms; }
-.visible .d1564, .anim.d1564 { animation-delay: 1564ms; }
 .visible .d1580, .anim.d1580 { animation-delay: 1580ms; }
 .visible .d1690, .anim.d1690 { animation-delay: 1690ms; }
 .visible .d1730, .anim.d1730 { animation-delay: 1730ms; }
@@ -524,12 +515,15 @@ a { color: var(--accent2); }
 .visible .d2420, .anim.d2420 { animation-delay: 2420ms; }
 .visible .d2440, .anim.d2440 { animation-delay: 2440ms; }
 .visible .d2466, .anim.d2466 { animation-delay: 2466ms; }
+.visible .d2470, .anim.d2470 { animation-delay: 2470ms; }
 .visible .d2616, .anim.d2616 { animation-delay: 2616ms; }
 .visible .d2680, .anim.d2680 { animation-delay: 2680ms; }
 .visible .d2780, .anim.d2780 { animation-delay: 2780ms; }
+.visible .d2800, .anim.d2800 { animation-delay: 2800ms; }
 .visible .d2830, .anim.d2830 { animation-delay: 2830ms; }
 .visible .d2860, .anim.d2860 { animation-delay: 2860ms; }
 .visible .d2878, .anim.d2878 { animation-delay: 2878ms; }
+.visible .d2950, .anim.d2950 { animation-delay: 2950ms; }
 .visible .d2980, .anim.d2980 { animation-delay: 2980ms; }
 .visible .d3030, .anim.d3030 { animation-delay: 3030ms; }
 .visible .d3040, .anim.d3040 { animation-delay: 3040ms; }
@@ -790,7 +784,7 @@ a { color: var(--accent2); }
 /* A git error quoted verbatim, and a commit message being judged. Both need
    the monospace face, and an inline font-family would be dropped. */
 .errline { font-family: var(--mono); font-size: 25px; line-height: 1.4; color: var(--accent2); }
-.msgline { font-family: var(--mono); font-size: 24px; line-height: 1.45; color: var(--ink); }
+.msgline { font-family: var(--mono); font-size: 30px; line-height: 1.45; color: var(--ink); }
 
 /* ---------- QR tile ---------- */
 /* Black on white, on its own white card: the deck's background is too dark

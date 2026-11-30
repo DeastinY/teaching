@@ -1,28 +1,28 @@
 <section id="setup" class="content" data-transition="fade">
 <h2>Initial Setup</h2>
 <div class="rowt">
-<div class="col grow">
+<div class="col grow fragment">
 <h3>Install Git</h3>
 <div class="term">
-<p class="cmt"><span class="ty c7 d0 anim"># Linux</span></p>
-<p class="cmd"><span class="ty c20 d182 anim">sudo apt install git</span></p>
-<p class="cmt sp"><span class="ty c7 d572 anim"># macOS</span></p>
-<p class="cmd"><span class="ty c16 d754 anim">brew install git</span></p>
-<p class="cmt sp"><span class="ty c9 d1080 anim"># Windows</span></p>
-<p class="cmd"><span class="ty c22 d1294 anim">winget install Git.Git</span></p>
+<p class="cmt"><span class="ty c7 d0"># Linux</span></p>
+<p class="cmd"><span class="ty c20 d350">sudo apt install git</span></p>
+<p class="cmt sp"><span class="ty c7 d1090"># macOS</span></p>
+<p class="cmd"><span class="ty c16 d1440">brew install git</span></p>
+<p class="cmt sp"><span class="ty c9 d2060"># Windows</span></p>
+<p class="cmd"><span class="ty c22 d2470">winget install Git.Git</span></p>
 </div>
 </div>
-<div class="col grow">
+<div class="col grow fragment">
 <h3>Configure Git</h3>
 <div class="term">
-<p class="cmd"><span class="ty c41 d0 anim">git config --global user.name "Your Name"</span></p>
-<p class="cmd sp"><span class="ty c48 d726 anim">git config --global user.email "you@example.org"</span></p>
-<p class="cmd sp"><span class="ty c43 d1564 anim">git config --global init.defaultBranch main</span></p>
+<p class="cmd"><span class="ty c41 d0">git config --global user.name "Your Name"</span></p>
+<p class="cmd sp"><span class="ty c48 d1370">git config --global user.email "you@example.org"</span></p>
+<p class="cmd sp"><span class="ty c43 d2950">git config --global init.defaultBranch main</span></p>
 </div>
 </div>
 </div>
-<div class="panel">
-<p class="body">Not a CLI person? GitHub Desktop or your editor's built-in Git panel (e.g. VS Code) cover the same workflow with buttons instead of commands — this workshop uses the command line because it's the same everywhere.</p>
+<div class="panel fragment">
+<p class="body">Not a CLI person? The next slide is this same workflow with buttons. The workshop uses the command line because it is the one thing that looks identical on every machine in this room.</p>
 </div>
 <p class="pageno"></p>
 <aside>If this is hands-on, stop here and make sure everyone actually has Git before moving on. The name and email go into every commit you ever make, so set them before the first commit rather than fixing them afterwards. The default-branch setting is the one people miss: without it, older Git versions still create a branch called master while every tutorial says main.</aside>
