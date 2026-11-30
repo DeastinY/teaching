@@ -328,6 +328,34 @@ a { color: var(--accent2); }
 .sline.s11 { animation-delay: 700ms; }
 .sline.s12 { animation-delay: 770ms; }
 
+/* Each arrow slides in the way it points, so the direction of travel reads
+   before anyone has parsed the label. The pair staggers; .d2 must stay below
+   the two shorthand rules or they would reset its delay. */
+@keyframes xin-r { from { opacity: 0; transform: translateX(-46px); } }
+@keyframes xin-l { from { opacity: 0; transform: translateX( 46px); } }
+.node.visible .xrow     { animation: xin-r 420ms ease 140ms both; }
+.node.visible .xrow.rev { animation: xin-l 420ms ease 140ms both; }
+.node.visible .xrow.d2  { animation-delay: 300ms; }
+
+/* ---------- the screenshot, full size, as the last click ---------- */
+/* A second <img> on the same source rather than scaling the first: there is
+   no z-index here, so an overlay has to be the last thing in the section and
+   paint over the flow by document order. */
+.zoom {
+  position: absolute;
+  left: 96px;
+  right: 96px;
+  top: 88px;
+  bottom: 96px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 24px;
+  display: flex;
+}
+.zoom img { width: 100%; height: 100%; object-fit: contain; }
+.light .zoom { background: var(--lightbg); }
+
 .fragment {
   opacity: 0;
   transform: translateY(14px);
