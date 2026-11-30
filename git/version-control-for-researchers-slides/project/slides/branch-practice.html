@@ -55,11 +55,11 @@
 
 </div>
 <div class="term fragment">
-<p class="cmt sline s1"># Create and switch to a new branch</p>
-<p class="cmd sline s2">git switch -c new_feature<span class="cmt">    # older: git checkout -b</span></p>
-<p class="cmt sp sline s3"># Merge changes back to main</p>
-<p class="cmd sline s4">git switch main</p>
-<p class="cmd sline s5">git merge new_feature</p>
+<p class="cmt"><span class="ty c35 d0"># Create and switch to a new branch</span></p>
+<p class="cmd"><span class="ty c53 d1190">git switch -c new_feature<span class="cmt">    # older: git checkout -b</span></span></p>
+<p class="cmt sp"><span class="ty c28 d2920"># Merge changes back to main</span></p>
+<p class="cmd"><span class="ty c15 d3900">git switch main</span></p>
+<p class="cmd"><span class="ty c21 d4490">git merge new_feature</span></p>
 </div>
 <p class="pageno"></p>
 <aside>Demonstrate this rather than reading it. The deletion afterwards surprises people who expect it to destroy work — once the branch is merged its commits live in main, and the branch name was only a label. If someone asks about rebase: it exists, it rewrites history to produce a straight line, and it is not worth learning until merging feels routine.</aside>
