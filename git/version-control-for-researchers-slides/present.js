@@ -160,7 +160,7 @@ function show(i, atStep, opts = {}) {
 
   cur = i;
   step = Math.max(0, Math.min(to.frags.length, atStep));
-  applyFragments(to, step);
+  applyFragments(to, step, changed);
   if (changed) replayArrival(to);
   paint();
 }
@@ -199,8 +199,17 @@ function replayArrival(slide) {
   });
 }
 
-function applyFragments(slide, n) {
+/* `instant` is for a slide change. Without it, arriving on a slide that was
+ * left fully built plays the .fragment transition in reverse, so the whole
+ * slide shows for 380ms and then fades back to its first step. Suppressing the
+ * transition for one frame makes the new slide arrive already at its step. */
+function applyFragments(slide, n, instant) {
+  if (instant) slide.section.classList.add('no-fx');
   slide.frags.forEach((f, idx) => f.classList.toggle('visible', idx < n));
+  if (instant) {
+    void slide.section.offsetWidth;
+    slide.section.classList.remove('no-fx');
+  }
 }
 
 function next() {

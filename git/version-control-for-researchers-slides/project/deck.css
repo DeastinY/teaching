@@ -370,6 +370,12 @@ a { color: var(--accent2); }
 .node x-icon { width: 52px; height: 52px; color: var(--accent2); }
 .node .nname { font-size: 30px; font-weight: 600; color: var(--ink); }
 .node .nsub { font-size: 24px; line-height: 1.35; color: var(--dim); text-align: center; }
+/* The arrows live inside the node they reach, so one click brings the box and
+   its link together. They are pinned into the row's gap, which is why .rowc on
+   that slide is set wide enough to hold them: 190 for the arrows + 26 either
+   side. Last child of the node, so the renderer never paints them behind it. */
+.node { position: relative; }
+.node .xchg { position: absolute; left: -216px; top: 0; bottom: 0; justify-content: center; }
 .xchg { width: 190px; display: flex; flex-direction: column; gap: 22px; }
 .xrow { display: flex; flex-direction: column; gap: 8px; }
 .xrow .xlbl { font-family: var(--mono); font-size: 24px; color: var(--accent); }
@@ -506,3 +512,9 @@ a { color: var(--accent2); }
 }
 .light .credit { color: var(--lightmute); }
 .shotcap { font-size: 24px; line-height: 1.4; color: var(--dim); }
+
+/* ---------- QR tile ---------- */
+/* Black on white, on its own white card: the deck's background is too dark
+   for a reader to find the quiet zone. The image already carries one. */
+.qr { background: #FFFFFF; border-radius: 18px; padding: 14px; display: flex; }
+.qr img { width: 252px; height: 252px; display: block; }
