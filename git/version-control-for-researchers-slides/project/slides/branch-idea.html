@@ -1,43 +1,32 @@
 <section id="branch-idea" class="content" data-transition="fade">
 <h2>Branching and Merging: The Idea</h2>
 <div class="gfx" style="height:470px">
-<svg width="1664" height="470" viewBox="0 0 1664 470" aria-label="A commit graph drawing itself. The main line runs left to right. A colleague's branch splits upward after the second commit, gains two commits and merges back. Your own branch splits downward later, gains two commits and merges back after that.">
-
-<path class="anim gstep gs2"  d="M160 250 H340"  stroke="#4A5668" stroke-width="5" fill="none"/>
-<path class="anim gstep gs6"  d="M340 250 H600"  stroke="#4A5668" stroke-width="5" fill="none"/>
-<path class="anim gstep gs13" d="M600 250 H900"  stroke="#4A5668" stroke-width="5" fill="none"/>
-<path class="anim gstep gs18" d="M900 250 H1240" stroke="#4A5668" stroke-width="5" fill="none"/>
-<path class="anim gstep gs20" d="M1240 250 H1460" stroke="#4A5668" stroke-width="5" fill="none"/>
-
-<path class="anim gstep gs4"  d="M340 250 C 420 250 440 90 520 90"   stroke="#F2884E" stroke-width="5" fill="none"/>
-<path class="anim gstep gs8"  d="M520 90 H720"                        stroke="#F2884E" stroke-width="5" fill="none"/>
-<path class="anim gstep gs12" d="M720 90 C 800 90 820 250 900 250"    stroke="#F2884E" stroke-width="5" fill="none"/>
-
-<path class="anim gstep gs10" d="M600 250 C 680 250 700 410 780 410"  stroke="#5EA9E8" stroke-width="5" fill="none"/>
-<path class="anim gstep gs15" d="M780 410 H1020"                      stroke="#5EA9E8" stroke-width="5" fill="none"/>
-<path class="anim gstep gs17" d="M1020 410 C 1100 410 1160 250 1240 250" stroke="#5EA9E8" stroke-width="5" fill="none"/>
-
-<circle class="anim gstep gs1"  cx="160"  cy="250" r="17" fill="#1C222C" stroke="#9AA7B8" stroke-width="5"/>
-<circle class="anim gstep gs3"  cx="340"  cy="250" r="17" fill="#1C222C" stroke="#9AA7B8" stroke-width="5"/>
-<circle class="anim gstep gs7"  cx="600"  cy="250" r="17" fill="#1C222C" stroke="#9AA7B8" stroke-width="5"/>
-<circle class="anim gstep gs14" cx="900"  cy="250" r="21" fill="#F2884E" stroke="#F2884E" stroke-width="5"/>
-<circle class="anim gstep gs19" cx="1240" cy="250" r="21" fill="#5EA9E8" stroke="#5EA9E8" stroke-width="5"/>
-<circle class="anim gstep gs21" cx="1460" cy="250" r="17" fill="#1C222C" stroke="#9AA7B8" stroke-width="5"/>
-
-<circle class="anim gstep gs5"  cx="520" cy="90" r="17" fill="#1C222C" stroke="#F2884E" stroke-width="5"/>
-<circle class="anim gstep gs9"  cx="720" cy="90" r="17" fill="#1C222C" stroke="#F2884E" stroke-width="5"/>
-
-<circle class="anim gstep gs11" cx="780"  cy="410" r="17" fill="#1C222C" stroke="#5EA9E8" stroke-width="5"/>
-<circle class="anim gstep gs16" cx="1020" cy="410" r="17" fill="#1C222C" stroke="#5EA9E8" stroke-width="5"/>
+<svg width="1664" height="470" viewBox="0 0 1664 470" aria-label="A commit graph that draws itself in one continuous motion. Main extends left to right. A colleague's branch peels upward and runs alongside it; your own branch peels downward. An urgent fix lands on main and is drawn up into the colleague's branch only. Both branches curve back into main, and yours merges without ever having taken the fix.">
+<path class="anim p1380 t180" d="M140 250 H1520" stroke="#4A5668" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="1380"/>
+<path class="anim p889 t725" d="M320 250 C 390 250 410 90 480 90 H880 C 960 90 980 250 1060 250" stroke="#F2884E" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="889"/>
+<path class="anim p917 t1392" d="M540 250 C 620 250 640 410 820 410 H1120 C 1210 410 1250 250 1340 250" stroke="#5EA9E8" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="917"/>
+<path class="anim p251 t1877" d="M700 250 C 770 250 800 90 880 90" stroke="#E0574B" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="251"/>
+<circle class="anim gdot t180" cx="140" cy="250" r="17" fill="#1C222C" stroke="#9AA7B8" stroke-width="5"/>
+<circle class="anim gdot t725" cx="320" cy="250" r="17" fill="#1C222C" stroke="#9AA7B8" stroke-width="5"/>
+<circle class="anim gdot t1392" cx="540" cy="250" r="17" fill="#1C222C" stroke="#9AA7B8" stroke-width="5"/>
+<circle class="anim gdot t1877" cx="700" cy="250" r="19" fill="#E0574B" stroke="#E0574B" stroke-width="5"/>
+<circle class="anim gdot t2968" cx="1060" cy="250" r="21" fill="#F2884E" stroke="#F2884E" stroke-width="5"/>
+<circle class="anim gdot t3816" cx="1340" cy="250" r="21" fill="#5EA9E8" stroke="#5EA9E8" stroke-width="5"/>
+<circle class="anim gdot t4362" cx="1520" cy="250" r="17" fill="#1C222C" stroke="#9AA7B8" stroke-width="5"/>
+<circle class="anim gdot t1322" cx="480" cy="90" r="17" fill="#1C222C" stroke="#F2884E" stroke-width="5"/>
+<circle class="anim gdot t1726" cx="640" cy="90" r="17" fill="#1C222C" stroke="#F2884E" stroke-width="5"/>
+<circle class="anim gdot t2332" cx="880" cy="90" r="19" fill="#E0574B" stroke="#F2884E" stroke-width="5"/>
+<circle class="anim gdot t2278" cx="820" cy="410" r="17" fill="#1C222C" stroke="#5EA9E8" stroke-width="5"/>
+<circle class="anim gdot t3071" cx="1120" cy="410" r="17" fill="#1C222C" stroke="#5EA9E8" stroke-width="5"/>
 </svg>
-
-<p class="lab anim gstep gs2"    style="left:132px; top:282px; width:200px">main</p>
-<p class="lab-a anim gstep gs5"  style="left:430px; top:20px;  width:460px">class-imbalance &middot; a colleague</p>
-<p class="lab-b anim gstep gs11" style="left:690px; top:442px; width:460px">radiomics-features &middot; you</p>
-<p class="lab-a anim gstep gs14" style="left:840px; top:188px; width:200px">merged</p>
-<p class="lab-b anim gstep gs19" style="left:1180px; top:188px; width:200px">merged</p>
+<p class="lab anim gdot t180" style="left:112px; top:282px; width:200px">main</p>
+<p class="lab-a anim gdot t1322" style="left:392px; top:20px; width:460px">class-imbalance &middot; a colleague</p>
+<p class="lab-b anim gdot t2278" style="left:700px; top:442px; width:420px">radiomics-features &middot; you</p>
+<p class="lab-r anim gdot t1877" style="left:596px; top:186px; width:170px">hot-fix</p>
+<p class="lab-a anim gdot t2968" style="left:1004px; top:168px; width:200px">merged</p>
+<p class="lab-b anim gdot t3816" style="left:1172px; top:442px; width:480px">merged &mdash; never took the hot-fix</p>
 </div>
 <p class="lead">A branch is a second pointer into the same history — not a copy of your files. That is why making one is instant.</p>
 <p class="pageno"></p>
-<aside>Let it draw itself and narrate over the top; it takes about seven seconds and it restarts every time you come back to the slide. The two colours are two people working at the same time, which is the thing a static diagram never gets across — the orange branch and the blue one exist simultaneously and neither one blocks main. Point out that the two fat dots are merge commits, the only commits with two parents. Say the branch names out loud as an example of naming after what you are trying rather than after yourself: class-imbalance tells a collaborator something, richard-branch-2 does not.</aside>
+<aside>Let it draw and talk over the top; it takes about 4 seconds and restarts every time you come back to the slide. Main never stops moving, which is the thing a static diagram cannot show: the two coloured branches are being drawn at the same time as each other and at the same time as main, and neither blocks anything. The beat to wait for is the red one — an urgent fix lands on main, your colleague pulls it into their branch, and yours carries on without it. Nothing breaks because of that, but when the blue branch finally merges it is reconciling a week of main rather than an afternoon, which is the honest reason to pull from main regularly rather than a rule about tidiness. The two fat dots are merge commits, the only commits with two parents. Say the branch names out loud as naming after what you are trying rather than after yourself: class-imbalance tells a collaborator something, richard-branch-2 does not.</aside>
 </section>
