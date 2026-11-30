@@ -7,7 +7,7 @@
  * have run the thing once and know where it actually goes.
  */
 const CH = 'vcfr-deck';
-const PBUILD = 5;
+const PBUILD = 6;
 const bus = new BroadcastChannel(CH);
 
 const el = id => document.getElementById(id);
@@ -101,7 +101,22 @@ addEventListener('storage', e => {
   }
 });
 
+/* Straight out of the window that opened us. Same origin, so this is just a
+ * function call — nothing has to be delivered anywhere. Everything else below
+ * is a fallback for a presenter opened by hand, with no opener. */
+function readOpener() {
+  try {
+    const o = window.opener;
+    if (o && !o.closed && typeof o.__deckState === 'function') {
+      const st = o.__deckState();
+      if (st) { take(st); return true; }
+    }
+  } catch { /* gone, or another origin */ }
+  return false;
+}
+
 function poke() {
+  if (readOpener()) return;
   readStored();
   try { if (window.opener && window.opener.__deckAnnounce) window.opener.__deckAnnounce(); }
   catch { /* different origin, nothing to do */ }
@@ -112,18 +127,23 @@ function poke() {
  * message handler can take a moment to run. */
 let tries = 0;
 setInterval(() => {
-  readStored();                       // the one mechanism with nothing to go wrong
+  if (!readOpener()) readStored();    // opener first, storage as the fallback
   if (seen) return;
   if (tries++ < 10) poke();           // and still nudge the deck, early on
   if (tries > 4) {
     el('offline').hidden = false;
-    let why;
+    let opener = 'no opener';
     try {
-      why = localStorage.getItem('vcfr-state')
-        ? 'The deck has announced, but this page could not read it.'
-        : 'The deck window has not announced its position yet.';
-    } catch { why = 'This browser is blocking storage for the page.'; }
-    el('why').textContent = why;
+      const o = window.opener;
+      if (!o) opener = 'no opener';
+      else if (o.closed) opener = 'opener closed';
+      else if (typeof o.__deckState !== 'function') opener = 'opener has no deck (old script?)';
+      else opener = 'opener ok but no state';
+    } catch (e) { opener = 'opener blocked (' + e.name + ')'; }
+    let store;
+    try { store = localStorage.getItem('vcfr-state') ? 'storage has state' : 'storage empty'; }
+    catch (e) { store = 'storage blocked (' + e.name + ')'; }
+    el('why').textContent = `${opener} · ${store}`;
   }
 }, 400);
 poke();

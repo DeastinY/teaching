@@ -43,7 +43,7 @@ let step = 0;       // how many fragments are revealed on the current slide
  * this window owns the position and announces it, and echoes back arrow keys
  * sent from over there. ?preview=1 strips the chrome so the same page can be
  * used as a thumbnail inside it. */
-const BUILD = 5;                       // bump when present.js changes materially
+const BUILD = 6;                       // bump when present.js changes materially
 const PREVIEW = new URLSearchParams(location.search).has('preview');
 if (PREVIEW) document.body.classList.add('preview');
 const bus = 'BroadcastChannel' in window ? new BroadcastChannel('vcfr-deck') : null;
@@ -278,17 +278,25 @@ const prevSlide = () => show(Math.max(cur - 1, 0), 0);
 
 window.__deckAnnounce = () => announce();
 
-function announce() {
-  if (PREVIEW || !slides.length) return;
+/* The presenter reads this straight out of the opener window. Same origin, a
+ * plain function call — no channel, no storage, no event to be delivered. */
+window.__deckState = () => stateMsg();
+
+function stateMsg() {
+  if (!slides.length) return null;
   const s = slides[cur];
   const h = s.section.querySelector('h1, h2');
-  const msg = {
+  return {
     type: 'state', slide: cur + 1, total: slides.length, id: s.id,
     title: h ? h.textContent.trim() : s.id,
     step, steps: s.frags.length, notes: s.notes,
   };
-  // localStorage first: it crosses windows, survives a late-opening presenter,
-  // and needs no handshake — the presenter just reads the current value.
+}
+
+function announce() {
+  if (PREVIEW) return;
+  const msg = stateMsg();
+  if (!msg) return;
   try { localStorage.setItem('vcfr-state', JSON.stringify(msg)); } catch { /* private mode */ }
   if (bus) bus.postMessage(msg);
   if (presenterWin && !presenterWin.closed) {
