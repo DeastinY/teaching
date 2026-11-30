@@ -227,6 +227,37 @@ a { color: var(--accent2); }
 .gfx   { position: relative; width: 1664px; height: 340px; }
 .lab   { position: absolute; font-size: 26px; line-height: 1.3; color: var(--mute); }
 .lab-a { position: absolute; font-size: 26px; line-height: 1.3; color: var(--accent); }
+.lab-b { position: absolute; font-size: 26px; line-height: 1.3; color: var(--accent2); }
+
+/* The commit graph draws itself when the slide arrives: every segment, dot
+   and label fades in on its own beat. Opacity only — a transform on an SVG
+   child needs transform-box to behave, and this has to survive a renderer we
+   cannot test. .anim is what replayArrival resets, so it plays again every
+   time you come back; .anim.gstep outranks .anim's own rise animation. */
+@keyframes drawin { from { opacity: 0; } }
+.anim.gstep { animation: drawin 480ms ease both; }
+.anim.gs1 { animation-delay: 400ms; }
+.anim.gs2 { animation-delay: 700ms; }
+.anim.gs3 { animation-delay: 1000ms; }
+.anim.gs4 { animation-delay: 1300ms; }
+.anim.gs5 { animation-delay: 1600ms; }
+.anim.gs6 { animation-delay: 1900ms; }
+.anim.gs7 { animation-delay: 2200ms; }
+.anim.gs8 { animation-delay: 2500ms; }
+.anim.gs9 { animation-delay: 2800ms; }
+.anim.gs10 { animation-delay: 3100ms; }
+.anim.gs11 { animation-delay: 3400ms; }
+.anim.gs12 { animation-delay: 3700ms; }
+.anim.gs13 { animation-delay: 4000ms; }
+.anim.gs14 { animation-delay: 4300ms; }
+.anim.gs15 { animation-delay: 4600ms; }
+.anim.gs16 { animation-delay: 4900ms; }
+.anim.gs17 { animation-delay: 5200ms; }
+.anim.gs18 { animation-delay: 5500ms; }
+.anim.gs19 { animation-delay: 5800ms; }
+.anim.gs20 { animation-delay: 6100ms; }
+.anim.gs21 { animation-delay: 6400ms; }
+.anim.gs22 { animation-delay: 6700ms; }
 .steps { font-size: 29px; line-height: 1.45; color: var(--mute); padding-left: 34px; }
 .light .steps { color: var(--lightmute); }
 

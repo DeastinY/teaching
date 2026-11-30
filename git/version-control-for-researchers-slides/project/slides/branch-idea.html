@@ -1,25 +1,43 @@
 <section id="branch-idea" class="content" data-transition="fade">
 <h2>Branching and Merging: The Idea</h2>
-<div class="gfx">
-<svg width="1664" height="340" viewBox="0 0 1664 340" aria-label="A commit graph. The main line runs left to right with five commits. After the second commit a feature branch splits upward, gains two commits of its own, and curves back down to merge into main at the fourth commit.">
-<path d="M140 250 H1400" stroke="#4A5668" stroke-width="5" fill="none"/>
-<path d="M340 250 C 440 250 460 110 560 110" stroke="#F2884E" stroke-width="5" fill="none"/>
-<path d="M560 110 H780" stroke="#F2884E" stroke-width="5" fill="none"/>
-<path d="M780 110 C 900 110 1040 250 1140 250" stroke="#F2884E" stroke-width="5" fill="none"/>
-<circle cx="140" cy="250" r="17" fill="#1C222C" stroke="#9AA7B8" stroke-width="5"/>
-<circle cx="340" cy="250" r="17" fill="#1C222C" stroke="#9AA7B8" stroke-width="5"/>
-<circle cx="880" cy="250" r="17" fill="#1C222C" stroke="#9AA7B8" stroke-width="5"/>
-<circle cx="1140" cy="250" r="21" fill="#F2884E" stroke="#F2884E" stroke-width="5"/>
-<circle cx="1400" cy="250" r="17" fill="#1C222C" stroke="#9AA7B8" stroke-width="5"/>
-<circle cx="560" cy="110" r="17" fill="#1C222C" stroke="#F2884E" stroke-width="5"/>
-<circle cx="780" cy="110" r="17" fill="#1C222C" stroke="#F2884E" stroke-width="5"/>
+<div class="gfx" style="height:470px">
+<svg width="1664" height="470" viewBox="0 0 1664 470" aria-label="A commit graph drawing itself. The main line runs left to right. A colleague's branch splits upward after the second commit, gains two commits and merges back. Your own branch splits downward later, gains two commits and merges back after that.">
+
+<path class="anim gstep gs2"  d="M160 250 H340"  stroke="#4A5668" stroke-width="5" fill="none"/>
+<path class="anim gstep gs6"  d="M340 250 H600"  stroke="#4A5668" stroke-width="5" fill="none"/>
+<path class="anim gstep gs13" d="M600 250 H900"  stroke="#4A5668" stroke-width="5" fill="none"/>
+<path class="anim gstep gs18" d="M900 250 H1240" stroke="#4A5668" stroke-width="5" fill="none"/>
+<path class="anim gstep gs20" d="M1240 250 H1460" stroke="#4A5668" stroke-width="5" fill="none"/>
+
+<path class="anim gstep gs4"  d="M340 250 C 420 250 440 90 520 90"   stroke="#F2884E" stroke-width="5" fill="none"/>
+<path class="anim gstep gs8"  d="M520 90 H720"                        stroke="#F2884E" stroke-width="5" fill="none"/>
+<path class="anim gstep gs12" d="M720 90 C 800 90 820 250 900 250"    stroke="#F2884E" stroke-width="5" fill="none"/>
+
+<path class="anim gstep gs10" d="M600 250 C 680 250 700 410 780 410"  stroke="#5EA9E8" stroke-width="5" fill="none"/>
+<path class="anim gstep gs15" d="M780 410 H1020"                      stroke="#5EA9E8" stroke-width="5" fill="none"/>
+<path class="anim gstep gs17" d="M1020 410 C 1100 410 1160 250 1240 250" stroke="#5EA9E8" stroke-width="5" fill="none"/>
+
+<circle class="anim gstep gs1"  cx="160"  cy="250" r="17" fill="#1C222C" stroke="#9AA7B8" stroke-width="5"/>
+<circle class="anim gstep gs3"  cx="340"  cy="250" r="17" fill="#1C222C" stroke="#9AA7B8" stroke-width="5"/>
+<circle class="anim gstep gs7"  cx="600"  cy="250" r="17" fill="#1C222C" stroke="#9AA7B8" stroke-width="5"/>
+<circle class="anim gstep gs14" cx="900"  cy="250" r="21" fill="#F2884E" stroke="#F2884E" stroke-width="5"/>
+<circle class="anim gstep gs19" cx="1240" cy="250" r="21" fill="#5EA9E8" stroke="#5EA9E8" stroke-width="5"/>
+<circle class="anim gstep gs21" cx="1460" cy="250" r="17" fill="#1C222C" stroke="#9AA7B8" stroke-width="5"/>
+
+<circle class="anim gstep gs5"  cx="520" cy="90" r="17" fill="#1C222C" stroke="#F2884E" stroke-width="5"/>
+<circle class="anim gstep gs9"  cx="720" cy="90" r="17" fill="#1C222C" stroke="#F2884E" stroke-width="5"/>
+
+<circle class="anim gstep gs11" cx="780"  cy="410" r="17" fill="#1C222C" stroke="#5EA9E8" stroke-width="5"/>
+<circle class="anim gstep gs16" cx="1020" cy="410" r="17" fill="#1C222C" stroke="#5EA9E8" stroke-width="5"/>
 </svg>
-<p class="lab" style="left:112px; top:276px; width:200px">main</p>
-<p class="lab-a" style="left:545px; top:40px; width:300px">class-imbalance</p>
-<p class="lab" style="left:250px; top:276px; width:260px">branch starts</p>
-<p class="lab-a" style="left:1050px; top:276px; width:280px">merged back</p>
+
+<p class="lab anim gstep gs2"    style="left:132px; top:282px; width:200px">main</p>
+<p class="lab-a anim gstep gs5"  style="left:430px; top:20px;  width:460px">class-imbalance &middot; a colleague</p>
+<p class="lab-b anim gstep gs11" style="left:690px; top:442px; width:460px">radiomics-features &middot; you</p>
+<p class="lab-a anim gstep gs14" style="left:840px; top:188px; width:200px">merged</p>
+<p class="lab-b anim gstep gs19" style="left:1180px; top:188px; width:200px">merged</p>
 </div>
 <p class="lead">A branch is a second pointer into the same history — not a copy of your files. That is why making one is instant.</p>
 <p class="pageno"></p>
-<aside>Trace the orange line with a pointer while you talk. The merge commit at the end is the one with two parents, which is why the graph has a diamond in it. Say the branch name out loud as an example of naming after what you are trying, not after yourself: class-imbalance tells a collaborator something, richard-branch-2 does not.</aside>
+<aside>Let it draw itself and narrate over the top; it takes about seven seconds and it restarts every time you come back to the slide. The two colours are two people working at the same time, which is the thing a static diagram never gets across — the orange branch and the blue one exist simultaneously and neither one blocks main. Point out that the two fat dots are merge commits, the only commits with two parents. Say the branch names out loud as an example of naming after what you are trying rather than after yourself: class-imbalance tells a collaborator something, richard-branch-2 does not.</aside>
 </section>
