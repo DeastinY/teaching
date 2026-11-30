@@ -33,12 +33,14 @@ the deck is going to gh-pages, the safe move is to swap those three tiles for
 freely licensed images in the published copy, or to publish without slide 3's
 pictures.
 
-## VS Code screenshots
+## Editor and IDE screenshots
 
 | File | Source | Rights |
 | --- | --- | --- |
 | `vscode-scm.png` | [Source Control overview](https://code.visualstudio.com/docs/sourcecontrol/overview), Visual Studio Code documentation | © Microsoft |
 | `vscode-conflict.png` | same page, merge conflict editor | © Microsoft |
+| `rstudio-git.png` | [Version control with RStudio](https://docs.posit.co/ide/user/ide/guide/tools/version-control.html) | © Posit |
+| `jupyterlab-git.png` | the `jupyterlab-git` extension, screenshot from ReviewNB's write-up of it | © ReviewNB |
 
 Both are reproduced unmodified at tile size to show the GUI equivalent of a
 command on the slide, and the slide says whose they are.

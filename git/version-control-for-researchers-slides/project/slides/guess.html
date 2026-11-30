@@ -1,0 +1,25 @@
+<section id="guess" class="content" data-transition="fade">
+<div class="col">
+<h2>Which Message Earns Its Place?</h2>
+<p class="lead">One change, three ways of writing it down. Vote before you read on.</p>
+</div>
+<div class="rowt" style="flex:1; align-items:center">
+<div class="col grow">
+<div class="code">
+<p class="dim"><span class="ty c13 d0 anim">risk_model.py</span></p>
+<p class="del"><span class="ty c20 d278 anim">-    threshold = 0.5</span></p>
+<p class="add"><span class="ty c20 d668 anim">+    threshold = 0.8</span></p>
+<p class="del"><span class="ty c24 d1058 anim">-    class_weight = None</span></p>
+<p class="add"><span class="ty c30 d1512 anim">+    class_weight = "balanced"</span></p>
+</div>
+</div>
+<div class="col grow" style="gap:26px">
+<div class="nstep fragment"><p class="ncirc">A</p><p class="msgline">Update model</p></div>
+<div class="nstep fragment"><p class="ncirc">B</p><p class="msgline">Fix stuff after meeting</p></div>
+<div class="nstep fragment"><p class="ncirc">C</p><p class="msgline">Raise threshold to 0.8, balance classes: recall matters more than precision here</p></div>
+</div>
+</div>
+<p class="lead fragment">All three are true. Only <span class="key">C</span> answers the question you will actually ask in six months, which is <span class="key">why</span>.</p>
+<p class="pageno"></p>
+<aside>Make them commit to an answer before you reveal anything — a show of hands for A, B, C. Most rooms pick C once it is next to the others, and that is the point: nobody writes bad messages because they think bad messages are fine, they write them because they are alone with the change and it is obvious right now. Note that the diff already tells you what changed, so a message repeating it is wasted. If the room is quick, ask what C is missing — the answer is a ticket or issue number, and that is the one thing you cannot reconstruct later.</aside>
+</section>
