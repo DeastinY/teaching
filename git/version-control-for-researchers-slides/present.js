@@ -316,7 +316,10 @@ function paint() {
 
   el.fill.style.width = `${((cur + 1) / total) * 100}%`;
 
-  el.hint.dataset.build = String(BUILD);
+  if (!el.hint.dataset.build) {
+    el.hint.dataset.build = String(BUILD);
+    el.hint.textContent += ` \u00b7 b${BUILD}`;   // so a stale script is obvious
+  }
   el.notesWhere.textContent = `${cur + 1} · ${s.id}`;
   el.notesBody.textContent = s.notes || 'No speaker notes on this slide.';
 
