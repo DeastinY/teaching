@@ -291,6 +291,35 @@ a { color: var(--accent2); }
 .a3 { animation-delay: 270ms; }
 .a4 { animation-delay: 360ms; }
 
+/* The commit list unrolls down the line instead of arriving as a block: the
+   rows are not fragments of their own, so this costs no extra click. Explicit
+   r1-r5 classes rather than :nth-child, to stay on selectors the deck already
+   relies on. */
+@keyframes rollout {
+  from { opacity: 0; transform: translateX(-18px); }
+}
+.hist.visible .hrow    { animation: rollout 360ms ease both; }
+.hist.visible .hrow.r2 { animation-delay:  90ms; }
+.hist.visible .hrow.r3 { animation-delay: 180ms; }
+.hist.visible .hrow.r4 { animation-delay: 270ms; }
+.hist.visible .hrow.r5 { animation-delay: 360ms; }
+
+/* Terminal and code blocks that arrive as one fragment type themselves out a
+   line at a time. Opacity only — the comment further down explains why these
+   lines must not rise. Same shorthand-then-delay pattern as .anim / .a1-.a8,
+   so the delay rules have to stay below the rule that sets the animation. */
+@keyframes fadeline {
+  from { opacity: 0; }
+}
+.visible .sline { animation: fadeline 300ms ease both; }
+.sline.s2 { animation-delay:  70ms; }
+.sline.s3 { animation-delay: 140ms; }
+.sline.s4 { animation-delay: 210ms; }
+.sline.s5 { animation-delay: 280ms; }
+.sline.s6 { animation-delay: 350ms; }
+.sline.s7 { animation-delay: 420ms; }
+.sline.s8 { animation-delay: 490ms; }
+
 .fragment {
   opacity: 0;
   transform: translateY(14px);
