@@ -7,7 +7,8 @@
  * have run the thing once and know where it actually goes.
  */
 const CH = 'vcfr-deck';
-const PBUILD = 6;
+const PBUILD = 7;
+window.__PBUILD = PBUILD;
 const bus = new BroadcastChannel(CH);
 
 const el = id => document.getElementById(id);
@@ -143,7 +144,11 @@ setInterval(() => {
     let store;
     try { store = localStorage.getItem('vcfr-state') ? 'storage has state' : 'storage empty'; }
     catch (e) { store = 'storage blocked (' + e.name + ')'; }
-    el('why').textContent = `${opener} · ${store}`;
+    const verdict = `${opener} · ${store}`;
+    el('why').textContent = verdict;
+    el('headline').textContent = verdict;        // unmissable, in the big text
+    document.title = `b${PBUILD} — ${verdict}`;  // and in the window title
+    if (!window.__said) { window.__said = 1; console.warn('[presenter]', 'b' + PBUILD, verdict); }
   }
 }, 400);
 poke();
