@@ -37,6 +37,15 @@ const el = {
 const slides = [];
 let cur = 0;        // slide index
 let step = 0;       // how many fragments are revealed on the current slide
+
+/* The presenter window (presenter.html, opened with P) is a passive mirror:
+ * this window owns the position and announces it, and echoes back arrow keys
+ * sent from over there. ?preview=1 strips the chrome so the same page can be
+ * used as a thumbnail inside it. */
+const PREVIEW = new URLSearchParams(location.search).has('preview');
+if (PREVIEW) document.body.classList.add('preview');
+const bus = 'BroadcastChannel' in window ? new BroadcastChannel('vcfr-deck') : null;
+let presenterWin = null;
 let jumpBuf = '';
 
 /* ---------------------------------------------------------------- load */
@@ -212,6 +221,28 @@ function applyFragments(slide, n, instant) {
   }
 }
 
+function openPresenter() {
+  if (PREVIEW) return;
+  if (presenterWin && !presenterWin.closed) { presenterWin.focus(); return; }
+  presenterWin = window.open('presenter.html', 'vcfr-presenter',
+    'width=1280,height=800,noopener=no');
+  window.setTimeout(announce, 600);
+}
+
+if (bus) {
+  bus.onmessage = e => {
+    if (!e.data || PREVIEW) return;
+    if (e.data.type === 'hello') announce();
+    if (e.data.type === 'key') {
+      const k = e.data.key;
+      if (k === 'ArrowRight' || k === 'PageDown') next();
+      else if (k === 'ArrowLeft' || k === 'PageUp') prev();
+      else if (k === 'Home') show(0, 0);
+      else if (k === 'End') show(slides.length - 1, 0);
+    }
+  };
+}
+
 function next() {
   const s = slides[cur];
   if (step < s.frags.length) {
@@ -238,6 +269,17 @@ const nextSlide = () => show(Math.min(cur + 1, slides.length - 1), 0);
 const prevSlide = () => show(Math.max(cur - 1, 0), 0);
 
 /* ---------------------------------------------------------------- chrome */
+
+function announce() {
+  if (!bus || PREVIEW) return;
+  const s = slides[cur];
+  const h = s.section.querySelector('h1, h2');
+  bus.postMessage({
+    type: 'state', slide: cur + 1, total: slides.length, id: s.id,
+    title: h ? h.textContent.trim() : s.id,
+    step, steps: s.frags.length, notes: s.notes,
+  });
+}
 
 function paint() {
   const s = slides[cur];
@@ -317,6 +359,7 @@ document.addEventListener('keydown', e => {
     case 'End': show(slides.length - 1, 0); e.preventDefault(); break;
     case 'o': case 'O': toggleOverview(); break;
     case 's': case 'S': el.notes.hidden = !el.notes.hidden; break;
+    case 'p': case 'P': openPresenter(); break;
     case 'f': case 'F':
       if (document.fullscreenElement) document.exitFullscreen();
       else document.documentElement.requestFullscreen().catch(() => {});

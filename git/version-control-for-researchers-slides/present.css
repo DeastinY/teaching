@@ -241,3 +241,10 @@ body[data-mode="overview"] .slot .fragment { opacity: 1; transform: none; }
 /* Set while a slide change applies its fragment state, so the incoming slide
  * does not play its reveals backwards on the way in. See applyFragments. */
 .no-fx .fragment { transition: none; }
+
+/* ?preview=1 — the deck as a thumbnail inside the presenter window. */
+body.preview #bar,
+body.preview .edge,
+body.preview #notes,
+body.preview #help,
+body.preview #jump { display: none !important; }

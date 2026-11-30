@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Presenter · Version Control for Researchers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="presenter.css">
+</head>
+<body>
+<header>
+  <div id="pos">—</div>
+  <div id="title">—</div>
+  <div id="clock">--:--</div>
+</header>
+
+<main>
+  <section id="left">
+    <div id="cues"></div>
+    <details id="full">
+      <summary>Full note</summary>
+      <p id="full-body"></p>
+    </details>
+  </section>
+
+  <aside id="right">
+    <div class="pane">
+      <p class="plabel">Now</p>
+      <div class="frame"><iframe id="now" title="Current slide"></iframe></div>
+    </div>
+    <div class="pane">
+      <p class="plabel">Next <span id="next-title"></span></p>
+      <div class="frame"><iframe id="next" title="Next slide"></iframe></div>
+      <ul id="next-cues"></ul>
+    </div>
+  </aside>
+</main>
+
+<footer>
+  <div id="timer">0:00</div>
+  <div id="tkeys">space start / pause &middot; R reset &middot; &larr; &rarr; move the deck</div>
+  <div id="steps">—</div>
+</footer>
+
+<div id="offline" hidden><p>Open the deck, then press <kbd>P</kbd> there.</p></div>
+<script src="presenter.js" type="module"></script>
+</body>
+</html>
