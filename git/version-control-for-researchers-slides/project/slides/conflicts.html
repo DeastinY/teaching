@@ -1,7 +1,7 @@
 <section id="conflicts" class="content" data-transition="fade">
 <div class="col">
 <h2>Merge Conflicts</h2>
-<p class="lead">When two branches change the same lines, Git can't merge automatically. It's not an error — it's the one case Git refuses to guess.</p>
+<p class="lead">When two branches change the same lines, Git can't merge automatically.</p>
 </div>
 <div class="rowt">
 <div class="col grow">
@@ -18,23 +18,19 @@
 <div class="col grow" style="gap:22px">
 <div class="col fragment">
 <p class="subttl">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</p>
-<p class="small">Everything below this line is your side — the branch you are merging into.</p>
 </div>
 <div class="col fragment">
 <p class="subttl">=======</p>
-<p class="small">The divider. Nothing more than a separator.</p>
 </div>
 <div class="col fragment">
 <p class="subttl">&gt;&gt;&gt;&gt;&gt;&gt;&gt; class-imbalance</p>
-<p class="small">Everything above this came from the branch you are merging in.</p>
 </div>
 </div>
 </div>
-<p class="lead fragment">It is an ordinary text file with seven extra lines in it. Any editor can fix it.</p>
 <div class="chrome">
 <p class="brand">Simulation and Data Lab Digital Patient<span>Version Control for Researchers &middot; Richard Polzin</span></p>
 <p class="where">Branching<span>16 / 35</span></p>
 </div>
 <div class="prog"><div style="width:45.7%"></div></div>
-<aside>Conflicts are what people fear most, and it is mostly fear of the unfamiliar, so the goal here is to make the markers boring. Nobody tells people what the markers actually mean, which is why they freeze — spend the time on the right-hand column. Point out that the content between them is ordinary text in an ordinary file; no special tool is required, though editors do offer one.</aside>
+<aside>Conflicts are what people fear most, and it is mostly fear of the unfamiliar, so the goal here is to make the markers boring. Nobody tells people what the markers actually mean, which is why they freeze — spend the time on the right-hand column. Point out that the content between them is ordinary text in an ordinary file; no special tool is required, though editors do offer one. Walk the three markers: everything above ======= is your side, everything below came from the branch you are merging in, and the divider is just a separator.</aside>
 </section>

@@ -1,7 +1,6 @@
 <section id="gitignore" class="content" data-transition="fade">
 <div class="col">
 <h2>Keeping Data Out of the Repo</h2>
-<p class="lead">Git is built for text you write, not for the files your pipeline produces.</p>
 </div>
 <div class="rowt">
 <div class="col grow">
@@ -22,7 +21,7 @@
 </div>
 <div class="col fragment">
 <div class="rowc" style="gap:14px"><svg width="38" height="38" viewBox="0 0 48 48" aria-label="A stack of discs"><ellipse cx="24" cy="13" rx="15" ry="5.5" fill="none" stroke="#5EA9E8" stroke-width="3"/><path d="M9 13 V35 A15 5.5 0 0 0 39 35 V13" fill="none" stroke="#5EA9E8" stroke-width="3"/><path d="M9 24 A15 5.5 0 0 0 39 24" fill="none" stroke="#5EA9E8" stroke-width="3"/></svg><p class="subttl">Big files you really must keep</p></div>
-<p class="small"><span class="key">git lfs track</span> commits a pointer, not the bytes. <span class="key">nbstripout</span> keeps notebook diffs readable.</p>
+<p class="small"><span class="key">git lfs track</span> stores the bytes outside the repo. <span class="key">nbstripout</span> keeps notebook diffs readable.</p>
 </div>
 <div class="col fragment">
 <div class="rowc" style="gap:14px"><svg width="38" height="38" viewBox="0 0 48 48" aria-label="A padlock"><rect x="11" y="21" width="26" height="20" rx="4" fill="none" stroke="#F2884E" stroke-width="3"/><path d="M17 21 V15 A7 7 0 0 1 31 15 V21" fill="none" stroke="#F2884E" stroke-width="3"/></svg><p class="subttl">A pushed secret is a leaked secret</p></div>

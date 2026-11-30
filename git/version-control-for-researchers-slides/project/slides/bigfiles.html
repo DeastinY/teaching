@@ -1,7 +1,6 @@
 <section id="bigfiles" class="content tight" data-transition="fade">
 <div class="col">
 <h2>Large Files and Notebooks</h2>
-<p class="lead">The two things that make researchers conclude Git doesn't work for their field.</p>
 </div>
 <div class="row">
 
@@ -13,7 +12,6 @@
 </svg>
 <h3>Git LFS, for files you must keep</h3>
 <div class="code"><p class="ln"><span class="ty c20 d0">git lfs track "*.h5"</span></p></div>
-<p class="body">Commits a small pointer and keeps the bytes on a side channel. Good for model weights, not for a 50 GB dataset.</p>
 </div>
 
 <div class="mcard fragment">
@@ -25,13 +23,8 @@
 </svg>
 <h3>nbstripout, for notebooks</h3>
 <div class="code"><p class="ln"><span class="ty c20 d0">nbstripout --install</span></p></div>
-<p class="body">Strips outputs before each commit, so a diff shows code rather than a wall of re-encoded images. Add nbdime to read them.</p>
 </div>
 
-</div>
-<div class="panel fragment">
-<p class="ttl">The honest answer for most datasets</p>
-<p class="body">They do not belong in Git at all. Deposit them somewhere built for data, and commit the identifier and the download script instead.</p>
 </div>
 <div class="chrome">
 <p class="brand">Simulation and Data Lab Digital Patient<span>Version Control for Researchers &middot; Richard Polzin</span></p>

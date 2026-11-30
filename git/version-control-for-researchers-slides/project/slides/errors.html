@@ -7,32 +7,26 @@
 
 <div class="erow fragment"><div class="etext">
 <p class="errline">You are in 'detached HEAD' state</p>
-<p class="body">You are standing on a commit instead of a branch. <span class="key">git switch main</span> puts you back, and nothing is lost.</p>
 </div></div>
 
 <div class="erow fragment"><div class="etext">
 <p class="errline">Your branch and 'origin/main' have diverged</p>
-<p class="body">You both committed. <span class="key">git pull</span> brings theirs in. The merge is the normal case, not a failure.</p>
 </div></div>
 
 <div class="erow fragment"><div class="etext">
 <p class="errline">error: Your local changes would be overwritten</p>
-<p class="body">Git is refusing to throw your work away. Commit it, or <span class="key">git stash</span> it, then pull again.</p>
 </div></div>
 
 <div class="erow fragment"><div class="etext">
 <p class="errline">fatal: refusing to merge unrelated histories</p>
-<p class="body">Two repositories that never shared a commit. Usually you cloned when you meant to pull.</p>
 </div></div>
 
 <div class="erow fragment"><div class="etext">
 <p class="errline">! [rejected] main -&gt; main (fetch first)</p>
-<p class="body">Somebody pushed before you did. Pull, then push again. This is not the moment for <span class="key">--force</span>.</p>
 </div></div>
 
 <div class="erow fragment"><div class="etext">
 <p class="errline">nothing to commit, working tree clean</p>
-<p class="body">Not an error at all. It means everything you have is already written down.</p>
 </div></div>
 
 </div>
@@ -41,5 +35,5 @@
 <p class="where">In practice<span>27 / 35</span></p>
 </div>
 <div class="prog"><div style="width:77.1%"></div></div>
-<aside>This is the slide that does the most for the nervous half of the room, and it costs almost nothing. Read each one out and wait for the hands — the point lands when people see that everyone else's hand is up too. Fear of Git is mostly fear of these exact strings, and a message you can name is a message you can look up. End on the last one deliberately: people genuinely do read "nothing to commit, working tree clean" as a complaint.</aside>
+<aside>This is the slide that does the most for the nervous half of the room, and it costs almost nothing. Read each one out and wait for the hands — the point lands when people see that everyone else's hand is up too. Fear of Git is mostly fear of these exact strings, and a message you can name is a message you can look up. End on the last one deliberately: people genuinely do read "nothing to commit, working tree clean" as a complaint. What they mean, in order: you are on a commit rather than a branch and git switch main fixes it; you both committed, so pull and merge; Git is refusing to discard your work, so commit or stash first; two repositories that never shared a commit, usually a clone where you meant a pull; somebody pushed before you, so pull then push; and the last one is not an error at all.</aside>
 </section>
