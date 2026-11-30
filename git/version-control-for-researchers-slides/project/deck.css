@@ -312,6 +312,10 @@ a { color: var(--accent2); }
   from { opacity: 0; }
 }
 .visible .sline { animation: fadeline 300ms ease both; }
+/* The same cascade for blocks that are already on screen when the slide
+   arrives. .anim is what replayArrival resets, so these replay on re-entry
+   exactly like the cover animations do. */
+.anim.sline { animation: fadeline 300ms ease both; }
 .sline.s2 { animation-delay:  70ms; }
 .sline.s3 { animation-delay: 140ms; }
 .sline.s4 { animation-delay: 210ms; }
@@ -319,6 +323,10 @@ a { color: var(--accent2); }
 .sline.s6 { animation-delay: 350ms; }
 .sline.s7 { animation-delay: 420ms; }
 .sline.s8 { animation-delay: 490ms; }
+.sline.s9  { animation-delay: 560ms; }
+.sline.s10 { animation-delay: 630ms; }
+.sline.s11 { animation-delay: 700ms; }
+.sline.s12 { animation-delay: 770ms; }
 
 .fragment {
   opacity: 0;
