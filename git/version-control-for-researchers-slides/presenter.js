@@ -86,7 +86,22 @@ addEventListener('message', e => {        // the deck window talking to us direc
 /* Ask the deck straight out, if it opened us. BroadcastChannel should carry
  * the handshake on its own, but a window.open boundary is exactly the kind of
  * place where "should" is not worth betting a talk on. */
+/* The deck writes its position to localStorage on every move, so there is a
+ * current value to read the moment this window opens — no handshake to miss. */
+function readStored() {
+  try {
+    const raw = localStorage.getItem('vcfr-state');
+    if (raw) take(JSON.parse(raw));
+  } catch { /* nothing stored yet */ }
+}
+addEventListener('storage', e => {
+  if (e.key === 'vcfr-state' && e.newValue) {
+    try { take(JSON.parse(e.newValue)); } catch { /* ignore */ }
+  }
+});
+
 function poke() {
+  readStored();
   try { if (window.opener && window.opener.__deckAnnounce) window.opener.__deckAnnounce(); }
   catch { /* different origin, nothing to do */ }
   bus.postMessage({ type: 'hello' });
@@ -130,5 +145,7 @@ addEventListener('keydown', e => {
   } else if (['ArrowRight', 'ArrowLeft', 'PageDown', 'PageUp', 'Home', 'End'].includes(e.key)) {
     e.preventDefault();
     bus.postMessage({ type: 'key', key: e.key });
+    try { localStorage.setItem('vcfr-key', JSON.stringify({ key: e.key, t: Date.now() })); }
+    catch { /* private mode */ }
   }
 });

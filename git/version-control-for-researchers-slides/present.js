@@ -283,11 +283,25 @@ function announce() {
     title: h ? h.textContent.trim() : s.id,
     step, steps: s.frags.length, notes: s.notes,
   };
+  // localStorage first: it crosses windows, survives a late-opening presenter,
+  // and needs no handshake — the presenter just reads the current value.
+  try { localStorage.setItem('vcfr-state', JSON.stringify(msg)); } catch { /* private mode */ }
   if (bus) bus.postMessage(msg);
   if (presenterWin && !presenterWin.closed) {
     try { presenterWin.postMessage(msg, location.origin); } catch { /* closed */ }
   }
 }
+
+/* Keys sent back from the presenter arrive the same way. */
+addEventListener('storage', e => {
+  if (PREVIEW || e.key !== 'vcfr-key' || !e.newValue) return;
+  let k;
+  try { k = JSON.parse(e.newValue).key; } catch { return; }
+  if (k === 'ArrowRight' || k === 'PageDown') next();
+  else if (k === 'ArrowLeft' || k === 'PageUp') prev();
+  else if (k === 'Home') show(0, 0);
+  else if (k === 'End') show(slides.length - 1, 0);
+});
 
 function paint() {
   const s = slides[cur];
