@@ -1,0 +1,38 @@
+<section id="undo" class="content" data-transition="fade">
+<div class="col">
+<h2>Undoing Things</h2>
+<p class="lead">Broke something? Mid-change and need to switch branches? Don't panic-commit.</p>
+</div>
+<div class="row">
+<div class="card fragment">
+<h3>Discard a change</h3>
+<div class="grow"></div>
+<div class="code">
+<p class="ln"><span class="ty c23 d0">git restore analysis.py</span></p>
+<p class="dim"><span class="ty c13 d830">git restore .</span></p>
+</div>
+</div>
+<div class="card fragment">
+<h3>Undo a commit</h3>
+<div class="grow"></div>
+<div class="code">
+<p class="ln"><span class="ty c18 d0">git revert a1f03c7</span></p>
+<p class="dim"><span class="ty c17 d680">git log --oneline</span></p>
+</div>
+</div>
+<div class="card fragment">
+<h3>Shelve it for later</h3>
+<div class="grow"></div>
+<div class="code">
+<p class="ln"><span class="ty c9 d0">git stash</span></p>
+<p class="dim"><span class="ty c13 d410">git stash pop</span></p>
+</div>
+</div>
+</div>
+<div class="chrome">
+<p class="brand">Simulation and Data Lab Digital Patient<span>Version Control for Researchers &middot; Richard Polzin</span></p>
+<p class="where">Branching<span>15 / 35</span></p>
+</div>
+<div class="prog"><div style="width:42.9%"></div></div>
+<aside>This answers the question everyone is already holding: what happens when I break something. The middle card is the one that matters — revert does not delete the bad commit, it adds one that undoes it, so history grows rather than shrinks and nobody else's clone breaks. Mention git stash list too: a stash shows up in neither status nor log, so one left for a week is effectively lost. The one to be careful with: use revert on anything already pushed, because git reset --hard throws commits away.</aside>
+</section>

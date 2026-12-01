@@ -1,0 +1,70 @@
+<section id="branch-practice" class="content" data-transition="fade">
+<h2>Branching and Merging: In Practice</h2>
+<div class="row" style="gap:18px">
+
+<div class="mcard fragment">
+<svg width="54" height="54" viewBox="0 0 48 48" aria-label="A shield">
+<path d="M24 6 L40 12 V24 C40 34 33 39 24 42 C15 39 8 34 8 24 V12 Z" fill="none" stroke="#F2884E" stroke-width="3" stroke-linejoin="round"/>
+</svg>
+<h3>Isolation</h3>
+<p class="body">Work apart from the main codebase.</p>
+</div>
+
+<div class="mcard fragment">
+<svg width="54" height="54" viewBox="0 0 48 48" aria-label="Two parallel arrows">
+<path d="M8 17 H36" stroke="#F2884E" stroke-width="3" stroke-linecap="round"/>
+<polygon points="42,17 32,12 32,22" fill="#F2884E"/>
+<path d="M8 33 H36" stroke="#9AA7B8" stroke-width="3" stroke-linecap="round"/>
+<polygon points="42,33 32,28 32,38" fill="#9AA7B8"/>
+</svg>
+<h3>Parallel work</h3>
+<p class="body">Several people, no waiting.</p>
+</div>
+
+<div class="mcard fragment">
+<svg width="54" height="54" viewBox="0 0 48 48" aria-label="A clock">
+<circle cx="24" cy="24" r="17" fill="none" stroke="#F2884E" stroke-width="3"/>
+<path d="M24 13 V24 L32 29" fill="none" stroke="#F2884E" stroke-width="3" stroke-linecap="round"/>
+</svg>
+<h3>History</h3>
+<p class="body">Each branch keeps its own commits.</p>
+</div>
+
+<div class="mcard fragment">
+<svg width="54" height="54" viewBox="0 0 48 48" aria-label="Two lines joining into one">
+<circle cx="12" cy="12" r="5" fill="none" stroke="#F2884E" stroke-width="3"/>
+<circle cx="36" cy="12" r="5" fill="none" stroke="#F2884E" stroke-width="3"/>
+<circle cx="24" cy="38" r="5" fill="none" stroke="#F2884E" stroke-width="3"/>
+<path d="M12 17 V24 A6 6 0 0 0 18 30 L21 33" fill="none" stroke="#F2884E" stroke-width="3"/>
+<path d="M36 17 V24 A6 6 0 0 1 30 30 L27 33" fill="none" stroke="#F2884E" stroke-width="3"/>
+</svg>
+<h3>Merging</h3>
+<p class="body">Bring the work back together.</p>
+</div>
+
+<div class="mcard fragment">
+<svg width="54" height="54" viewBox="0 0 48 48" aria-label="Safety goggles">
+<path d="M3 24 H9 M39 24 H45" stroke="#9AA7B8" stroke-width="3" stroke-linecap="round"/>
+<rect x="8" y="15" width="32" height="18" rx="8" fill="none" stroke="#F2884E" stroke-width="3"/>
+<circle cx="17" cy="24" r="4" fill="#F2884E" opacity="0.4"/>
+<circle cx="31" cy="24" r="4" fill="#F2884E" opacity="0.4"/>
+</svg>
+<h3>Experiments</h3>
+<p class="body">Test ideas without risking main.</p>
+</div>
+
+</div>
+<div class="term fragment">
+<p class="cmt"><span class="ty c35 d0"># Create and switch to a new branch</span></p>
+<p class="cmd"><span class="ty c57 d1190">git switch -c class-imbalance<span class="cmt">    # older: git checkout -b</span></span></p>
+<p class="cmt sp"><span class="ty c28 d3040"># Merge changes back to main</span></p>
+<p class="cmd"><span class="ty c15 d4020">git switch main</span></p>
+<p class="cmd"><span class="ty c25 d4610">git merge class-imbalance</span></p>
+</div>
+<div class="chrome">
+<p class="brand">Simulation and Data Lab Digital Patient<span>Version Control for Researchers &middot; Richard Polzin</span></p>
+<p class="where">Branching<span>14 / 35</span></p>
+</div>
+<div class="prog"><div style="width:40.0%"></div></div>
+<aside>Demonstrate this rather than reading it. The deletion afterwards surprises people who expect it to destroy work — once the branch is merged its commits live in main, and the branch name was only a label. If someone asks about rebase: it exists, it rewrites history to produce a straight line, and it is not worth learning until merging feels routine.</aside>
+</section>

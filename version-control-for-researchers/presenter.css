@@ -1,0 +1,74 @@
+/* Presenter view. Deliberately not the deck's design: this one is read at a
+   glance, in a dark room, out of the corner of an eye. Big cues, big clock,
+   everything else quiet. */
+:root {
+  --bg: #0E1218; --panel: #161B23; --line: #2A323D;
+  --ink: #ECEFF4; --mute: #94A1B2; --dim: #6C7889; --accent: #F2884E;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: Poppins, system-ui, sans-serif;
+  display: grid; grid-template-rows: auto 1fr auto; height: 100vh;
+}
+
+header, footer {
+  display: flex; align-items: center; gap: 24px;
+  padding: 14px 28px; border-color: var(--line); border-style: solid;
+}
+header { border-width: 0 0 1px; }
+footer { border-width: 1px 0 0; }
+#pos    { font-family: 'JetBrains Mono', monospace; color: var(--accent); font-weight: 600; font-size: 20px; }
+#title  { flex: 1; font-size: 20px; color: var(--mute); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+#clock  { font-family: 'JetBrains Mono', monospace; color: var(--dim); font-size: 20px; }
+
+main { display: grid; grid-template-columns: 1fr 460px; gap: 28px; padding: 28px; min-height: 0; }
+
+#cues { display: flex; flex-direction: column; gap: 22px; }
+#cues p {
+  margin: 0; font-size: 34px; line-height: 1.3; font-weight: 600;
+  padding-left: 26px; border-left: 4px solid var(--accent);
+}
+#cues p.spent { color: var(--dim); border-left-color: var(--line); font-weight: 400; }
+#cues:empty::after { content: 'No cues for this slide.'; color: var(--dim); font-size: 26px; }
+
+#full { margin-top: 32px; color: var(--mute); }
+#full summary { cursor: pointer; font-size: 17px; color: var(--dim); }
+#full-body { font-size: 19px; line-height: 1.5; margin: 12px 0 0; }
+
+#right { display: flex; flex-direction: column; gap: 22px; min-height: 0; }
+.pane { display: flex; flex-direction: column; gap: 8px; min-height: 0; }
+.plabel { margin: 0; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; color: var(--dim); }
+.plabel span { letter-spacing: 0; text-transform: none; color: var(--mute); }
+.frame {
+  position: relative; width: 100%; aspect-ratio: 16 / 9;
+  border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #000;
+}
+.frame iframe {
+  position: absolute; top: 0; left: 0;
+  width: 1920px; height: 1080px; border: 0;
+  transform-origin: top left;   /* scaled to the frame by presenter.js */
+}
+#next-cues { margin: 4px 0 0; padding-left: 20px; color: var(--dim); font-size: 16px; line-height: 1.5; }
+
+#timer  { font-family: 'JetBrains Mono', monospace; font-size: 46px; font-weight: 600; font-variant-numeric: tabular-nums; }
+#timer.paused { color: var(--dim); }
+#tkeys  { flex: 1; font-size: 15px; color: var(--dim); }
+#steps  { font-family: 'JetBrains Mono', monospace; font-size: 20px; color: var(--mute); }
+
+#offline {
+  position: fixed; inset: 0; display: grid; place-items: center;
+  background: var(--bg); color: var(--mute); font-size: 24px;
+}
+/* display:grid above beats the browser's own [hidden] rule, so say it out loud */
+#offline[hidden] { display: none; }
+#offline > div { max-width: 520px; text-align: center; padding: 0 24px; }
+#offline p { margin: 0 0 12px; }
+#offline .big { font-size: 30px; line-height: 1.3; color: var(--accent); margin-bottom: 18px; }
+#offline #why { color: var(--accent); font-size: 20px; }
+#offline .fix { font-size: 17px; color: var(--dim); line-height: 1.6; }
+kbd {
+  font-family: 'JetBrains Mono', monospace; border: 1px solid var(--line);
+  border-radius: 5px; padding: 1px 7px; color: var(--ink);
+}

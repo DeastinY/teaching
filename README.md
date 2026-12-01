@@ -101,10 +101,10 @@ The homepage is a single self-contained file, so any static server will do:
 python -m http.server 3000     # then open http://localhost:3000
 ```
 
-To work on the Version Control deck with live reload:
+To work on the Version Control deck (no build step, edit a slide and reload):
 
 ```bash
-cd git/version-control-for-researchers && pnpm install && pnpm dev
+cd git/version-control-for-researchers-slides && ./present.sh   # http://localhost:3131
 ```
 
 ## Deployment

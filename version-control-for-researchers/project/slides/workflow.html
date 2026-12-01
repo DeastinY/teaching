@@ -1,0 +1,43 @@
+<section id="workflow" class="content" data-transition="fade">
+<h2>The Basic Workflow</h2>
+<div class="row-flow">
+<div class="stage fragment">
+<p class="nm">Working tree</p>
+<p class="sub">The files you edit. Git watches them and changes nothing on its own.</p>
+</div>
+<div class="arrowcol fragment">
+<p class="lbl">add</p>
+<svg width="110" height="24" viewBox="0 0 110 24" aria-label="An arrow pointing right"><path d="M2 12 H88" stroke="#4A5668" stroke-width="4" stroke-linecap="round"/><polygon points="108,12 82,2 82,22" fill="#4A5668"/></svg>
+</div>
+<div class="stage fragment">
+<p class="nm">Staging area</p>
+<p class="sub">The changes you picked for the next commit. Nothing else goes in.</p>
+</div>
+<div class="arrowcol fragment">
+<p class="lbl">commit</p>
+<svg width="110" height="24" viewBox="0 0 110 24" aria-label="An arrow pointing right"><path d="M2 12 H88" stroke="#4A5668" stroke-width="4" stroke-linecap="round"/><polygon points="108,12 82,2 82,22" fill="#4A5668"/></svg>
+</div>
+<div class="stage fragment">
+<p class="nm">Local repo</p>
+<p class="sub">The full history, on your machine. Works with no network at all.</p>
+</div>
+<div class="arrowcol fragment">
+<p class="lbl">push</p>
+<svg width="110" height="24" viewBox="0 0 110 24" aria-label="An arrow pointing right"><path d="M2 12 H88" stroke="#4A5668" stroke-width="4" stroke-linecap="round"/><polygon points="108,12 82,2 82,22" fill="#4A5668"/></svg>
+</div>
+<div class="stage fragment">
+<p class="nm">Remote</p>
+<p class="sub">A copy on a server, shared with collaborators and your other machines.</p>
+</div>
+</div>
+<div class="panel fragment">
+<p class="ttl">Why two commands and not one?</p>
+<p class="body">Git requires an explicit staging step — only staged files go into the next commit. That is what lets a commit be smaller than everything you changed: fix a typo and rewrite a function in the same afternoon, and you can still commit them separately.</p>
+</div>
+<div class="chrome">
+<p class="brand">Simulation and Data Lab Digital Patient<span>Version Control for Researchers &middot; Richard Polzin</span></p>
+<p class="where">The basics<span>7 / 35</span></p>
+</div>
+<div class="prog"><div style="width:20.0%"></div></div>
+<aside>Walk left to right once, then make the staging point. The usual complaint about Git is that it needs two commands where other tools need one, and the honest answer is on this slide: the extra command buys you control over what a commit contains. Mention git pull as the arrow going the other way, but leave conflicts for later.</aside>
+</section>

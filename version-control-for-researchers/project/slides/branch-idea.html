@@ -1,0 +1,36 @@
+<section id="branch-idea" class="content" data-transition="fade">
+<h2>Branching and Merging: The Idea</h2>
+<div class="gfx" style="height:482px">
+<svg width="1664" height="470" viewBox="0 0 1664 470" aria-label="A commit graph that draws itself. Main extends left to right. A colleague's branch peels upward and runs alongside it; your own branch peels downward. An urgent fix lands on main and is drawn up into the colleague's branch only. Both branches curve back into main.">
+<path class="anim p1380 t220" d="M140 250 H1520" stroke="#4A5668" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="1380"/>
+<path class="anim p889 t905" d="M320 250 C 390 250 410 90 480 90 H880 C 960 90 980 250 1060 250" stroke="#F2884E" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="889"/>
+<path class="anim p917 t1289" d="M540 250 C 620 250 640 410 820 410 H1120 C 1210 410 1250 250 1340 250" stroke="#5EA9E8" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="917"/>
+<path class="anim p273 t1408" d="M620 250 C 704 250 750 90 830 90" stroke="#E0574B" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="273"/>
+<circle class="anim gdot t220" cx="140" cy="250" r="17" fill="#1C222C" stroke="#9AA7B8" stroke-width="5"/>
+<circle class="anim gdot t905" cx="320" cy="250" r="17" fill="#1C222C" stroke="#9AA7B8" stroke-width="5"/>
+<circle class="anim gdot t1289" cx="540" cy="250" r="17" fill="#1C222C" stroke="#9AA7B8" stroke-width="5"/>
+<circle class="anim gdot t1408" cx="620" cy="250" r="19" fill="#E0574B" stroke="#E0574B" stroke-width="5"/>
+<circle class="anim gdot t1800" cx="880" cy="250" r="17" fill="#1C222C" stroke="#9AA7B8" stroke-width="5"/>
+<circle class="anim gdot t3198" cx="1060" cy="250" r="21" fill="#F2884E" stroke="#F2884E" stroke-width="5"/>
+<circle class="anim gdot t3654" cx="1340" cy="250" r="21" fill="#5EA9E8" stroke="#5EA9E8" stroke-width="5"/>
+<circle class="anim gdot t4420" cx="1520" cy="250" r="17" fill="#1C222C" stroke="#9AA7B8" stroke-width="5"/>
+<circle class="anim gdot t1462" cx="480" cy="90" r="17" fill="#1C222C" stroke="#F2884E" stroke-width="5"/>
+<circle class="anim gdot t1936" cx="830" cy="90" r="19" fill="#E0574B" stroke="#F2884E" stroke-width="5"/>
+<circle class="anim gdot t1662" cx="640" cy="90" r="17" fill="#1C222C" stroke="#F2884E" stroke-width="5"/>
+<circle class="anim gdot t1978" cx="820" cy="410" r="17" fill="#1C222C" stroke="#5EA9E8" stroke-width="5"/>
+<circle class="anim gdot t2405" cx="1120" cy="410" r="17" fill="#1C222C" stroke="#5EA9E8" stroke-width="5"/>
+</svg>
+<p class="lab anim gdot t220" style="left:112px; top:282px; width:200px">main</p>
+<p class="lab-a anim gdot t1462" style="left:392px; top:20px; width:460px">class-imbalance &middot; a colleague</p>
+<p class="lab-b anim gdot t1978" style="left:700px; top:442px; width:420px">radiomics-features &middot; you</p>
+<p class="lab-r anim gdot t1408" style="left:508px; top:300px; width:180px">hot-fix</p>
+<p class="lab-a anim gdot t3198" style="left:1004px; top:168px; width:200px">merged</p>
+<p class="lab-b anim gdot t3654" style="left:1256px; top:442px; width:200px">merged</p>
+</div>
+<div class="chrome">
+<p class="brand">Simulation and Data Lab Digital Patient<span>Version Control for Researchers &middot; Richard Polzin</span></p>
+<p class="where">Branching<span>13 / 35</span></p>
+</div>
+<div class="prog"><div style="width:37.1%"></div></div>
+<aside>Let it draw and talk over the top; it takes about 4 seconds and starts again every time you come back to the slide. Main never stops moving, and both coloured branches are drawn at the same time as each other and as main — that's the bit a static diagram can't show. Wait for the red one: an urgent fix lands on main, your colleague pulls it straight into their branch, and yours carries on without it. Nothing breaks, but when the blue branch finally merges it's reconciling a week of main instead of an afternoon; that's the practical reason to pull from main regularly. The two fat dots are merge commits, the only commits with two parents. Say the branch names out loud as an example of naming after what you're trying: class-imbalance tells a collaborator something, richard-branch-2 doesn't.</aside>
+</section>

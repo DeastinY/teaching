@@ -1,0 +1,90 @@
+{
+  "v": 5,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-11-27T08:30:00Z"
+  },
+  "lists": "css",
+  "format": {
+    "v": 1,
+    "shared": [
+      "project/deck.css"
+    ]
+  },
+  "title": "Version Control for Researchers",
+  "cover": "cover",
+  "order": [
+    "cover",
+    "problem",
+    "alone",
+    "model",
+    "setup",
+    "guis",
+    "workflow",
+    "staging",
+    "walkthrough",
+    "walkthrough2",
+    "history",
+    "guess",
+    "branch-idea",
+    "branch-practice",
+    "undo",
+    "conflicts",
+    "conflict-fix",
+    "remotes",
+    "remote-cmds",
+    "ssh",
+    "review",
+    "forges",
+    "practices",
+    "gitignore",
+    "bigfiles",
+    "citation",
+    "errors",
+    "pitfalls",
+    "ai-review",
+    "ai-agent",
+    "ai-repro",
+    "ai-pitfalls",
+    "cheatsheet",
+    "summary",
+    "questions"
+  ],
+  "sections": {
+    "s1": {
+      "description": "Why version control exists, what Git is made of, and the edit-stage-commit loop.",
+      "start": "cover"
+    },
+    "s2": {
+      "description": "Branching, undoing, and resolving the collisions that follow.",
+      "start": "branch-idea"
+    },
+    "s3": {
+      "description": "Remotes, SSH, review, and choosing somewhere to host.",
+      "start": "remotes"
+    },
+    "s4": {
+      "description": "Research practice: habits, keeping data out, citable releases and pitfalls.",
+      "start": "practices"
+    },
+    "s5": {
+      "description": "Git when the code is written by a model, and when the results come from one.",
+      "start": "ai-review"
+    },
+    "s6": {
+      "description": "A cheat sheet, the summary, and questions.",
+      "start": "cheatsheet"
+    }
+  },
+  "faces": {
+    "rubik": {
+      "family": "Rubik",
+      "href": "https://fonts.googleapis.com/css2?family=Rubik:wght@300..700&family=JetBrains+Mono:wght@400;600&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=Rubik:wght@300..700&family=JetBrains+Mono:wght@400;600&display=swap"
+    }
+  },
+  "designSystems": []
+}

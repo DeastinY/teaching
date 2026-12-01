@@ -3,19 +3,59 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Version Control for Researchers - Slidev</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&family=PT+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" type="text/css">
-<link rel="icon" href="https://cdn.jsdelivr.net/gh/slidevjs/slidev/assets/favicon.png">
-<meta property="slidev:version" content="51.8.2">
-<meta property="og:title" content="Version Control for Researchers - Slidev">  <script type="module" crossorigin src="/version-control-for-researchers/assets/index-DnGK2Kks.js"></script>
-  <link rel="modulepreload" crossorigin href="/version-control-for-researchers/assets/modules/vue-CMprmeIL.js">
-  <link rel="modulepreload" crossorigin href="/version-control-for-researchers/assets/modules/shiki-DePTKmia.js">
-  <link rel="stylesheet" crossorigin href="/version-control-for-researchers/assets/modules/shiki-DVQfPmV_.css">
-  <link rel="stylesheet" crossorigin href="/version-control-for-researchers/assets/index-BvEbyCj5.css">
+<title>Version Control for Researchers</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@300..700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="present.css?v=10">
+<!-- The deck's own stylesheet, exactly as the artifact serves it. -->
+<link rel="stylesheet" href="project/deck.css">
 </head>
-<body>
-  <div id="app"></div>
-  <div id="mermaid-rendering-container"></div>
-  
+
+<body class="" data-preview-hook="1" data-mode="loading">
+
+<div id="viewport">
+  <div id="stage"></div>
+</div>
+
+<div id="edge-prev" class="edge" title="Previous"></div>
+<div id="edge-next" class="edge" title="Next"></div>
+
+<div id="bar">
+  <div id="progress"><div id="progress-fill"></div></div>
+  <div id="bar-row">
+    <span id="where"></span>
+    <span id="part"></span>
+    <span id="hint">&larr; &rarr; move &middot; P presenter &middot; O overview &middot; S notes &middot; F full screen &middot; ? keys</span>
+  </div>
+</div>
+
+<div id="notes" hidden>
+  <p id="notes-where"></p>
+  <p id="notes-body"></p>
+</div>
+
+<div id="help" hidden>
+  <div id="help-card">
+    <p class="help-h">Keys</p>
+    <dl>
+      <dt>&rarr; &nbsp;Space &nbsp;J</dt><dd>Next step, then next slide</dd>
+      <dt>&larr; &nbsp;K</dt><dd>Back a step</dd>
+      <dt>&darr; &nbsp;&uarr;</dt><dd>Skip a whole slide, reveals and all</dd>
+      <dt>Home &nbsp;End</dt><dd>First slide, last slide</dd>
+      <dt>1&ndash;9 then Enter</dt><dd>Jump to a slide number</dd>
+      <dt>O</dt><dd>Overview of every slide</dd>
+      <dt>S</dt><dd>Speaker notes for this slide</dd>
+      <dt>P</dt><dd>Presenter view in a second window &mdash; cues, timer, next slide</dd>
+      <dt>F</dt><dd>Full screen</dd>
+      <dt>Esc</dt><dd>Leave overview, notes or this card</dd>
+    </dl>
+    <p class="help-f">Arrows and icons are drawn by the published deck's own renderer, so they appear here as plain blocks. Everything else &mdash; layout, type, reveals, transitions &mdash; is what you will present.</p>
+  </div>
+</div>
+
+<div id="jump" hidden><span id="jump-n"></span></div>
+
+<div id="loading">Loading the deck&hellip;</div>
+
+<script src="present.js?v=10"></script>
 </body>
 </html>

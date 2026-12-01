@@ -1,0 +1,758 @@
+:root {
+  --bg: #14181F;
+  --bg2: #1C222C;
+  --line: #333D4D;
+  --ink: #E8ECF2;
+  --mute: #9AA7B8;
+  --dim: #7E8A9C;
+  --accent: #F2884E;
+  --accent2: #5EA9E8;
+  --lightbg: #F4F2ED;
+  --lightink: #14181F;
+  --lightmute: #55606E;
+  --lightaccent: #A84510;
+  --mono: 'JetBrains Mono', 'Courier New', monospace;
+}
+
+body {
+  font-family: 'Rubik', Verdana, sans-serif;
+  color: var(--ink);
+  font-size: 30px;
+}
+
+section {
+  background: var(--bg);
+  padding: 128px 128px 160px;
+  display: flex;
+  flex-direction: column;
+  counter-increment: page;
+}
+
+h1 { font-size: 104px; font-weight: 600; line-height: 1.05; letter-spacing: -1px; margin: 0; color: var(--ink); }
+h2 { font-size: 64px; font-weight: 600; line-height: 1.12; margin: 0; color: var(--ink); }
+h3 { font-size: 34px; font-weight: 600; line-height: 1.25; margin: 0; color: var(--ink); }
+p  { font-size: 30px; font-weight: 400; line-height: 1.5; margin: 0; color: var(--ink); }
+
+ul, ol {
+  margin: 0;
+  padding-left: 36px;
+  font-size: 30px;
+  line-height: 1.45;
+  color: var(--mute);
+}
+li { margin: 12px 0; }
+
+a { color: var(--accent2); }
+
+/* ---------- shared pieces ---------- */
+
+.content { justify-content: space-between; gap: 40px; }
+/* A slide whose panels genuinely need the extra 10px back. */
+.content.tight { gap: 30px; }
+.nofoot  { padding: 128px; }
+
+.eyebrow   { font-size: 24px; font-weight: 600; letter-spacing: 2.6px; color: var(--accent); }
+.eyebrow-b { font-size: 24px; font-weight: 600; letter-spacing: 2.6px; color: var(--accent2); }
+
+/* ---------- slide chrome ---------- */
+/* Every content slide carries the same quiet footer: who is running this on
+   the left, where you are on the right, and a hairline of progress along the
+   bottom edge. Absolutely positioned, so it costs the content box nothing.
+   The width of the progress fill is written into each slide — CSS counters
+   can tell a slide its number but cannot turn that into a percentage. */
+.chrome {
+  position: absolute;
+  left: 128px;
+  right: 128px;
+  bottom: 46px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.brand {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+.brand span {
+  display: block;
+  margin-top: 6px;
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--dim);
+}
+.where {
+  font-size: 24px;
+  line-height: 1.25;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+  text-align: right;
+  color: var(--accent);
+}
+.where span {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--mono);
+  font-size: 24px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--dim);
+}
+.prog {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 5px;
+  background: #1A202A;
+}
+.prog div { height: 100%; background: var(--accent); border-radius: 0 3px 3px 0; }
+
+.light .brand  { color: var(--lightmute); }
+.light .where  { color: var(--lightaccent); }
+.light .prog   { background: #E6E1D8; }
+
+.foot {
+  position: absolute;
+  left: 128px;
+  bottom: 62px;
+  font-size: 24px;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.pageno {
+  position: absolute;
+  right: 128px;
+  bottom: 64px;
+  font-family: var(--mono);
+  font-size: 24px;
+  color: var(--dim);
+}
+.pageno:after { content: counter(page); }
+
+.lead     { font-size: 34px; line-height: 1.45; color: var(--mute); }
+.lead-ink { font-size: 34px; line-height: 1.45; color: var(--ink); }
+.small    { font-size: 26px; line-height: 1.45; color: var(--mute); }
+.hint     { font-size: 27px; line-height: 1.45; color: var(--dim); }
+
+.rule { border: none; border-top: 2px solid var(--line); margin: 0; }
+
+/* ---------- cards and panels ---------- */
+
+.row  { display: flex; gap: 32px; }
+.rowc { display: flex; gap: 24px; align-items: center; }
+.rowt { display: flex; gap: 32px; align-items: flex-start; }
+.col  { display: flex; flex-direction: column; gap: 20px; }
+.grow { flex: 1; }
+
+.cover { padding: 128px; justify-content: center; gap: 30px; }
+
+.card {
+  flex: 1;
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.card .body { font-size: 27px; line-height: 1.45; color: var(--mute); }
+.card .num  { font-size: 116px; font-weight: 600; line-height: 1; color: var(--accent); }
+.card .unit { font-size: 28px; font-weight: 600; letter-spacing: 1.4px; color: var(--dim); }
+.card ul    { font-size: 26px; line-height: 1.5; color: var(--mute); padding-left: 28px; }
+.card li    { margin: 8px 0; }
+.card .endat { font-size: 25px; line-height: 1.4; color: var(--dim); }
+.card .ic { width: 46px; height: 46px; color: var(--accent); }
+.card .chip, .card .chip-b { align-self: flex-start; }
+.panel .chip, .panel .chip-b { align-self: flex-start; }
+
+.lit { color: var(--accent); }
+.lit-b { color: var(--accent2); }
+.light .lit { color: var(--lightaccent); }
+
+.mins   { font-size: 64px; font-weight: 600; line-height: 1; color: var(--accent); }
+.mins-b { font-size: 64px; font-weight: 600; line-height: 1; color: var(--accent2); }
+
+.panel {
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 36px 44px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.panel .body { font-size: 28px; line-height: 1.5; color: var(--mute); }
+.panel .ttl  { font-size: 30px; font-weight: 600; color: var(--accent); }
+
+.chip {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+  color: var(--accent);
+  background: #332826;
+  border: 1px solid #784A34;
+  border-radius: 100px;
+  padding: 10px 24px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.chip-b {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+  color: var(--accent2);
+  background: #1E2A35;
+  border: 1px solid #2F5A7C;
+  border-radius: 100px;
+  padding: 10px 24px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ---------- terminal / code ---------- */
+
+.term {
+  background: #0E1218;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 34px 42px;
+  display: flex;
+  flex-direction: column;
+}
+.term .cmd { font-family: var(--mono); font-size: 25px; line-height: 1.52; color: var(--ink); }
+.term .out { font-family: var(--mono); font-size: 25px; line-height: 1.52; color: var(--dim); padding-left: 28px; }
+.term .cmt { font-family: var(--mono); font-size: 25px; line-height: 1.52; color: #8793A5; }
+.term .pr  { color: var(--accent); }
+.term .ok  { color: var(--accent2); }
+.term .sp  { margin-top: 20px; }
+
+.code {
+  background: #0E1218;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 30px 38px;
+  display: flex;
+  flex-direction: column;
+}
+.code .ln  { font-family: var(--mono); font-size: 26px; line-height: 1.55; color: var(--ink); }
+.code .dim { font-family: var(--mono); font-size: 26px; line-height: 1.55; color: var(--dim); }
+.code .add { font-family: var(--mono); font-size: 26px; line-height: 1.55; color: var(--accent2); }
+.code .del { font-family: var(--mono); font-size: 26px; line-height: 1.55; color: var(--accent); }
+.code .mk  { font-family: var(--mono); font-size: 26px; line-height: 1.55; color: #8793A5; }
+
+/* ---------- workflow stages ---------- */
+
+.stage {
+  flex: 1;
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.row-flow   { display: flex; gap: 20px; align-items: stretch; }
+.stage .nm  { font-size: 30px; font-weight: 600; line-height: 1.2; color: var(--ink); }
+.stage .sub { font-size: 24px; line-height: 1.35; color: var(--dim); }
+.termsm {
+  background: #0E1218;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 32px 40px;
+  display: flex;
+  flex-direction: column;
+}
+.termsm .cmd { font-family: var(--mono); font-size: 24px; line-height: 1.5; color: var(--ink); }
+.termsm .out { font-family: var(--mono); font-size: 24px; line-height: 1.5; color: var(--dim); padding-left: 26px; }
+.termsm .cmt { font-family: var(--mono); font-size: 24px; line-height: 1.5; color: #8793A5; }
+.termsm .pr  { color: var(--accent); }
+.termsm .sp  { margin-top: 18px; }
+.light .termsm      { background: #FDFCFA; border: 1px solid #DCD8CF; }
+.light .termsm .cmd { color: var(--lightink); }
+.light .termsm .out { color: var(--lightmute); }
+.light .termsm .cmt { color: var(--lightmute); }
+.light .termsm .pr  { color: var(--lightaccent); }
+
+.arrowcol { width: 110px; display: flex; flex-direction: column; gap: 10px; justify-content: center; }
+.arrowcol .lbl { font-family: var(--mono); font-size: 24px; color: var(--accent); line-height: 1.2; }
+.arrowcol x-shape { width: 110px; height: 24px; background: #4A5668; }
+
+/* ---------- divider slides ---------- */
+
+.gfx   { position: relative; width: 1664px; height: 340px; }
+.lab   { position: absolute; font-size: 26px; line-height: 1.3; color: var(--mute); }
+.lab-a { position: absolute; font-size: 26px; line-height: 1.3; color: var(--accent); }
+.lab-r { position: absolute; font-size: 26px; line-height: 1.3; color: #E0574B; }
+.lab-b { position: absolute; font-size: 26px; line-height: 1.3; color: var(--accent2); }
+
+/* The commit graph draws itself when the slide arrives. Main, each branch and
+   the hot-fix connector are single paths carrying a dash as long as themselves
+   (an attribute, not CSS); the animation slides the offset back to 0 so the
+   stroke grows, eased in and out rather than at a flat speed. A branch starts
+   as main's head passes its commit — the easing is inverted to find that
+   moment — then draws at its own steady pace and its merge dot lands when it
+   arrives. If a renderer drops the animation, dashoffset keeps its default 0
+   and the graph shows complete. replayArrival resets .anim. */
+@keyframes drawin { from { opacity: 0; } }
+.anim.gdot { animation: drawin 240ms ease both; }
+@keyframes draw1380 { from { stroke-dashoffset: 1380; } }
+@keyframes draw889 { from { stroke-dashoffset: 889; } }
+@keyframes draw917 { from { stroke-dashoffset: 917; } }
+@keyframes draw273 { from { stroke-dashoffset: 273; } }
+.anim.p1380 { animation: draw1380 4200ms cubic-bezier(0.34,0.1,0.3,0.94) both; }
+.anim.p889 { animation: draw889 2293ms cubic-bezier(0.34,0.1,0.3,0.94) both; }
+.anim.p917 { animation: draw917 2365ms cubic-bezier(0.34,0.1,0.3,0.94) both; }
+.anim.p273 { animation: draw273 528ms cubic-bezier(0.34,0.1,0.3,0.94) both; }
+
+/* Delays last, or the shorthands above would reset them. */
+.anim.t1662 { animation-delay: 1662ms; }
+.anim.t220 { animation-delay: 220ms; }
+.anim.t905 { animation-delay: 905ms; }
+.anim.t1289 { animation-delay: 1289ms; }
+.anim.t1408 { animation-delay: 1408ms; }
+.anim.t1462 { animation-delay: 1462ms; }
+.anim.t1800 { animation-delay: 1800ms; }
+.anim.t1919 { animation-delay: 1919ms; }
+.anim.t1936 { animation-delay: 1936ms; }
+.anim.t1978 { animation-delay: 1978ms; }
+.anim.t2405 { animation-delay: 2405ms; }
+.anim.t3198 { animation-delay: 3198ms; }
+.anim.t3654 { animation-delay: 3654ms; }
+.anim.t4420 { animation-delay: 4420ms; }
+
+.c5 { width: 5ch; }
+.c7 { width: 7ch; }
+.c8 { width: 8ch; }
+.c9 { width: 9ch; }
+.c10 { width: 10ch; }
+.c12 { width: 12ch; }
+.c13 { width: 13ch; }
+.c15 { width: 15ch; }
+.c16 { width: 16ch; }
+.c17 { width: 17ch; }
+.c18 { width: 18ch; }
+.c19 { width: 19ch; }
+.c20 { width: 20ch; }
+.c21 { width: 21ch; }
+.c22 { width: 22ch; }
+.c23 { width: 23ch; }
+.c24 { width: 24ch; }
+.c25 { width: 25ch; }
+.c26 { width: 26ch; }
+.c27 { width: 27ch; }
+.c28 { width: 28ch; }
+.c30 { width: 30ch; }
+.c31 { width: 31ch; }
+.c34 { width: 34ch; }
+.c35 { width: 35ch; }
+.c38 { width: 38ch; }
+.c39 { width: 39ch; }
+.c40 { width: 40ch; }
+.c41 { width: 41ch; }
+.c42 { width: 42ch; }
+.c43 { width: 43ch; }
+.c44 { width: 44ch; }
+.c45 { width: 45ch; }
+.c48 { width: 48ch; }
+.c50 { width: 50ch; }
+.c53 { width: 53ch; }
+.c54 { width: 54ch; }
+.c55 { width: 55ch; }
+.c57 { width: 57ch; }
+.c58 { width: 58ch; }
+.c61 { width: 61ch; }
+.c64 { width: 64ch; }
+.c68 { width: 68ch; }
+
+.visible .c7 { animation: typing 210ms linear both, caret 210ms step-end forwards; }
+.visible .c8 { animation: typing 240ms linear both, caret 240ms step-end forwards; }
+.visible .c9 { animation: typing 270ms linear both, caret 270ms step-end forwards; }
+.visible .c10 { animation: typing 300ms linear both, caret 300ms step-end forwards; }
+.visible .c13 { animation: typing 390ms linear both, caret 390ms step-end forwards; }
+.visible .c15 { animation: typing 450ms linear both, caret 450ms step-end forwards; }
+.visible .c16 { animation: typing 480ms linear both, caret 480ms step-end forwards; }
+.visible .c17 { animation: typing 510ms linear both, caret 510ms step-end forwards; }
+.visible .c18 { animation: typing 540ms linear both, caret 540ms step-end forwards; }
+.visible .c19 { animation: typing 570ms linear both, caret 570ms step-end forwards; }
+.visible .c20 { animation: typing 600ms linear both, caret 600ms step-end forwards; }
+.visible .c21 { animation: typing 630ms linear both, caret 630ms step-end forwards; }
+.visible .c22 { animation: typing 660ms linear both, caret 660ms step-end forwards; }
+.visible .c23 { animation: typing 690ms linear both, caret 690ms step-end forwards; }
+.visible .c25 { animation: typing 750ms linear both, caret 750ms step-end forwards; }
+.visible .c26 { animation: typing 780ms linear both, caret 780ms step-end forwards; }
+.visible .c27 { animation: typing 810ms linear both, caret 810ms step-end forwards; }
+.visible .c28 { animation: typing 840ms linear both, caret 840ms step-end forwards; }
+.visible .c31 { animation: typing 930ms linear both, caret 930ms step-end forwards; }
+.visible .c34 { animation: typing 1020ms linear both, caret 1020ms step-end forwards; }
+.visible .c35 { animation: typing 1050ms linear both, caret 1050ms step-end forwards; }
+.visible .c39 { animation: typing 1170ms linear both, caret 1170ms step-end forwards; }
+.visible .c40 { animation: typing 1200ms linear both, caret 1200ms step-end forwards; }
+.visible .c41 { animation: typing 1230ms linear both, caret 1230ms step-end forwards; }
+.visible .c42 { animation: typing 1260ms linear both, caret 1260ms step-end forwards; }
+.visible .c43 { animation: typing 1290ms linear both, caret 1290ms step-end forwards; }
+.visible .c44 { animation: typing 1320ms linear both, caret 1320ms step-end forwards; }
+.visible .c45 { animation: typing 1350ms linear both, caret 1350ms step-end forwards; }
+.visible .c48 { animation: typing 1440ms linear both, caret 1440ms step-end forwards; }
+.visible .c53 { animation: typing 1590ms linear both, caret 1590ms step-end forwards; }
+.visible .c54 { animation: typing 1620ms linear both, caret 1620ms step-end forwards; }
+.visible .c55 { animation: typing 1650ms linear both, caret 1650ms step-end forwards; }
+.visible .c57 { animation: typing 1710ms linear both, caret 1710ms step-end forwards; }
+.visible .c58 { animation: typing 1740ms linear both, caret 1740ms step-end forwards; }
+.visible .c61 { animation: typing 1830ms linear both, caret 1830ms step-end forwards; }
+.visible .c64 { animation: typing 1920ms linear both, caret 1920ms step-end forwards; }
+.visible .c68 { animation: typing 2040ms linear both, caret 2040ms step-end forwards; }
+
+.anim.c5 { animation: typing 80ms linear both, caret 80ms step-end forwards; }
+.anim.c7 { animation: typing 112ms linear both, caret 112ms step-end forwards; }
+.anim.c12 { animation: typing 192ms linear both, caret 192ms step-end forwards; }
+.anim.c13 { animation: typing 208ms linear both, caret 208ms step-end forwards; }
+.anim.c18 { animation: typing 288ms linear both, caret 288ms step-end forwards; }
+.anim.c19 { animation: typing 304ms linear both, caret 304ms step-end forwards; }
+.anim.c20 { animation: typing 320ms linear both, caret 320ms step-end forwards; }
+.anim.c23 { animation: typing 368ms linear both, caret 368ms step-end forwards; }
+.anim.c24 { animation: typing 384ms linear both, caret 384ms step-end forwards; }
+.anim.c25 { animation: typing 400ms linear both, caret 400ms step-end forwards; }
+.anim.c30 { animation: typing 480ms linear both, caret 480ms step-end forwards; }
+.anim.c38 { animation: typing 608ms linear both, caret 608ms step-end forwards; }
+.anim.c50 { animation: typing 800ms linear both, caret 800ms step-end forwards; }
+.anim.c53 { animation: typing 848ms linear both, caret 848ms step-end forwards; }
+.anim.c54 { animation: typing 864ms linear both, caret 864ms step-end forwards; }
+
+/* Delays stay below the rules above, which would otherwise reset them. */
+.visible .d278, .anim.d278 { animation-delay: 278ms; }
+.visible .d350, .anim.d350 { animation-delay: 350ms; }
+.visible .d390, .anim.d390 { animation-delay: 390ms; }
+.visible .d410, .anim.d410 { animation-delay: 410ms; }
+.visible .d440, .anim.d440 { animation-delay: 440ms; }
+.visible .d530, .anim.d530 { animation-delay: 530ms; }
+.visible .d640, .anim.d640 { animation-delay: 640ms; }
+.visible .d650, .anim.d650 { animation-delay: 650ms; }
+.visible .d652, .anim.d652 { animation-delay: 652ms; }
+.visible .d668, .anim.d668 { animation-delay: 668ms; }
+.visible .d680, .anim.d680 { animation-delay: 680ms; }
+.visible .d770, .anim.d770 { animation-delay: 770ms; }
+.visible .d830, .anim.d830 { animation-delay: 830ms; }
+.visible .d850, .anim.d850 { animation-delay: 850ms; }
+.visible .d870, .anim.d870 { animation-delay: 870ms; }
+.visible .d890, .anim.d890 { animation-delay: 890ms; }
+.visible .d920, .anim.d920 { animation-delay: 920ms; }
+.visible .d970, .anim.d970 { animation-delay: 970ms; }
+.visible .d1010, .anim.d1010 { animation-delay: 1010ms; }
+.visible .d1058, .anim.d1058 { animation-delay: 1058ms; }
+.visible .d1070, .anim.d1070 { animation-delay: 1070ms; }
+.visible .d1090, .anim.d1090 { animation-delay: 1090ms; }
+.visible .d1190, .anim.d1190 { animation-delay: 1190ms; }
+.visible .d1192, .anim.d1192 { animation-delay: 1192ms; }
+.visible .d1290, .anim.d1290 { animation-delay: 1290ms; }
+.visible .d1370, .anim.d1370 { animation-delay: 1370ms; }
+.visible .d1400, .anim.d1400 { animation-delay: 1400ms; }
+.visible .d1440, .anim.d1440 { animation-delay: 1440ms; }
+.visible .d1460, .anim.d1460 { animation-delay: 1460ms; }
+.visible .d1490, .anim.d1490 { animation-delay: 1490ms; }
+.visible .d1512, .anim.d1512 { animation-delay: 1512ms; }
+.visible .d1550, .anim.d1550 { animation-delay: 1550ms; }
+.visible .d1580, .anim.d1580 { animation-delay: 1580ms; }
+.visible .d1690, .anim.d1690 { animation-delay: 1690ms; }
+.visible .d1730, .anim.d1730 { animation-delay: 1730ms; }
+.visible .d1788, .anim.d1788 { animation-delay: 1788ms; }
+.visible .d1790, .anim.d1790 { animation-delay: 1790ms; }
+.visible .d1810, .anim.d1810 { animation-delay: 1810ms; }
+.visible .d1850, .anim.d1850 { animation-delay: 1850ms; }
+.visible .d1890, .anim.d1890 { animation-delay: 1890ms; }
+.visible .d1900, .anim.d1900 { animation-delay: 1900ms; }
+.visible .d1970, .anim.d1970 { animation-delay: 1970ms; }
+.visible .d1988, .anim.d1988 { animation-delay: 1988ms; }
+.visible .d2010, .anim.d2010 { animation-delay: 2010ms; }
+.visible .d2040, .anim.d2040 { animation-delay: 2040ms; }
+.visible .d2060, .anim.d2060 { animation-delay: 2060ms; }
+.visible .d2120, .anim.d2120 { animation-delay: 2120ms; }
+.visible .d2320, .anim.d2320 { animation-delay: 2320ms; }
+.visible .d2410, .anim.d2410 { animation-delay: 2410ms; }
+.visible .d2420, .anim.d2420 { animation-delay: 2420ms; }
+.visible .d2440, .anim.d2440 { animation-delay: 2440ms; }
+.visible .d2466, .anim.d2466 { animation-delay: 2466ms; }
+.visible .d2470, .anim.d2470 { animation-delay: 2470ms; }
+.visible .d2616, .anim.d2616 { animation-delay: 2616ms; }
+.visible .d2680, .anim.d2680 { animation-delay: 2680ms; }
+.visible .d2780, .anim.d2780 { animation-delay: 2780ms; }
+.visible .d2800, .anim.d2800 { animation-delay: 2800ms; }
+.visible .d2830, .anim.d2830 { animation-delay: 2830ms; }
+.visible .d2860, .anim.d2860 { animation-delay: 2860ms; }
+.visible .d2878, .anim.d2878 { animation-delay: 2878ms; }
+.visible .d2950, .anim.d2950 { animation-delay: 2950ms; }
+.visible .d2980, .anim.d2980 { animation-delay: 2980ms; }
+.visible .d3030, .anim.d3030 { animation-delay: 3030ms; }
+.visible .d3040, .anim.d3040 { animation-delay: 3040ms; }
+.visible .d3252, .anim.d3252 { animation-delay: 3252ms; }
+.visible .d3270, .anim.d3270 { animation-delay: 3270ms; }
+.visible .d3710, .anim.d3710 { animation-delay: 3710ms; }
+.visible .d3930, .anim.d3930 { animation-delay: 3930ms; }
+.visible .d4020, .anim.d4020 { animation-delay: 4020ms; }
+.visible .d4030, .anim.d4030 { animation-delay: 4030ms; }
+.visible .d4610, .anim.d4610 { animation-delay: 4610ms; }
+.visible .d6210, .anim.d6210 { animation-delay: 6210ms; }
+.visible .d7970, .anim.d7970 { animation-delay: 7970ms; }
+
+/* ---------- the screenshot, full size, as the last click ---------- */
+/* A second <img> on the same source rather than scaling the first: there is
+   no z-index here, so an overlay has to be the last thing in the section and
+   paint over the flow by document order. */
+.zoom {
+  position: absolute;
+  left: 96px;
+  right: 96px;
+  top: 88px;
+  bottom: 96px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.zoom img { width: 100%; height: 100%; flex: 1; min-height: 0; object-fit: contain; }
+.zoomcap { font-size: 24px; line-height: 1.35; color: var(--dim); text-align: center; }
+.light .zoom { background: var(--lightbg); }
+
+.fragment {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 380ms ease, transform 380ms ease;
+}
+.fragment.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Inline keyword label, the goldenrod-bold pattern from the original deck. */
+.key { color: var(--accent); font-weight: 600; }
+.light .key { color: var(--lightaccent); }
+
+/* ---------- file cards, and the pile of them ---------- */
+
+.filecard {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 20px;
+}
+.filecard x-icon { width: 30px; height: 30px; color: var(--dim); flex-shrink: 0; }
+.filecard .fname {
+  font-family: var(--mono);
+  font-size: 24px;
+  color: var(--mute);
+  white-space: nowrap;
+}
+.pile { position: relative; width: 880px; height: 430px; }
+.pile .filecard { position: absolute; width: 470px; }
+
+.filecard.one { border-color: #784A34; background: #251F20; padding: 20px 26px; }
+.filecard.one x-icon { width: 38px; height: 38px; color: var(--accent); }
+.filecard.one .fname { color: var(--ink); font-size: 30px; }
+
+/* ---------- a history as a spine of commits ---------- */
+
+.hist { border-left: 2px solid var(--line); display: flex; flex-direction: column; gap: 22px; }
+.hrow { display: flex; align-items: center; gap: 18px; margin-left: -13px; }
+.hdot { width: 24px; height: 24px; border-radius: 100px; background: var(--accent); flex-shrink: 0; }
+.hdot.old { width: 24px; height: 24px; border-radius: 100px; background: var(--bg2); border: 3px solid #4A5668; flex-shrink: 0; }
+.hmsg { font-size: 26px; line-height: 1.3; color: var(--mute); white-space: nowrap; }
+
+/* ---------- concept cards with an icon ---------- */
+
+.ccard {
+  flex: 1;
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.ccard x-icon { width: 44px; height: 44px; color: var(--accent); }
+.ccard h3 { font-size: 30px; }
+.ccard .body { font-size: 25px; line-height: 1.4; color: var(--mute); }
+
+/* ---------- machines exchanging commits ---------- */
+
+.node {
+  flex: 1;
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 30px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+.node x-icon { width: 52px; height: 52px; color: var(--accent2); }
+.node .nname { font-size: 30px; font-weight: 600; color: var(--ink); }
+.node .nsub { font-size: 24px; line-height: 1.35; color: var(--dim); text-align: center; }
+/* The arrows live inside the node they reach, so one click brings the box and
+   its link together. They are pinned into the row's gap, which is why .rowc on
+   that slide is set wide enough to hold them: 190 for the arrows + 26 either
+   side. Last child of the node, so the renderer never paints them behind it. */
+.node { position: relative; }
+.node .xchg { position: absolute; left: -216px; top: 0; bottom: 0; justify-content: center; }
+.xchg { width: 190px; display: flex; flex-direction: column; gap: 22px; }
+.xrow { display: flex; flex-direction: column; gap: 8px; }
+.xrow .xlbl { font-family: var(--mono); font-size: 24px; color: var(--accent); }
+.xrow x-shape { width: 190px; height: 22px; background: #4A5668; }
+
+/* ---------- illustrated cards ---------- */
+
+.icard {
+  flex: 1;
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 26px 20px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+.icard h3 { font-size: 28px; line-height: 1.2; text-align: center; }
+.icard .body { font-size: 24px; line-height: 1.35; color: var(--mute); text-align: center; }
+
+/* Inline SVG glyphs render in the published deck AND in the local presenter;
+   <x-icon> only renders in the published one. Prefer SVG for anything the
+   slide's meaning depends on. */
+.filecard svg { flex-shrink: 0; }
+.ccard svg, .node svg { flex-shrink: 0; }
+.arrowcol svg { flex-shrink: 0; }
+.xrow svg { flex-shrink: 0; }
+/* Let the illustration carry the card; overrides the SVG's own width/height. */
+.icard svg { width: 172px; height: 172px; }
+
+/* ---------- mini icon card: a small drawing, a label, a line ---------- */
+
+.mcard {
+  flex: 1;
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 24px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.mcard svg { width: 64px; height: 64px; flex-shrink: 0; }
+.mcard h3   { font-size: 27px; line-height: 1.2; }
+.mcard .body { font-size: 24px; line-height: 1.38; color: var(--mute); }
+
+/* ---------- emoji feature grid ----------
+   The emoji has to be its own block: a size set on a phrase inside a line is
+   dropped by the renderer, so an inline emoji can never be made large. */
+
+.egrid { display: grid; grid-template-columns: 1fr 1fr; gap: 46px 44px; }
+.erow  {
+  display: flex; gap: 20px; align-items: flex-start;
+  background: var(--bg2); border: 1px solid var(--line);
+  border-radius: 16px; padding: 22px 24px;
+}
+.erow .emj   { font-size: 52px; line-height: 1.1; width: 58px; flex-shrink: 0; }
+.erow .etext { display: flex; flex-direction: column; gap: 6px; }
+.erow h3     { font-size: 27px; line-height: 1.2; }
+.erow .body  { font-size: 24px; line-height: 1.4; color: var(--mute); }
+
+/* ---------- numbered step ---------- */
+
+.nstep { display: flex; gap: 18px; align-items: flex-start; }
+.nstep .ncirc {
+  width: 46px; height: 46px; flex-shrink: 0;
+  border: 2px solid var(--accent); border-radius: 100px;
+  color: var(--accent); font-size: 25px; font-weight: 600;
+  line-height: 42px; text-align: center;
+}
+.nstep .body { font-size: 26px; line-height: 1.4; color: var(--mute); }
+.rowc svg { flex-shrink: 0; }
+
+/* ---------- more arrival stagger steps ---------- */
+
+.a5 { animation-delay: 450ms; }
+.a6 { animation-delay: 540ms; }
+.a7 { animation-delay: 630ms; }
+.a8 { animation-delay: 720ms; }
+
+/* Terminal and code lines fade in place — a rise reads as a glitch when the
+   line below it is already sitting on the baseline. */
+.term .fragment, .termsm .fragment, .code .fragment { transform: none; }
+.term .fragment.visible, .termsm .fragment.visible, .code .fragment.visible { transform: none; }
+
+/* Pile cards keep their rotation when they fade in; the shared .fragment rule
+   would otherwise replace the transform and straighten them. */
+.pile .filecard.fragment { transform: none; }
+
+/* ---------- cheat sheet ---------- */
+
+.sheet { display: flex; gap: 24px; }
+.scol {
+  flex: 1;
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 24px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.scol .shead {
+  font-size: 25px; font-weight: 600; color: var(--accent);
+  letter-spacing: 0.6px; margin-bottom: 4px;
+}
+.scol .scmd { font-family: var(--mono); font-size: 24px; line-height: 1.45; color: var(--ink); }
+
+/* ---------- screenshots from the original deck ---------- */
+
+.shot {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+}
+.shot img { width: 100%; height: 100%; object-fit: contain; }
+.icard img { width: 140px; height: 140px; object-fit: contain; }
+/* A photo filling the top of an illustrated card. Sources are pre-cropped to
+   1:1 so `cover` never has to throw much away. */
+.icard .photo { width: 100%; height: 320px; border-radius: 14px; overflow: hidden; display: flex; }
+.icard .photo img { width: 100%; height: 100%; object-fit: cover; }
+/* Attribution band. Absolute like .foot, so it costs the slide no flow height;
+   right inset clears the page number. */
+.credit {
+  position: absolute;
+  left: 128px;
+  right: 300px;
+  bottom: 118px;
+  font-size: 24px;
+  line-height: 1.3;
+  color: var(--dim);
+}
+.light .credit { color: var(--lightmute); }
+.shotcap { font-size: 24px; line-height: 1.4; color: var(--dim); }
+
+/* A git error quoted verbatim, and a commit message being judged. Both need
+   the monospace face, and an inline font-family would be dropped. */
+.errline { font-family: var(--mono); font-size: 25px; line-height: 1.4; color: var(--accent2); }
+.msgline { font-family: var(--mono); font-size: 30px; line-height: 1.45; color: var(--ink); }
+
+/* ---------- QR tile ---------- */
+/* Black on white, on its own white card: the deck's background is too dark
+   for a reader to find the quiet zone. The image already carries one. */
+.qr { background: #FFFFFF; border-radius: 18px; padding: 14px; display: flex; }
+.qr img { width: 252px; height: 252px; display: block; }

@@ -1,0 +1,54 @@
+<section id="history" class="content" data-transition="fade">
+<div class="col">
+<h2>Reading the History</h2>
+</div>
+<div class="row" style="gap:20px">
+
+<div class="mcard fragment">
+<svg width="64" height="64" viewBox="0 0 48 48" aria-label="A branching graph">
+<circle cx="12" cy="38" r="4" fill="#F2884E"/><circle cx="12" cy="24" r="4" fill="#F2884E"/>
+<circle cx="12" cy="10" r="4" fill="#F2884E"/><circle cx="32" cy="17" r="4" fill="#5EA9E8"/>
+<path d="M12 14 V20 M12 28 V34" stroke="#F2884E" stroke-width="3"/>
+<path d="M16 24 A12 12 0 0 0 29 19" fill="none" stroke="#5EA9E8" stroke-width="3"/>
+</svg>
+<h3>What happened?</h3>
+<div class="code"><p class="ln"><span class="ty c15 d0">git log --graph</span></p></div>
+</div>
+
+<div class="mcard fragment">
+<svg width="64" height="64" viewBox="0 0 48 48" aria-label="A magnifying glass over a document">
+<path d="M10 6 H26 L34 14 V30 H10 Z" fill="none" stroke="#F2884E" stroke-width="3" stroke-linejoin="round"/>
+<path d="M26 6 V14 H34" fill="none" stroke="#F2884E" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="29" cy="33" r="9" fill="#14181F" stroke="#5EA9E8" stroke-width="3"/>
+<path d="M36 40 L43 46" stroke="#5EA9E8" stroke-width="3" stroke-linecap="round"/>
+</svg>
+<h3>What was in it?</h3>
+<div class="code"><p class="ln"><span class="ty c16 d0">git show a1f03c7</span></p></div>
+</div>
+
+<div class="mcard fragment">
+<svg width="64" height="64" viewBox="0 0 48 48" aria-label="A pointing finger beside lines of text">
+<path d="M8 12 H28 M8 20 H24 M8 28 H30 M8 36 H20" stroke="#9AA7B8" stroke-width="3" stroke-linecap="round"/>
+<circle cx="38" cy="28" r="7" fill="none" stroke="#F2884E" stroke-width="3"/>
+<path d="M38 21 V14" stroke="#F2884E" stroke-width="3" stroke-linecap="round"/>
+</svg>
+<h3>Who wrote this line?</h3>
+<div class="code"><p class="ln"><span class="ty c21 d0">git blame analysis.py</span></p></div>
+</div>
+
+</div>
+<div class="rowt fragment">
+<div class="col grow">
+<div class="shot" style="height:214px"><img src="/_blob/2220c0c4896d9654900a4a2c7924d2ca" alt="A list of four commits with their messages, authors and dates"></div>
+</div>
+<div class="col grow" style="gap:16px">
+</div>
+</div>
+<div class="zoom fragment"><img src="/_blob/2220c0c4896d9654900a4a2c7924d2ca" alt="A list of four commits with their messages, authors and dates, shown large"></div>
+<div class="chrome">
+<p class="brand">Simulation and Data Lab Digital Patient<span>Version Control for Researchers &middot; Richard Polzin</span></p>
+<p class="where">The basics<span>11 / 35</span></p>
+</div>
+<div class="prog"><div style="width:31.4%"></div></div>
+<aside>Researchers reach for this one more than they expect: six months on, a number in a table looks wrong and the question is when it changed. Demonstrate git log --oneline --graph on a real repository with a merge in it, because the shape is what makes branching click retrospectively. Blame is worth renaming out loud — it answers "what was the reasoning here", and the commit message it surfaces is only useful if people have been writing decent ones, which ties back to the habits slide.</aside>
+</section>
