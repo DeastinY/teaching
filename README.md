@@ -23,8 +23,9 @@ This site combines a personal portfolio showcasing research work with interactiv
 ├── azurellm/                           # LLMs at CCLS workshop
 ├── clusterintro/                       # HPC in Research workshop
 ├── syndata/                            # Synthetic Data in Medicine workshop
-├── git/version-control-for-researchers/ # Version Control deck (Slidev source)
-└── version-control-for-researchers/    # ...and its build output, which is what ships
+├── git/version-control-for-researchers-slides/ # Version Control deck (source)
+├── git/version-control-for-researchers/ # ...the older Slidev deck, kept but no longer shipped
+└── version-control-for-researchers/    # ...and the copy of the deck that ships
 ```
 
 ## Blog

@@ -3,25 +3,26 @@
 #
 # GitHub Pages serves this repo from the *gh-pages* branch, not main
 # (Settings > Pages: branch gh-pages, path /), so committing to main alone
-# changes nothing on the live site. This script builds the Slidev deck,
-# refreshes the copy that ships at /version-control-for-researchers/, and
+# changes nothing on the live site. This script refreshes the copy of the
+# Git workshop deck that ships at /version-control-for-researchers/, and
 # mirrors everything onto gh-pages minus the sources that should not be
 # published.
 #
-#   ./deploy.sh            build, publish, and push
-#   ./deploy.sh --dry-run  build and stage, show the diff, push nothing
+# The deck is the static one in git/version-control-for-researchers-slides:
+# no build step, the page reads its slides at run time. The older Slidev deck
+# next to it is kept as source but no longer ships.
+#
+#   ./deploy.sh            refresh, publish, and push
+#   ./deploy.sh --dry-run  refresh and stage, show the diff, push nothing
 set -euo pipefail
 
 cd "$(dirname "$0")"
-DECK=git/version-control-for-researchers
+DECK=git/version-control-for-researchers-slides
 OUT=version-control-for-researchers
 DRY=${1:-}
 
 # paths that live in the repo but must never reach the published branch
 NOT_PUBLISHED=(git tools posts deploy.sh)
-
-echo "==> building the deck"
-( cd "$DECK" && pnpm install && pnpm build )
 
 # posts/ is source and never ships; blog/ is what the site actually serves, so
 # rebuild it here. If this changes anything, the dirty-tree check below stops
@@ -34,8 +35,12 @@ else
 fi
 
 echo "==> refreshing $OUT/"
+# Taken from the commit, not the working tree, so what ships is exactly what
+# is in history and stray local files (an unused image, a .DS_Store) stay home.
 rm -rf "$OUT"
-cp -r "$DECK/dist" "$OUT"
+mkdir "$OUT"
+git archive "HEAD:$DECK" | tar -x -C "$OUT"
+rm -f "$OUT/present.sh" "$OUT/README.md"      # local-only: the server script and its notes
 
 # gh-pages is mirrored from the committed branch, so anything still sitting in
 # the working tree would build here but never actually ship. Stop instead.

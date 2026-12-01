@@ -9,10 +9,11 @@ That artifact is private. The link does nothing for anyone it has not been
 shared with, so it is safe to keep here, but it is also not a backup you can
 read without an account — these files are.
 
-This is **not** the Slidev deck. That one still lives in
-`../version-control-for-researchers/` and is what `deploy.sh` builds and ships
-to `/version-control-for-researchers/` on the site. Nothing in this folder is
-published: `deploy.sh` lists `git` in `NOT_PUBLISHED`.
+This is **not** the Slidev deck, which still lives in
+`../version-control-for-researchers/` but no longer ships. `deploy.sh` copies
+this folder, as committed, to `/version-control-for-researchers/` on the site,
+so <https://www.richardpolzin.com/version-control-for-researchers/> is this
+deck, presenter view included.
 
 ## Presenting it locally
 
