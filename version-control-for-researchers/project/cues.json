@@ -33,5 +33,5 @@
   "ai-pitfalls":     ["Four traps", "Real data in a prompt is a disclosure", "Ties back to the Zenodo slide"],
   "cheatsheet":      ["Photograph this one", "Pause and let them"],
   "summary":         ["Re-cloning is legitimate, everyone has done it", "The one ask: git init today, commit, push"],
-  "questions":       ["QR goes to richardpolzin.com", "Offer: send me a repo link and I will look"]
+  "questions":       ["Feedback QR: one minute, anonymous", "Offer: send me a repo link and I will look"]
 }
