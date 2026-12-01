@@ -3,6 +3,7 @@ title: A sample post, for checking the layout
 date: 2026-09-05
 summary: Not a real post — a stand-in with enough headings, code, tables and quotations in it to see whether the blog reads well before there is anything worth reading.
 tags: sample, delete me
+draft: true
 ---
 
 This post exists so there is something on the page. Delete `posts/2026-09-05-sample-post.md`
