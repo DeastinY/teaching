@@ -1,0 +1,30 @@
+<section id="setup" class="content" data-transition="fade">
+<h2>Initial Setup</h2>
+<div class="rowt">
+<div class="col grow fragment">
+<h3>Install Git</h3>
+<div class="term">
+<p class="cmt"><span class="ty c7 d0"># Linux</span></p>
+<p class="cmd"><span class="ty c20 d350">sudo apt install git</span></p>
+<p class="cmt sp"><span class="ty c7 d1090"># macOS</span></p>
+<p class="cmd"><span class="ty c16 d1440">brew install git</span></p>
+<p class="cmt sp"><span class="ty c9 d2060"># Windows</span></p>
+<p class="cmd"><span class="ty c22 d2470">winget install Git.Git</span></p>
+</div>
+</div>
+<div class="col grow fragment">
+<h3>Configure Git</h3>
+<div class="term">
+<p class="cmd"><span class="ty c41 d0">git config --global user.name "Your Name"</span></p>
+<p class="cmd sp"><span class="ty c48 d1370">git config --global user.email "you@example.org"</span></p>
+<p class="cmd sp"><span class="ty c43 d2950">git config --global init.defaultBranch main</span></p>
+</div>
+</div>
+</div>
+<div class="chrome">
+<p class="brand">Simulation and Data Lab Digital Patient<span>Version Control for Researchers &middot; Richard Polzin</span></p>
+<p class="where">The basics<span>5 / 35</span></p>
+</div>
+<div class="prog"><div style="width:14.3%"></div></div>
+<aside>If this is hands-on, stop here and make sure everyone actually has Git before moving on. The name and email go into every commit you ever make, so set them before the first commit rather than fixing them afterwards. The default-branch setting is the one people miss: without it, older Git versions still create a branch called master while every tutorial says main.</aside>
+</section>

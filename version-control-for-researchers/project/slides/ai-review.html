@@ -1,0 +1,58 @@
+<section id="ai-review" class="content" data-transition="fade">
+<div class="col">
+<h2>Working with AI Coding Assistants</h2>
+</div>
+<div class="row" style="gap:20px">
+
+<div class="mcard fragment">
+<svg width="54" height="54" viewBox="0 0 48 48" aria-label="A tick inside a circle">
+<circle cx="24" cy="24" r="17" fill="none" stroke="#F2884E" stroke-width="3"/>
+<path d="M16 24 L22 30 L33 18" fill="none" stroke="#F2884E" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<h3>Commit before you prompt</h3>
+</div>
+
+<div class="mcard fragment">
+<svg width="54" height="54" viewBox="0 0 48 48" aria-label="A document with an added and a removed line">
+<path d="M11 6 H29 L37 14 V42 H11 Z" fill="none" stroke="#F2884E" stroke-width="3" stroke-linejoin="round"/>
+<path d="M29 6 V14 H37" fill="none" stroke="#F2884E" stroke-width="3" stroke-linejoin="round"/>
+<path d="M17 24 H27 M22 19 V29" stroke="#5EA9E8" stroke-width="3" stroke-linecap="round"/>
+<path d="M17 35 H27" stroke="#9AA7B8" stroke-width="3" stroke-linecap="round"/>
+</svg>
+<h3>Read the diff</h3>
+</div>
+
+<div class="mcard fragment">
+<svg width="54" height="54" viewBox="0 0 48 48" aria-label="A line splitting into a branch">
+<circle cx="12" cy="36" r="5" fill="none" stroke="#F2884E" stroke-width="3"/>
+<circle cx="36" cy="12" r="5" fill="none" stroke="#F2884E" stroke-width="3"/>
+<circle cx="12" cy="12" r="5" fill="none" stroke="#F2884E" stroke-width="3"/>
+<path d="M12 17 V31" fill="none" stroke="#F2884E" stroke-width="3"/>
+<path d="M17 36 H26 A10 10 0 0 0 36 26 V17" fill="none" stroke="#F2884E" stroke-width="3"/>
+</svg>
+<h3>One branch per task</h3>
+</div>
+
+</div>
+<div class="rowt fragment">
+<div class="col grow">
+<div class="termsm">
+<p class="cmd"><span class="pr">$</span> <span class="ty c10 d0">git status</span></p>
+<p class="out ty-out d440">nothing to commit, working tree clean</p>
+<p class="cmt sp"><span class="ty c42 d640"># ... the assistant rewrites six files ...</span></p>
+<p class="cmd sp"><span class="pr">$</span> <span class="ty c8 d2040">git diff</span></p>
+<p class="cmd"><span class="pr">$</span> <span class="ty c10 d2420">git add -p</span></p>
+<p class="cmd"><span class="pr">$</span> <span class="ty c13 d2860">git restore .</span></p>
+</div>
+</div>
+<div class="col grow">
+<p class="small"><span class="key">git add -p</span> stages hunk by hunk, so you can keep the good two thirds. <span class="key">git restore .</span> throws away the rest.</p>
+</div>
+</div>
+<div class="chrome">
+<p class="brand">Simulation and Data Lab Digital Patient<span>Version Control for Researchers &middot; Richard Polzin</span></p>
+<p class="where">AI and LLMs<span>29 / 35</span></p>
+</div>
+<div class="prog"><div style="width:82.9%"></div></div>
+<aside>The loop in the terminal is the whole slide: clean, prompt, diff, keep or discard. People new to coding assistants skip the first and third steps, then discover a week later that they cannot explain a function in their own repository. Demonstrate git add -p if you have a terminal handy — most of the room will not have seen it, and it turns accept-all-or-reject-all into something useful. None of this is anti-AI: the faster code arrives, the more the review step is the only thing between you and a result you cannot defend.</aside>
+</section>

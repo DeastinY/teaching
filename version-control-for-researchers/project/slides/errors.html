@@ -1,0 +1,39 @@
+<section id="errors" class="content tight" data-transition="fade">
+<div class="col">
+<h2>Errors That Look Worse Than They Are</h2>
+<p class="lead">Hands up for each one you have met. Nobody gets through a year of Git without most of them.</p>
+</div>
+<div class="egrid">
+
+<div class="erow fragment"><div class="etext">
+<p class="errline">You are in 'detached HEAD' state</p>
+</div></div>
+
+<div class="erow fragment"><div class="etext">
+<p class="errline">Your branch and 'origin/main' have diverged</p>
+</div></div>
+
+<div class="erow fragment"><div class="etext">
+<p class="errline">error: Your local changes would be overwritten</p>
+</div></div>
+
+<div class="erow fragment"><div class="etext">
+<p class="errline">fatal: refusing to merge unrelated histories</p>
+</div></div>
+
+<div class="erow fragment"><div class="etext">
+<p class="errline">! [rejected] main -&gt; main (fetch first)</p>
+</div></div>
+
+<div class="erow fragment"><div class="etext">
+<p class="errline">nothing to commit, working tree clean</p>
+</div></div>
+
+</div>
+<div class="chrome">
+<p class="brand">Simulation and Data Lab Digital Patient<span>Version Control for Researchers &middot; Richard Polzin</span></p>
+<p class="where">In practice<span>27 / 35</span></p>
+</div>
+<div class="prog"><div style="width:77.1%"></div></div>
+<aside>This is the slide that does the most for the nervous half of the room, and it costs almost nothing. Read each one out and wait for the hands — the point lands when people see that everyone else's hand is up too. Fear of Git is mostly fear of these exact strings, and a message you can name is a message you can look up. End on the last one deliberately: people genuinely do read "nothing to commit, working tree clean" as a complaint. What they mean, in order: you are on a commit rather than a branch and git switch main fixes it; you both committed, so pull and merge; Git is refusing to discard your work, so commit or stash first; two repositories that never shared a commit, usually a clone where you meant a pull; somebody pushed before you, so pull then push; and the last one is not an error at all.</aside>
+</section>

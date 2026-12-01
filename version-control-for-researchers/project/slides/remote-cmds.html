@@ -1,0 +1,35 @@
+<section id="remote-cmds" class="content" data-transition="fade">
+<div class="col">
+<h2>Working with a Remote</h2>
+</div>
+<div class="rowt">
+<div class="col grow">
+<h3>Starting from your machine</h3>
+<div class="term">
+<div class="fragment">
+<p class="cmt"><span class="ty c21 d0"># once per repository</span></p>
+<p class="cmd"><span class="ty c27 d770">git remote add origin &lt;url&gt;</span></p>
+</div>
+<div class="fragment">
+<p class="cmt sp"><span class="ty c48 d0"># -u remembers it, so later it's just `git push`</span></p>
+<p class="cmd"><span class="ty c23 d1580">git push -u origin main</span></p>
+</div>
+</div>
+</div>
+<div class="col grow">
+<h3>Joining something that exists</h3>
+<div class="shot" style="height:170px"><img src="/_blob/189ce64adb2fb3d2837cd3931caab594" alt="A GitLab repository page with the Code menu open, showing the SSH and HTTPS clone urls, with the SSH one highlighted"></div>
+<div class="termsm fragment">
+<p class="cmd"><span class="ty c48 d0">git clone git@git.rwth-aachen.de:jrc-combine/...</span></p>
+<p class="cmd"><span class="ty c8 d1580">git pull</span></p>
+</div>
+</div>
+</div>
+<div class="zoom fragment"><img src="/_blob/189ce64adb2fb3d2837cd3931caab594" alt="A GitLab repository page with the Code menu open, showing the SSH and HTTPS clone urls, with the SSH one highlighted, shown large"></div>
+<div class="chrome">
+<p class="brand">Simulation and Data Lab Digital Patient<span>Version Control for Researchers &middot; Richard Polzin</span></p>
+<p class="where">Collaborating<span>19 / 35</span></p>
+</div>
+<div class="prog"><div style="width:54.3%"></div></div>
+<aside>The pull-before-you-start habit is the single most useful thing on this slide, and it is the one people skip. Most conflicts in a small research group are not disagreements about code, they are two people working from a week-old copy. Mention that clone sets up origin for you, so the left-hand column is only for repositories that started life on your laptop.</aside>
+</section>

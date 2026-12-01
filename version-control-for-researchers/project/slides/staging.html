@@ -1,0 +1,31 @@
+<section id="staging" class="content" data-transition="fade">
+<div class="col">
+<h2>Why Stage at All?</h2>
+</div>
+<div class="rowt">
+<div class="col grow fragment">
+<h3>Your afternoon</h3>
+<div class="code">
+<p class="dim"><span class="ty c42 d0">modified:   analysis.py<span class="mk">     ← the real fix</span></span></p>
+<p class="dim"><span class="ty c42 d1400">modified:   config.yaml<span class="mk">     ← the real fix</span></span></p>
+<p class="dim"><span class="ty c44 d2800">modified:   notes.md<span class="mk">        ← unrelated typo</span></span></p>
+</div>
+</div>
+<div class="col grow fragment">
+<h3>Split it in two</h3>
+<div class="termsm">
+<p class="cmd"><span class="ty c31 d0">git add analysis.py config.yaml</span></p>
+<p class="cmd"><span class="ty c40 d1070">git commit -m "Use robust SE in table 2"</span></p>
+<p class="cmd sp"><span class="ty c16 d2410">git add notes.md</span></p>
+<p class="cmd"><span class="ty c40 d3030">git commit -m "Fix typo in methods note"</span></p>
+</div>
+</div>
+</div>
+<div class="zoom fragment"><img src="/_blob/2a5f9a41c876cfbe236d4e3161eae898" alt="VS Code&#39;s Source Control panel, with staged changes listed above unstaged ones"><p class="zoomcap">The same split in VS Code: Staged Changes above, Changes below. Screenshot &copy; Microsoft.</p></div>
+<div class="chrome">
+<p class="brand">Simulation and Data Lab Digital Patient<span>Version Control for Researchers &middot; Richard Polzin</span></p>
+<p class="where">The basics<span>8 / 35</span></p>
+</div>
+<div class="prog"><div style="width:22.9%"></div></div>
+<aside>This is the slide that answers the two-commands complaint properly. Everyone has had an afternoon like the left-hand column — one real change and one unrelated tidy-up, tangled together. Without staging you either commit them as one unreadable lump or you unpick the files by hand. Mention git add -p at the end but do not dwell; it is the thing people come back to once committing is a habit.</aside>
+</section>

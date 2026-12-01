@@ -1,0 +1,38 @@
+<section id="gitignore" class="content" data-transition="fade">
+<div class="col">
+<h2>Keeping Data Out of the Repo</h2>
+</div>
+<div class="rowt">
+<div class="col grow">
+<div class="code">
+<p class="mk"><span class="ty c50 d0 anim"># .gitignore for a typical Python research project</span></p>
+<p class="ln"><span class="ty c53 d870 anim">data/<span class="mk">              # large datasets — use DVC instead</span></span></p>
+<p class="ln"><span class="ty c38 d1788 anim">*.h5<span class="mk">               # model checkpoints</span></span></p>
+<p class="ln"><span class="ty c5 d2466 anim">*.pkl</span></p>
+<p class="ln"><span class="ty c12 d2616 anim">__pycache__/</span></p>
+<p class="ln"><span class="ty c19 d2878 anim">.ipynb_checkpoints/</span></p>
+<p class="ln"><span class="ty c54 d3252 anim">.env<span class="mk">               # secrets / API keys — never commit</span></span></p>
+</div>
+</div>
+<div class="col grow">
+<div class="col fragment">
+<div class="rowc" style="gap:14px"><svg width="38" height="38" viewBox="0 0 48 48" aria-label="A warning triangle"><path d="M24 7 L43 40 H5 Z" fill="none" stroke="#F2884E" stroke-width="3" stroke-linejoin="round"/><path d="M24 19 V28" stroke="#F2884E" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="34" r="2.2" fill="#F2884E"/></svg><p class="subttl">Write it before the first commit</p></div>
+<p class="small">A 2 GB file that reaches the history is in every clone forever. Taking it out means rewriting history for everyone.</p>
+</div>
+<div class="col fragment">
+<div class="rowc" style="gap:14px"><svg width="38" height="38" viewBox="0 0 48 48" aria-label="A stack of discs"><ellipse cx="24" cy="13" rx="15" ry="5.5" fill="none" stroke="#5EA9E8" stroke-width="3"/><path d="M9 13 V35 A15 5.5 0 0 0 39 35 V13" fill="none" stroke="#5EA9E8" stroke-width="3"/><path d="M9 24 A15 5.5 0 0 0 39 24" fill="none" stroke="#5EA9E8" stroke-width="3"/></svg><p class="subttl">Big files you really must keep</p></div>
+<p class="small"><span class="key">git lfs track</span> stores the bytes outside the repo. <span class="key">nbstripout</span> keeps notebook diffs readable.</p>
+</div>
+<div class="col fragment">
+<div class="rowc" style="gap:14px"><svg width="38" height="38" viewBox="0 0 48 48" aria-label="A padlock"><rect x="11" y="21" width="26" height="20" rx="4" fill="none" stroke="#F2884E" stroke-width="3"/><path d="M17 21 V15 A7 7 0 0 1 31 15 V21" fill="none" stroke="#F2884E" stroke-width="3"/></svg><p class="subttl">A pushed secret is a leaked secret</p></div>
+<p class="small">Keys in public repos are scraped within minutes. Deleting the commit isn't enough — rotate the key.</p>
+</div>
+</div>
+</div>
+<div class="chrome">
+<p class="brand">Simulation and Data Lab Digital Patient<span>Version Control for Researchers &middot; Richard Polzin</span></p>
+<p class="where">In practice<span>24 / 35</span></p>
+</div>
+<div class="prog"><div style="width:68.6%"></div></div>
+<aside>The first point is the one to labour, because it is the only mistake here that is genuinely hard to undo — everything else is a bad habit, this one is a permanent property of the repository. If someone asks how to remove a large file afterwards, name git filter-repo and say honestly that it rewrites every commit hash and makes everyone re-clone. The secrets point deserves a beat of silence: people assume a deleted commit is a deleted secret.</aside>
+</section>

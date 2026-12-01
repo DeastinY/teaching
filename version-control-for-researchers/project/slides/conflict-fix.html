@@ -1,0 +1,41 @@
+<section id="conflict-fix" class="content tight" data-transition="fade">
+<div class="col">
+<h2>Resolving a Conflict</h2>
+<p class="lead">Three steps, and one escape hatch.</p>
+</div>
+<div class="rowt">
+<div class="col grow" style="gap:20px">
+<div class="nstep fragment">
+<p class="ncirc">1</p>
+<p class="body">Edit the file so it says what you actually want, and delete all three marker lines</p>
+</div>
+<div class="nstep fragment">
+<p class="ncirc">2</p>
+<p class="body">Stage it with <span class="key">git add</span> — that is how you tell Git it is resolved</p>
+</div>
+<div class="nstep fragment">
+<p class="ncirc">3</p>
+<p class="body">Commit, and the merge is complete</p>
+</div>
+</div>
+<div class="col grow">
+<div class="termsm fragment">
+<p class="cmd"><span class="pr">$</span> <span class="ty c25 d0">git merge class-imbalance</span></p>
+<p class="out ty-out d890">CONFLICT in analysis.py</p>
+<p class="out ty-out d1090">Automatic merge failed.</p>
+<p class="cmt sp"><span class="ty c23 d1290"># ... edit the file ...</span></p>
+<p class="cmd sp"><span class="pr">$</span> <span class="ty c19 d2120">git add analysis.py</span></p>
+<p class="cmd"><span class="pr">$</span> <span class="ty c10 d2830">git commit</span></p>
+<p class="cmd sp"><span class="pr">$</span> <span class="ty c10 d3270">git status</span></p>
+<p class="out ty-out d3710">nothing to commit, working tree clean</p>
+</div>
+</div>
+</div>
+<div class="zoom fragment"><img src="/_blob/b477cf3bc602be29e5a91f0d545484c9" alt="A merge conflict open in VS Code, with buttons to accept the current or incoming change"><p class="zoomcap">VS Code puts buttons on the markers. Same three lines underneath. Screenshot &copy; Microsoft.</p></div>
+<div class="chrome">
+<p class="brand">Simulation and Data Lab Digital Patient<span>Version Control for Researchers &middot; Richard Polzin</span></p>
+<p class="where">Branching<span>17 / 35</span></p>
+</div>
+<div class="prog"><div style="width:48.6%"></div></div>
+<aside>Emphasise abort above everything else on this slide. The reason people avoid merging is that it feels irreversible, and it is not. git status is the other thing to keep pointing at: during a conflict it lists exactly which files are still unresolved, so nobody has to guess whether they are finished. If there is time, cause a real conflict live — it takes ninety seconds and defuses the topic completely. If it all goes wrong, git merge --abort puts everything back exactly as it was before the merge started.</aside>
+</section>

@@ -23,8 +23,9 @@ This site combines a personal portfolio showcasing research work with interactiv
 ├── azurellm/                           # LLMs at CCLS workshop
 ├── clusterintro/                       # HPC in Research workshop
 ├── syndata/                            # Synthetic Data in Medicine workshop
-├── git/version-control-for-researchers/ # Version Control deck (Slidev source)
-└── version-control-for-researchers/    # ...and its build output, which is what ships
+├── git/version-control-for-researchers-slides/ # Version Control deck (source)
+├── git/version-control-for-researchers/ # ...the older Slidev deck, kept but no longer shipped
+└── version-control-for-researchers/    # ...and the copy of the deck that ships
 ```
 
 ## Blog
@@ -100,10 +101,10 @@ The homepage is a single self-contained file, so any static server will do:
 python -m http.server 3000     # then open http://localhost:3000
 ```
 
-To work on the Version Control deck with live reload:
+To work on the Version Control deck (no build step, edit a slide and reload):
 
 ```bash
-cd git/version-control-for-researchers && pnpm install && pnpm dev
+cd git/version-control-for-researchers-slides && ./present.sh   # http://localhost:3131
 ```
 
 ## Deployment

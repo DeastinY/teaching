@@ -1,0 +1,38 @@
+<section id="ssh" class="content tight" data-transition="fade">
+<div class="col">
+<h2>Stop Typing Your Password</h2>
+</div>
+<div class="rowt">
+<div class="col grow" style="gap:20px">
+<div class="nstep fragment">
+<p class="ncirc">1</p>
+<p class="body">Make a key pair. The <span class="key">.pub</span> half is the one you share</p>
+</div>
+<div class="nstep fragment">
+<p class="ncirc">2</p>
+<p class="body">Paste the public key into your host's SSH keys settings</p>
+</div>
+<div class="nstep fragment">
+<p class="ncirc">3</p>
+<p class="body">Use the SSH url and you're done</p>
+</div>
+</div>
+<div class="col grow">
+<div class="termsm fragment">
+<p class="cmd"><span class="pr">$</span> <span class="ty c45 d0">ssh-keygen -t ed25519 -C "you@rwth-aachen.de"</span></p>
+<p class="out ty-out d1490">Your public key has been saved in</p>
+<p class="out ty-out d1690">  ~/.ssh/id_ed25519.pub</p>
+<p class="cmd sp"><span class="pr">$</span> <span class="ty c25 d1890">cat ~/.ssh/id_ed25519.pub</span></p>
+<p class="out ty-out d2780">ssh-ed25519 AAAAC3Nza... you@rwth-aachen.de</p>
+<p class="cmd sp"><span class="pr">$</span> <span class="ty c27 d2980">git remote set-url origin \</span></p>
+<p class="cmd"><span class="ty c39 d3930">&nbsp;&nbsp;&nbsp;&nbsp;git@git.rwth-aachen.de:you/repo.git</span></p>
+</div>
+</div>
+</div>
+<div class="chrome">
+<p class="brand">Simulation and Data Lab Digital Patient<span>Version Control for Researchers &middot; Richard Polzin</span></p>
+<p class="where">Collaborating<span>20 / 35</span></p>
+</div>
+<div class="prog"><div style="width:57.1%"></div></div>
+<aside>Worth doing live on the projector, because the whole thing takes a minute and seeing it demystifies it. The one mistake to warn against is pasting the private key instead of the public one — say it plainly, because the filenames differ by four characters. On the RWTH GitLab the setting is under Preferences, SSH Keys. If anyone is on Windows without ssh-keygen, Git for Windows ships it in Git Bash. Say out loud that only the .pub half is ever shared: the file without the extension is the private key, it never leaves the machine and never goes in a repository.</aside>
+</section>
