@@ -1,0 +1,30 @@
+<section id="interactive" class="content top" data-transition="fade">
+<h2>Interactive Jobs</h2>
+<div class="flow anim a1" style="gap:24px; align-items:stretch">
+<div class="vbox" style="width:420px"><p class="nm">Login node</p><p class="mono">[ab123456@login23-1 ~]$</p><p class="sub">You type salloc here</p></div>
+<div style="align-self:center"><div class="col" style="gap:6px; align-items:center; flex-shrink:0"><p class="lbl" style="font-family:var(--mono); font-size:24px; color:var(--accent); text-align:center">salloc</p><svg width="150" height="24" viewBox="0 0 150 24" aria-label="An arrow pointing right"><path d="M2 12 H128" stroke="#4A5668" stroke-width="4" stroke-linecap="round"/><polygon points="148,12 124,2 124,22" fill="#4A5668"/></svg></div></div>
+<div class="vbox dash" style="width:330px"><p class="nm">Queue</p><p class="sub">Waits like any job</p></div>
+<div style="align-self:center"><svg width="110" height="24" viewBox="0 0 110 24" aria-label="An arrow pointing right"><path d="M2 12 H88" stroke="#4A5668" stroke-width="4" stroke-linecap="round"/><polygon points="108,12 84,2 84,22" fill="#4A5668"/></svg></div>
+<div class="vbox cool" style="flex:1"><p class="nm">Compute node</p><p class="mono">[ab123456@n23g0007 ~]$</p><p class="sub">Your shell, with 1 GPU and 24 cores, until exit</p></div>
+</div>
+<div class="term">
+<div class="fragment">
+<p class="cmd"><span class="pr">$</span> salloc -p c23g --gres=gpu:1 -c 24 -t 1:00:00</p>
+<p class="out">salloc: Granted job allocation 48219004</p>
+</div>
+<div class="fragment">
+<p class="cmd sp"><span class="pr">[ab123456@n23g0007 ~]$</span> nvidia-smi</p>
+<p class="cmd"><span class="pr">[ab123456@n23g0007 ~]$</span> python -c "import torch; print(torch.cuda.is_available())"</p>
+<p class="out">True</p>
+</div>
+<div class="fragment">
+<p class="cmd sp"><span class="pr">[ab123456@n23g0007 ~]$</span> exit</p>
+</div>
+</div>
+<div class="chrome">
+<p class="brand">Simulation and Data Lab Digital Patient<span>Getting Started with HPC &middot; Richard Polzin</span></p>
+<p class="where">Running jobs<span>50 / 66</span></p>
+</div>
+<div class="prog"><div style="width:75.8%"></div></div>
+<aside>salloc queues like a job, then gives a shell on the compute node; watch the hostname in the prompt change. Use it for debugging on the real hardware. It is billed while open, so exit when done. Demo: salloc on a GPU node for ten minutes and run nvidia-smi.</aside>
+</section>

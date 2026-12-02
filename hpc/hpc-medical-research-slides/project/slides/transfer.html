@@ -1,0 +1,22 @@
+<section id="transfer" class="content top big" data-transition="fade">
+<h2>Data Transfer</h2>
+<div class="flow anim a1" style="gap:24px">
+<div class="vbox" style="width:360px"><p class="nm">Laptop</p><p class="mono">export/</p></div>
+<div class="col" style="gap:6px; align-items:center; flex-shrink:0"><p class="lbl" style="font-family:var(--mono); font-size:24px; color:var(--accent); text-align:center">rsync</p><svg width="150" height="24" viewBox="0 0 150 24" aria-label="An arrow pointing right"><path d="M2 12 H128" stroke="#4A5668" stroke-width="4" stroke-linecap="round"/><polygon points="148,12 124,2 124,22" fill="#4A5668"/></svg></div>
+<div class="vbox hot" style="width:400px"><p class="nm">copy23-1</p><p class="sub">Fast network, no jobs</p></div>
+<svg width="110" height="24" viewBox="0 0 110 24" aria-label="An arrow pointing right"><path d="M2 12 H88" stroke="#4A5668" stroke-width="4" stroke-linecap="round"/><polygon points="108,12 84,2 84,22" fill="#4A5668"/></svg>
+<div class="vbox cool" style="flex:1"><p class="nm">$HPCWORK</p><p class="mono">icu-forecast/data/raw/</p></div>
+</div>
+<div class="wire anim a2"><svg style="position:absolute; left:0; top:0" width="1664" height="44" viewBox="0 0 1664 44" aria-label="A wire between the boxes above, with data moving along it"><path d="M219 22 H1468" stroke="#2A323D" stroke-width="4" stroke-linecap="round"/><circle cx="219" cy="22" r="7" fill="#4A5668"/><circle cx="875" cy="22" r="7" fill="#4A5668"/><circle cx="1468" cy="22" r="7" fill="#4A5668"/></svg><div class="mover pkt" style="offset-path:path('M219 22 H1468'); animation-delay:-0.0s"></div><div class="mover pkt" style="offset-path:path('M219 22 H1468'); animation-delay:-1.2s"></div><div class="mover pkt" style="offset-path:path('M219 22 H1468'); animation-delay:-2.4s"></div></div>
+<div class="term anim a2">
+<p class="cmd"><span class="pr">$</span> rsync -av --progress export/ claix-copy:/hpcwork/ab123456/icu-forecast/data/raw/</p>
+<p class="cmd"><span class="pr">$</span> rsync -av claix-copy:/hpcwork/ab123456/icu-forecast/runs/ ./runs/</p>
+<p class="cmd"><span class="pr">$</span> scp results.csv claix:</p>
+</div>
+<div class="chrome">
+<p class="brand">Simulation and Data Lab Digital Patient<span>Getting Started with HPC &middot; Richard Polzin</span></p>
+<p class="where">Data and software<span>32 / 66</span></p>
+</div>
+<div class="prog"><div style="width:48.5%"></div></div>
+<aside>Run these on the laptop. rsync copies only what changed and resumes when rerun. A trailing slash means the folder's contents. sshfs mounts the cluster as a local folder for browsing. Whether clinical data may be moved at all is decided by your data protection setup, not by this slide.</aside>
+</section>

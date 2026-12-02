@@ -1,0 +1,250 @@
+/* Presenter chrome for the Getting Started with HPC in Medical Research deck.
+ *
+ * Every rule here is scoped to an #id or a .pv- class so it cannot collide
+ * with project/deck.css, which owns the slides themselves and uses plain
+ * element selectors (h1, h2, p, ul) plus generic class names (.card, .row,
+ * .stage, .panel). deck.css is loaded second and wins on those; the chrome
+ * below wins on its own elements through id specificity.
+ */
+
+:root {
+  --pv-chrome-bg: #14181f;
+  --pv-chrome-ink: #e8ecf2;
+  --pv-chrome-dim: #8b94a3;
+  --pv-chrome-accent: #f2884e;
+  --pv-pad: 28px;
+}
+
+* { margin: 0; }
+
+/* Chrome uses border-box; the stage must NOT, because the deck's renderer
+   leaves width/height excluding padding and border, as a plain browser does. */
+#viewport, #bar, #bar-row, #notes, #help, #help-card, #jump, .edge, .slot {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  background: #0b0e13;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'Rubik', system-ui, sans-serif;
+  color: var(--pv-chrome-ink);
+}
+
+body[data-mode="loading"] #viewport,
+body[data-mode="loading"] #bar { visibility: hidden; }
+
+#loading {
+  position: fixed; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px; letter-spacing: 1px; color: var(--pv-chrome-dim);
+}
+body:not([data-mode="loading"]) #loading { display: none; }
+
+/* ---------- the stage ---------- */
+
+#viewport {
+  position: fixed; inset: 0 0 var(--pv-pad) 0;
+  display: flex; align-items: center; justify-content: center;
+}
+
+#stage {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  flex: none;
+  transform: scale(var(--pv-s, 0.5));
+  transform-origin: center center;
+  /* The renderer's inherited baseline is `font: 32px/1.2 sans-serif`. Without
+     the 1.2, anything that does not set its own line-height picks up `normal`
+     (~1.45 in Rubik) and every such box measures taller than it really is. */
+  line-height: 1.2;
+}
+
+.slot {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.slot.active { opacity: 1; visibility: visible; pointer-events: auto; z-index: 2; }
+.slot.leaving { opacity: 0; visibility: visible; z-index: 1; }
+
+/* Transitions. The slide being LEFT declares the style, matching the deck's
+   own data-transition attribute, so the look is the one the deck specifies. */
+.slot.anim-move { transition: opacity 300ms ease, transform 300ms ease; }
+.slot.push-from-right { transform: translateX(90px); }
+.slot.push-from-left  { transform: translateX(-90px); }
+.slot.push-to-left    { transform: translateX(-90px); }
+.slot.push-to-right   { transform: translateX(90px); }
+
+/* ---------- renderer baseline ----------
+ *
+ * BARE selectors on purpose. project/deck.css loads after this file and must
+ * override these the same way it overrides the real renderer's defaults.
+ * Scoping them to #stage would out-rank deck.css's plain `h1`/`h2`/`h3` rules
+ * and silently resize every heading — h3 would render at 44px instead of the
+ * deck's 34px, wrapping card titles and making slides measure too tall.
+ * Nothing in the presenter chrome uses these elements, so bare is safe.
+ */
+section {
+  width: 1920px !important;
+  height: 1080px !important;
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  isolation: isolate;
+}
+section[hidden] { display: none !important; }
+aside { display: none !important; }
+
+h1 { font-size: 96px; font-weight: 600; }
+h2 { font-size: 64px; font-weight: 600; }
+h3 { font-size: 44px; font-weight: 600; }
+p, li, h1, h2, h3, td, th { overflow-wrap: break-word; text-wrap: pretty; }
+x-shape, x-icon, x-embed { display: block; }
+x-shape { background: #4a5668; }
+
+/* ---------- click edges ---------- */
+
+.edge { position: fixed; top: 0; bottom: var(--pv-pad); width: 14vw; cursor: pointer; z-index: 5; }
+#edge-prev { left: 0; }
+#edge-next { right: 0; }
+body[data-mode="overview"] .edge { display: none; }
+
+/* ---------- bottom bar ---------- */
+
+#bar {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  background: var(--pv-chrome-bg);
+  border-top: 1px solid #222a36;
+  z-index: 10;
+}
+#progress { height: 2px; background: #222a36; }
+#progress-fill { height: 2px; width: 0; background: var(--pv-chrome-accent); transition: width 240ms ease; }
+#bar-row {
+  display: flex; align-items: center; gap: 18px;
+  padding: 0 16px; height: calc(var(--pv-pad) - 2px);
+  font-size: 12px; letter-spacing: 0.6px; color: var(--pv-chrome-dim);
+}
+#where { color: var(--pv-chrome-ink); font-variant-numeric: tabular-nums; }
+#part { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+#hint { opacity: 0.75; }
+@media (max-width: 860px) { #hint { display: none; } }
+
+/* ---------- speaker notes ---------- */
+
+#notes {
+  position: fixed; right: 0; bottom: var(--pv-pad); top: 0;
+  width: min(420px, 38vw);
+  background: #11151c;
+  border-left: 1px solid #222a36;
+  padding: 22px 24px;
+  overflow-y: auto;
+  z-index: 8;
+}
+#notes[hidden] { display: none; }
+#notes-where {
+  font-size: 11px; letter-spacing: 1.4px; color: var(--pv-chrome-accent);
+  margin-bottom: 12px;
+}
+#notes-body { font-size: 15px; line-height: 1.6; color: #c3cbd7; }
+
+/* ---------- overview ---------- */
+
+body[data-mode="overview"] #viewport {
+  display: block;
+  overflow-y: auto;
+  padding: 20px;
+}
+body[data-mode="overview"] #stage {
+  width: auto; height: auto;
+  transform: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 14px;
+}
+body[data-mode="overview"] .slot {
+  position: relative;
+  inset: auto;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  cursor: pointer;
+  outline: 1px solid #263040;
+  transform: none;
+  transition: none;
+}
+body[data-mode="overview"] .slot:hover { outline: 2px solid var(--pv-chrome-accent); }
+body[data-mode="overview"] .slot.active { outline: 2px solid var(--pv-chrome-accent); }
+body[data-mode="overview"] .slot section {
+  transform: scale(var(--pv-ov, 0.16));
+  transform-origin: top left;
+}
+body[data-mode="overview"] .slot::after {
+  content: attr(data-n);
+  position: absolute; left: 0; bottom: 0;
+  font-size: 10px; letter-spacing: 1px;
+  padding: 3px 7px;
+  background: #0b0e13cc; color: var(--pv-chrome-dim);
+}
+/* Reveals are all shown in overview, so a slide reads whole. */
+body[data-mode="overview"] .slot .fragment { opacity: 1; transform: none; }
+
+/* ---------- help and jump ---------- */
+
+#help {
+  position: fixed; inset: 0; z-index: 20;
+  background: #0b0e13e6;
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px;
+}
+#help[hidden] { display: none; }
+#help-card {
+  background: #11151c; border: 1px solid #263040; border-radius: 12px;
+  padding: 26px 30px; max-width: 560px;
+}
+#help-card .help-h {
+  font-size: 12px; letter-spacing: 2px; color: var(--pv-chrome-accent);
+  margin-bottom: 16px;
+}
+#help-card dl { display: grid; grid-template-columns: auto 1fr; gap: 9px 22px; }
+#help-card dt { font-size: 13px; color: var(--pv-chrome-ink); white-space: nowrap; }
+#help-card dd { font-size: 13px; color: var(--pv-chrome-dim); margin: 0; }
+#help-card .help-f {
+  font-size: 12px; line-height: 1.6; color: var(--pv-chrome-dim);
+  margin-top: 20px; padding-top: 16px; border-top: 1px solid #263040;
+}
+
+#jump {
+  position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  z-index: 20;
+  background: #11151cf2; border: 1px solid #263040; border-radius: 10px;
+  padding: 18px 30px;
+  font-size: 34px; font-variant-numeric: tabular-nums;
+  color: var(--pv-chrome-ink);
+}
+#jump[hidden] { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .slot.anim-move { transition: none; }
+  #progress-fill { transition: none; }
+}
+
+/* Set while a slide change applies its fragment state, so the incoming slide
+ * does not play its reveals backwards on the way in. See applyFragments. */
+.no-fx .fragment { transition: none; }
+
+/* ?preview=1 — the deck as a thumbnail inside the presenter window. */
+body.preview #bar,
+body.preview .edge,
+body.preview #notes,
+body.preview #help,
+body.preview #jump { display: none !important; }

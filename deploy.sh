@@ -3,26 +3,30 @@
 #
 # GitHub Pages serves this repo from the *gh-pages* branch, not main
 # (Settings > Pages: branch gh-pages, path /), so committing to main alone
-# changes nothing on the live site. This script refreshes the copy of the
-# Git workshop deck that ships at /version-control-for-researchers/, and
-# mirrors everything onto gh-pages minus the sources that should not be
-# published.
+# changes nothing on the live site. This script refreshes the copies of the
+# two static decks that ship (the Git workshop at
+# /version-control-for-researchers/ and the HPC workshop at
+# /hpc-for-medical-research/), and mirrors everything onto gh-pages minus the
+# sources that should not be published.
 #
-# The deck is the static one in git/version-control-for-researchers-slides:
-# no build step, the page reads its slides at run time. The older Slidev deck
-# next to it is kept as source but no longer ships.
+# Both decks are static: no build step, the page reads its slides at run time.
+# The older Slidev Git deck and the Reveal.js HPC deck in clusterintro/ are
+# kept; only clusterintro/ still ships, at its old address.
 #
 #   ./deploy.sh            refresh, publish, and push
 #   ./deploy.sh --dry-run  refresh and stage, show the diff, push nothing
 set -euo pipefail
 
 cd "$(dirname "$0")"
-DECK=git/version-control-for-researchers-slides
-OUT=version-control-for-researchers
+# source folder -> published folder, one pair per deck
+DECKS=(
+  "git/version-control-for-researchers-slides:version-control-for-researchers"
+  "hpc/hpc-medical-research-slides:hpc-for-medical-research"
+)
 DRY=${1:-}
 
 # paths that live in the repo but must never reach the published branch
-NOT_PUBLISHED=(git tools posts deploy.sh)
+NOT_PUBLISHED=(git hpc tools posts deploy.sh)
 
 # posts/ is source and never ships; blog/ is what the site actually serves, so
 # rebuild it here. If this changes anything, the dirty-tree check below stops
@@ -34,13 +38,16 @@ else
   uv run tools/build_blog.py
 fi
 
-echo "==> refreshing $OUT/"
 # Taken from the commit, not the working tree, so what ships is exactly what
 # is in history and stray local files (an unused image, a .DS_Store) stay home.
-rm -rf "$OUT"
-mkdir "$OUT"
-git archive "HEAD:$DECK" | tar -x -C "$OUT"
-rm -f "$OUT/present.sh" "$OUT/README.md"      # local-only: the server script and its notes
+for pair in "${DECKS[@]}"; do
+  DECK=${pair%%:*}; OUT=${pair##*:}
+  echo "==> refreshing $OUT/"
+  rm -rf "$OUT"
+  mkdir "$OUT"
+  git archive "HEAD:$DECK" | tar -x -C "$OUT"
+  rm -f "$OUT/present.sh" "$OUT/README.md"    # local-only: the server script and its notes
+done
 
 # gh-pages is mirrored from the committed branch, so anything still sitting in
 # the working tree would build here but never actually ship. Stop instead.
@@ -50,7 +57,7 @@ if [ -n "$(git status --porcelain)" ]; then
   git status --short | sed 's/^/    /'
   echo
   echo "gh-pages is published from the committed branch, so these would not ship."
-  echo "Commit them (the rebuilt $OUT/ included), then run ./deploy.sh again."
+  echo "Commit them (the rebuilt deck folders included), then run ./deploy.sh again."
   [ "$DRY" = "--dry-run" ] || exit 1
 fi
 

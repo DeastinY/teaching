@@ -1,0 +1,29 @@
+<section id="scaling" class="content top" data-transition="fade">
+<h2>Time to Results</h2>
+<div style="position:relative; width:1664px; height:640px">
+<svg style="position:absolute; left:0; top:0" width="1664" height="600" viewBox="0 0 1664 600" aria-label="Hours until all results against number of training runs: one machine rises linearly to 90 hours at 30 runs; the cluster stays at 3.5 hours up to 15 runs and 6.5 hours up to 30"><path d="M150 360 H1560" stroke="#262D38" stroke-width="2"/><path d="M150 200 H1560" stroke="#262D38" stroke-width="2"/><path d="M150 40 H1560" stroke="#262D38" stroke-width="2"/><path d="M150 30 V520 H1580" stroke="#4A5668" stroke-width="3" fill="none"/><polyline class="draw slow d1" points="197,504 244,488 291,472 338,456 385,440 432,424 479,408 526,392 573,376 620,360 667,344 714,328 761,312 808,296 855,280 902,264 949,248 996,232 1043,216 1090,200 1137,184 1184,168 1231,152 1278,136 1325,120 1372,104 1419,88 1466,72 1513,56 1560,40" pathLength="1" stroke-dasharray="1" fill="none" stroke="#7E8A9C" stroke-width="6" stroke-linejoin="round"/><polyline class="draw slow d3" points="197,501 855,501 902,485 1560,485" pathLength="1" stroke-dasharray="1" fill="none" stroke="#5EA9E8" stroke-width="6" stroke-linejoin="round"/><circle class="pop d6" cx="855" cy="280" r="12" fill="#F2884E"/><circle class="pop d6" cx="855" cy="501" r="12" fill="#F2884E"/><path class="fade d6" d="M855 294 V487" stroke="#F2884E" stroke-width="3" stroke-dasharray="8 8"/></svg>
+<p class="codecap " style="position:absolute; left:70px; top:502.0px; width:60px; text-align:right">0</p>
+<p class="codecap " style="position:absolute; left:70px; top:342.0px; width:60px; text-align:right">30</p>
+<p class="codecap " style="position:absolute; left:70px; top:182.0px; width:60px; text-align:right">60</p>
+<p class="codecap " style="position:absolute; left:70px; top:22.0px; width:60px; text-align:right">90</p>
+<p class="codecap " style="position:absolute; left:167.0px; top:534px; width:60px; text-align:center">1</p>
+<p class="codecap " style="position:absolute; left:355.0px; top:534px; width:60px; text-align:center">5</p>
+<p class="codecap " style="position:absolute; left:590.0px; top:534px; width:60px; text-align:center">10</p>
+<p class="codecap " style="position:absolute; left:825.0px; top:534px; width:60px; text-align:center">15</p>
+<p class="codecap " style="position:absolute; left:1060.0px; top:534px; width:60px; text-align:center">20</p>
+<p class="codecap " style="position:absolute; left:1295.0px; top:534px; width:60px; text-align:center">25</p>
+<p class="codecap " style="position:absolute; left:1530.0px; top:534px; width:60px; text-align:center">30</p>
+<p class="codecap " style="position:absolute; left:150px; top:572px; width:600px; ">training runs</p>
+<p class="codecap " style="position:absolute; left:170px; top:10px; width:500px; ">hours until every result is in</p>
+<p class="small fade d2" style="position:absolute; left:1184px; top:250px; width:440px; color:#C9D3E0">One GPU machine: 3 h per run, one after another</p>
+<p class="small fade d4" style="position:absolute; left:926px; top:423px; width:700px; color:#5EA9E8">Cluster: 15 GPUs at once, plus queue wait</p>
+<p class="small fade d6" style="position:absolute; left:881px; top:360px; width:460px; color:#F2884E; font-weight:600">ICU example: 45 h vs 3.5 h</p>
+<p class="small fade d5" style="position:absolute; left:207px; top:387px; width:360px; ">one run: the laptop wins</p>
+</div>
+<div class="chrome">
+<p class="brand">Simulation and Data Lab Digital Patient<span>Getting Started with HPC &middot; Richard Polzin</span></p>
+<p class="where">Why a cluster<span>6 / 66</span></p>
+</div>
+<div class="prog"><div style="width:9.1%"></div></div>
+<aside>Illustrative model: each run takes 3 hours on one GPU; on the cluster you get up to 15 GPUs at once and wait about half an hour in the queue. For a single run the queue makes the cluster slower. From two runs on it is faster, and the gap grows with every run. Past 15 runs the cluster steps up because the tasks run in two waves.</aside>
+</section>

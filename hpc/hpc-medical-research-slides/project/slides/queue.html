@@ -1,0 +1,21 @@
+<section id="queue" class="content top" data-transition="fade">
+<h2>Backfilling</h2>
+<div style="position:relative; width:1664px; height:490px">
+<svg style="position:absolute; left:0; top:0" width="1664" height="470" viewBox="0 0 1664 470" aria-label="Four nodes over time: running jobs, and a big job reserved on all four nodes later"><path d="M170 448 H1654" stroke="#4A5668" stroke-width="3"/><polygon points="1662,448 1644,440 1644,456" fill="#4A5668"/><rect x="170" y="40" width="350" height="80" rx="10" fill="#2A323D"/><rect x="170" y="140" width="690" height="80" rx="10" fill="#2A323D"/><rect x="170" y="240" width="230" height="80" rx="10" fill="#2A323D"/><rect x="170" y="340" width="530" height="80" rx="10" fill="#2A323D"/><rect class="fade d1" x="900" y="40" width="530" height="380" rx="14" fill="#1A2430" stroke="#5EA9E8" stroke-width="3" stroke-dasharray="12 10"/></svg>
+<p class="small" style="position:absolute; left:0; top:60px; width:150px">node 1</p>
+<p class="small" style="position:absolute; left:0; top:160px; width:150px">node 2</p>
+<p class="small" style="position:absolute; left:0; top:260px; width:150px">node 3</p>
+<p class="small" style="position:absolute; left:0; top:360px; width:150px">node 4</p>
+<p class="small fade d1" style="position:absolute; left:924px; top:156px; width:482px; color:#5EA9E8">A big job, waiting until all four nodes are free</p>
+<div class="fly-l d2" style="position:absolute; left:416px; top:240px; width:430px; height:80px; border-radius:10px; background:#F2884E; display:flex; align-items:center; padding:0 20px; box-sizing:border-box"><p class="small" style="color:#14181F">Your 1-hour job: starts now</p></div>
+<div class="fly-r d4" style="position:absolute; left:1446px; top:40px; width:218px; height:80px; border-radius:10px; border:3px solid #F2884E; box-sizing:border-box"></div>
+<p class="small fade d5" style="position:absolute; left:1450px; top:140px; width:214px; color:#F2884E">Your 2-day job: after it</p>
+<p class="codecap" style="position:absolute; left:1544px; top:456px; width:120px">time</p>
+</div>
+<div class="chrome">
+<p class="brand">Simulation and Data Lab Digital Patient<span>Getting Started with HPC &middot; Richard Polzin</span></p>
+<p class="where">Running jobs<span>45 / 66</span></p>
+</div>
+<div class="prog"><div style="width:68.2%"></div></div>
+<aside>The scheduler keeps all four nodes free for the big job at a fixed time. Jobs that will finish before then fill the gaps; it knows that only from the time limit. Watch the 1-hour job slide into the gap and start now, while the same job with a 2-day limit has to land after the big one.</aside>
+</section>

@@ -1,0 +1,20 @@
+<section id="anatomy" class="content top" data-transition="fade">
+<h2>Cluster Architecture</h2>
+<div class="map">
+<svg class="anim a3" style="position:absolute; left:0; top:0" width="1664" height="520" viewBox="0 0 1664 520" aria-label="Arrows from the laptop to the login node, to the queue, to the compute nodes, with storage underneath"><path d="M262 250 H352" stroke="#4A5668" stroke-width="4" stroke-linecap="round"/><polygon points="368,250 346,240 346,260" fill="#4A5668"/><path d="M692 250 H782" stroke="#4A5668" stroke-width="4" stroke-linecap="round"/><polygon points="798,250 776,240 776,260" fill="#4A5668"/><path d="M1122 250 C1170 250 1170 120 1212 120" fill="none" stroke="#4A5668" stroke-width="4" stroke-linecap="round"/><polygon points="1228,120 1206,110 1206,130" fill="#4A5668"/><path d="M1122 250 C1170 250 1170 340 1212 340" fill="none" stroke="#4A5668" stroke-width="4" stroke-linecap="round"/><polygon points="1228,340 1206,330 1206,350" fill="#4A5668"/><path d="M530 332 V438 M1446 422 V438" stroke="#4A5668" stroke-width="3" stroke-dasharray="8 8"/><circle cx="262" cy="250" r="10" fill="#F2884E"><animateMotion dur="4.8s" begin="1.2s" repeatCount="indefinite" path="M0 0 L860 0 C908 0 908 90 966 90"/></circle><circle cx="262" cy="250" r="10" fill="#5EA9E8"><animateMotion dur="4.8s" begin="3.6s" repeatCount="indefinite" path="M0 0 L860 0 C908 0 908 -130 966 -130"/></circle></svg>
+<div class="box anim a1" style="left:0; top:170px; width:260px; height:160px"><p class="nm">Your laptop</p><p class="sub">Terminal or VS Code</p></div>
+<p class="mlab anim a3" style="left:282px; top:198px; width:80px">ssh</p>
+<div class="box hot anim a2" style="left:370px; top:170px; width:320px; height:160px"><p class="nm">Login node</p><p class="sub">Edit, test, submit. Shared by everyone</p></div>
+<p class="mlab anim a4" style="left:700px; top:198px; width:100px">sbatch</p>
+<div class="box anim a4" style="left:800px; top:170px; width:320px; height:160px"><p class="nm">SLURM queue</p><p class="sub">Waits until the resources are free</p></div>
+<div class="box cool anim a5" style="left:1230px; top:40px; width:434px; height:160px"><p class="nm">CPU nodes</p><p class="sub">96 cores, up to 1 TB memory</p></div>
+<div class="box cool anim a6" style="left:1230px; top:260px; width:434px; height:160px"><p class="nm">GPU nodes</p><p class="sub">4 × H100 each</p></div>
+<div class="box anim a7" style="left:370px; top:440px; width:1294px; height:80px; flex-direction:row; align-items:center; gap:24px; padding:0 28px"><p class="nm">$HOME · $WORK · $HPCWORK</p><p class="sub">The same files on every node</p></div>
+</div>
+<div class="chrome">
+<p class="brand">Simulation and Data Lab Digital Patient<span>Getting Started with HPC &middot; Richard Polzin</span></p>
+<p class="where">Why a cluster<span>4 / 66</span></p>
+</div>
+<div class="prog"><div style="width:6.1%"></div></div>
+<aside>You connect to a login node with ssh and submit a job script with sbatch. The job waits in the queue and then runs on a compute node. All nodes see the same file systems. The login node is shared by everyone who is logged in, so nothing heavy runs there.</aside>
+</section>

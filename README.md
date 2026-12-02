@@ -21,7 +21,9 @@ This site combines a personal portfolio showcasing research work with interactiv
 ├── assets/css/blog.css                 # Stylesheet for the blog pages
 ├── reveal/                             # Shared Reveal.js library
 ├── azurellm/                           # LLMs at CCLS workshop
-├── clusterintro/                       # HPC in Research workshop
+├── clusterintro/                       # HPC workshop, old Reveal.js deck (still served)
+├── hpc/hpc-medical-research-slides/    # HPC workshop deck (source)
+├── hpc-for-medical-research/           # ...and the copy that ships
 ├── syndata/                            # Synthetic Data in Medicine workshop
 ├── git/version-control-for-researchers-slides/ # Version Control deck (source)
 ├── git/version-control-for-researchers/ # ...the older Slidev deck, kept but no longer shipped
@@ -90,7 +92,7 @@ A post can still set its own card with `image:` in its frontmatter.
 
 - **[Version Control for Researchers](https://www.richardpolzin.com/version-control-for-researchers/)** - Git for research code
 - **[Synthetic Data](https://www.richardpolzin.com/syndata/)** - Synthetic data generation in healthcare
-- **[HPC in Research](https://www.richardpolzin.com/clusterintro/)** - Introduction to High Performance Computing
+- **[HPC in Medical Research](https://www.richardpolzin.com/hpc-for-medical-research/)** - CLAIX, SLURM and NHR compute time for clinical ML
 - **[LLMs at CCLS](https://www.richardpolzin.com/azurellm/)** - Using Azure infrastructure for large language models
 
 ## Local Development
@@ -120,7 +122,7 @@ does not change the live site.
 
 The script publishes what is *committed*, so commit first - including the
 rebuilt `version-control-for-researchers/` and `blog/`, which are checked-in
-build artifacts. `git/`, `tools/`, `posts/` and `deploy.sh` are never published.
+build artifacts. `git/`, `hpc/`, `tools/`, `posts/` and `deploy.sh` are never published.
 
 ## License
 
