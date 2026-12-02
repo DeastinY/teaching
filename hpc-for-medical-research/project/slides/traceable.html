@@ -1,0 +1,29 @@
+<section id="traceable" class="content top" data-transition="fade">
+<h2>Reproducible Runs</h2>
+<div class="rowt" style="gap:40px">
+<div class="code anim a1 grow">
+<p class="ln">run=$HPCWORK/icu-forecast/runs/${SLURM_JOB_NAME}_${SLURM_JOB_ID}</p>
+<p class="ln">mkdir -p $run</p>
+<p class="add sp">git -C ~/icu-forecast rev-parse HEAD  &gt; $run/commit.txt</p>
+<p class="add">git -C ~/icu-forecast status --short  &gt; $run/uncommitted.txt</p>
+<p class="add">pip freeze                             &gt; $run/requirements.lock</p>
+<p class="add">cp configs/train.yaml $run/</p>
+<p class="ln sp">python src/train.py --config $run/train.yaml --out $run</p>
+</div>
+<div class="tree anim a2" style="width:440px">
+<p class="f">icu-train_48213377/</p>
+<p class="f b">  commit.txt</p>
+<p class="f b">  uncommitted.txt</p>
+<p class="f b">  requirements.lock</p>
+<p class="f b">  train.yaml</p>
+<p class="f o">  metrics.json</p>
+<p class="f o">  last.pt</p>
+</div>
+</div>
+<div class="chrome">
+<p class="brand">Simulation and Data Lab Digital Patient<span>Getting Started with HPC &middot; Richard Polzin</span></p>
+<p class="where">Running jobs<span>49 / 66</span></p>
+</div>
+<div class="prog"><div style="width:74.2%"></div></div>
+<aside>Every run folder records the code commit, uncommitted changes, package versions and the config next to its results. This answers which model produced a table in the paper. If uncommitted.txt is not empty, the run is not reproducible.</aside>
+</section>

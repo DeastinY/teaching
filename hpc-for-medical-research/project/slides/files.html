@@ -1,0 +1,26 @@
+<section id="files" class="content top big" data-transition="fade">
+<h2>Working with Files</h2>
+<div class="rowt" style="gap:40px">
+<table class="tbl anim a1" style="width:980px">
+<tr><th style="width:52%">Command</th><th>Does</th></tr>
+<tr><td class="mono">mkdir -p runs/fold0</td><td>Make folders</td></tr>
+<tr><td class="mono">cp -r src/ backup/</td><td>Copy</td></tr>
+<tr><td class="mono">mv old.csv new.csv</td><td>Move or rename</td></tr>
+<tr><td class="mono">rm file · rm -r dir/</td><td>Delete</td></tr>
+<tr><td class="mono">ls *.csv</td><td>All .csv files</td></tr>
+<tr><td class="mono">ls fold?.log</td><td>One character</td></tr>
+</table>
+<div class="vbox hot anim a2" style="flex:1; padding:34px; gap:14px">
+<p class="nm" style="font-size:44px">rm</p>
+<p class="sub">No bin, no undo. Nothing on $HPCWORK can be restored.</p>
+<p class="mono">ls *.tmp   # check first</p>
+<p class="mono">rm *.tmp</p>
+</div>
+</div>
+<div class="chrome">
+<p class="brand">Simulation and Data Lab Digital Patient<span>Getting Started with HPC &middot; Richard Polzin</span></p>
+<p class="where">Command line<span>20 / 66</span></p>
+</div>
+<div class="prog"><div style="width:30.3%"></div></div>
+<aside>Before rm with a wildcard, run ls with the same wildcard. Quote patterns passed to find, for example find . -name "*.parquet".</aside>
+</section>

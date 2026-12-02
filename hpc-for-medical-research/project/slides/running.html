@@ -1,0 +1,17 @@
+<section id="running" class="content top big" data-transition="fade">
+<h2>Processes and tmux</h2>
+<div class="col" style="gap:30px">
+<div class="lane anim a1"><p class="lname">Plain ssh</p><div class="flow" style="gap:8px; flex:1"><div style="width:520px; height:44px; border-radius:8px; background:#4A5668; display:flex; align-items:center; padding:0 16px; flex-shrink:0"><p class="codecap" style="color:#14181F">training script</p></div><p class="chip pop d4" style="margin-left:10px">connection lost: process killed</p></div></div>
+<div class="lane anim a2"><p class="lname">Inside tmux</p><div class="flow" style="gap:8px; flex:1"><div style="width:520px; height:44px; border-radius:8px; background:#5EA9E8; display:flex; align-items:center; padding:0 16px; flex-shrink:0"><p class="codecap" style="color:#14181F">training script</p></div><div class="fade d4" style="width:420px; height:44px; border-radius:8px; background:#5EA9E8; display:flex; align-items:center; padding:0 16px; flex-shrink:0"><p class="codecap" style="color:#14181F">keeps running</p></div><p class="chip-b pop d6" style="margin-left:10px">tmux attach</p></div></div>
+</div>
+<div class="row anim a3" style="gap:32px">
+<div class="term" style="flex:1"><p class="cmd"><span class="pr">$</span> tmux new -s icu</p><p class="cmt">  Ctrl-b d  detach</p><p class="cmd"><span class="pr">$</span> tmux attach -t icu</p></div>
+<div class="term" style="flex:1"><p class="cmd"><span class="pr">$</span> top -u $USER</p><p class="cmd"><span class="pr">$</span> kill 81234</p><p class="cmt">  Ctrl-C  stop the running command</p></div>
+</div>
+<div class="chrome">
+<p class="brand">Simulation and Data Lab Digital Patient<span>Getting Started with HPC &middot; Richard Polzin</span></p>
+<p class="where">Command line<span>27 / 66</span></p>
+</div>
+<div class="prog"><div style="width:40.9%"></div></div>
+<aside>A process belongs to the terminal that started it. tmux keeps an interactive session alive across disconnects; reattach on the same login node. Computation belongs in a job, which does not depend on the laptop at all. Demo: start tmux, run a sleep loop, detach, log out and back in, reattach.</aside>
+</section>

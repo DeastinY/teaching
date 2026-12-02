@@ -1,0 +1,26 @@
+<section id="chains" class="content" data-transition="fade">
+<h2>Job Dependencies</h2>
+<div class="row-flow anim a1">
+<div class="stage glow3" style="animation-delay:0s"><p class="nm">Preprocess</p><p class="sub">CPU, once</p></div>
+<div class="arrowcol"><p class="lbl">afterok</p><svg width="110" height="24" viewBox="0 0 110 24" aria-label="An arrow pointing right"><path d="M2 12 H88" stroke="#4A5668" stroke-width="4" stroke-linecap="round"/><polygon points="108,12 82,2 82,22" fill="#4A5668"/></svg></div>
+<div class="stage glow3" style="animation-delay:2s"><p class="nm">Train × 15</p><p class="sub">GPU, the array</p></div>
+<div class="arrowcol"><p class="lbl">afterok</p><svg width="110" height="24" viewBox="0 0 110 24" aria-label="An arrow pointing right"><path d="M2 12 H88" stroke="#4A5668" stroke-width="4" stroke-linecap="round"/><polygon points="108,12 82,2 82,22" fill="#4A5668"/></svg></div>
+<div class="stage glow3" style="animation-delay:4s"><p class="nm">Evaluate</p><p class="sub">CPU, all folds together</p></div>
+</div>
+<div class="term fragment">
+<p class="cmd"><span class="pr">$</span> pre=$(sbatch --parsable jobs/preprocess.sh)</p>
+<p class="cmd"><span class="pr">$</span> trn=$(sbatch --parsable --dependency=afterok:$pre jobs/train_array.sh)</p>
+<p class="cmd"><span class="pr">$</span> sbatch --dependency=afterok:$trn jobs/evaluate.sh</p>
+</div>
+<div class="rowc fragment" style="gap:18px">
+<p class="chip">afterok</p><p class="small">only if it succeeded</p>
+<p class="chip">afterany</p><p class="small">however it ended</p>
+<p class="chip">afternotok</p><p class="small">only if it failed</p>
+</div>
+<div class="chrome">
+<p class="brand">Simulation and Data Lab Digital Patient<span>Getting Started with HPC &middot; Richard Polzin</span></p>
+<p class="where">Running jobs<span>48 / 66</span></p>
+</div>
+<div class="prog"><div style="width:72.7%"></div></div>
+<aside>Each job waits until the one it depends on has finished. afterok on an array waits for all tasks. If preprocessing fails, the GPU jobs never start. Keeping the three lines in run_experiment.sh in the repository makes the whole experiment rerunnable with one command.</aside>
+</section>

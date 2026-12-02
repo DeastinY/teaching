@@ -1,0 +1,125 @@
+{
+  "v": 5,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-01T16:30:00Z"
+  },
+  "lists": "css",
+  "format": {
+    "v": 1,
+    "shared": [
+      "project/deck.css"
+    ]
+  },
+  "title": "Getting Started with HPC in Medical Research",
+  "cover": "cover",
+  "order": [
+    "cover",
+    "part-1",
+    "problem",
+    "anatomy",
+    "claix",
+    "scaling",
+    "memory",
+    "workloads",
+    "access",
+    "part-2",
+    "account",
+    "login",
+    "nodes",
+    "ssh-config",
+    "ssh-keys",
+    "vscode",
+    "part-3",
+    "prompt",
+    "navigate",
+    "files",
+    "viewing",
+    "pipes",
+    "permissions",
+    "editors",
+    "scripts",
+    "env",
+    "running",
+    "part-4",
+    "filesystems",
+    "layout",
+    "small-files",
+    "transfer",
+    "groups",
+    "modules",
+    "python-env",
+    "part-5",
+    "slurm-idea",
+    "clusters",
+    "jobscript",
+    "submit",
+    "params",
+    "gpu-job",
+    "multi-gpu",
+    "sizing",
+    "queue",
+    "arrays",
+    "array-waves",
+    "chains",
+    "traceable",
+    "interactive",
+    "jupyter",
+    "monitor",
+    "errors",
+    "checkpoint",
+    "part-6",
+    "core-hours",
+    "measure",
+    "estimate",
+    "which-project",
+    "projects",
+    "nhr",
+    "nhr-docs",
+    "acknowledge",
+    "cheatsheet",
+    "summary",
+    "questions"
+  ],
+  "sections": {
+    "s1": {
+      "description": "Why a cluster, the two CLAIX clusters, medical workloads, and how NHR users get access.",
+      "start": "cover"
+    },
+    "s2": {
+      "description": "The HPC account in the RegApp, logging in with 2FA, login nodes, SSH config and keys, VS Code.",
+      "start": "part-2"
+    },
+    "s3": {
+      "description": "The command line you actually need: moving around, files, text, permissions, scripts and processes.",
+      "start": "part-3"
+    },
+    "s4": {
+      "description": "Where data lives, the small-files problem, moving data, project groups, and loading software.",
+      "start": "part-4"
+    },
+    "s5": {
+      "description": "SLURM, choosing between CLAIX-2023 and CLAIX-2025, job scripts, GPUs, sizing, arrays, chains, monitoring and errors.",
+      "start": "part-5"
+    },
+    "s6": {
+      "description": "Core-hours and GPU-hours, measuring and estimating, and applying for NHR compute time.",
+      "start": "part-6"
+    },
+    "s7": {
+      "description": "A cheat sheet, the summary and questions.",
+      "start": "cheatsheet"
+    }
+  },
+  "faces": {
+    "rubik": {
+      "family": "Rubik",
+      "href": "https://fonts.googleapis.com/css2?family=Rubik:wght@300..700&family=JetBrains+Mono:wght@400;600&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=Rubik:wght@300..700&family=JetBrains+Mono:wght@400;600&display=swap"
+    }
+  },
+  "designSystems": []
+}

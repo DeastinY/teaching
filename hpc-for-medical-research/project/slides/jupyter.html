@@ -1,0 +1,22 @@
+<section id="jupyter" class="content top big" data-transition="fade">
+<h2>Jupyter</h2>
+<div class="flow anim a1" style="gap:20px">
+<div class="vbox" style="width:340px"><p class="nm">Laptop</p><p class="mono">localhost:8888</p></div>
+<div class="col" style="gap:6px; align-items:center; flex-shrink:0"><p class="lbl" style="font-family:var(--mono); font-size:24px; color:var(--accent); text-align:center">ssh -L</p><svg width="130" height="24" viewBox="0 0 130 24" aria-label="An arrow pointing right"><path d="M2 12 H108" stroke="#4A5668" stroke-width="4" stroke-linecap="round"/><polygon points="128,12 104,2 104,22" fill="#4A5668"/></svg></div>
+<div class="vbox" style="width:340px"><p class="nm">Login node</p><p class="sub">passes it through</p></div>
+<svg width="110" height="24" viewBox="0 0 110 24" aria-label="An arrow pointing right"><path d="M2 12 H88" stroke="#4A5668" stroke-width="4" stroke-linecap="round"/><polygon points="108,12 84,2 84,22" fill="#4A5668"/></svg>
+<div class="vbox cool" style="flex:1"><p class="nm">n23m0142</p><p class="mono">jupyter lab :8888</p></div>
+</div>
+<div class="wire anim a2"><svg style="position:absolute; left:0; top:0" width="1664" height="44" viewBox="0 0 1664 44" aria-label="A wire between the boxes above, with data moving along it"><path d="M209 14 H1410" stroke="#2A323D" stroke-width="4" stroke-linecap="round"/><circle cx="209" cy="14" r="7" fill="#4A5668"/><circle cx="797" cy="14" r="7" fill="#4A5668"/><circle cx="1410" cy="14" r="7" fill="#4A5668"/><path d="M209 32 H1410" stroke="#2A323D" stroke-width="4" stroke-linecap="round"/><circle cx="209" cy="32" r="7" fill="#4A5668"/><circle cx="797" cy="32" r="7" fill="#4A5668"/><circle cx="1410" cy="32" r="7" fill="#4A5668"/></svg><div class="mover pkt" style="offset-path:path('M209 14 H1410'); animation-delay:-0.0s"></div><div class="mover pkt" style="offset-path:path('M209 14 H1410'); animation-delay:-1.2s"></div><div class="mover pkt" style="offset-path:path('M209 14 H1410'); animation-delay:-2.4s"></div><div class="mover pkt b" style="offset-path:path('M1410 32 H209'); animation-delay:-0.0s"></div><div class="mover pkt b" style="offset-path:path('M1410 32 H209'); animation-delay:-1.2s"></div><div class="mover pkt b" style="offset-path:path('M1410 32 H209'); animation-delay:-2.4s"></div></div>
+<div class="row anim a2" style="gap:32px">
+<div class="term" style="flex:1"><p class="cmt"># on the cluster</p><p class="cmd"><span class="pr">$</span> salloc -c 8 -t 2:00:00</p><p class="cmd"><span class="pr">$</span> jupyter lab --no-browser --port=8888</p></div>
+<div class="term" style="flex:1"><p class="cmt"># on the laptop</p><p class="cmd"><span class="pr">$</span> ssh -L 8888:n23m0142:8888 claix</p></div>
+</div>
+<div class="rowc anim a3" style="gap:18px"><p class="chip-b">OR</p><p class="small">JupyterHub: jupyterhub.hpc.itc.rwth-aachen.de:9651, also scheduled through SLURM</p></div>
+<div class="chrome">
+<p class="brand">Simulation and Data Lab Digital Patient<span>Getting Started with HPC &middot; Richard Polzin</span></p>
+<p class="where">Running jobs<span>51 / 66</span></p>
+</div>
+<div class="prog"><div style="width:77.3%"></div></div>
+<aside>Use the node name salloc reports. If 8888 is taken, use another port on both sides. VS Code can forward the port over Remote-SSH. The JupyterHub is simpler for most people: HPC login with 2FA, VPN from outside, sessions run as SLURM jobs. Notebooks for exploring; training runs as jobs.</aside>
+</section>

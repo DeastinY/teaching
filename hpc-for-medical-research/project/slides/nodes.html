@@ -1,0 +1,11 @@
+<section id="nodes" class="content top big" data-transition="fade">
+<h2>Login Nodes</h2>
+<div class="row" style="gap:24px; align-items:stretch"><div class="vbox  anim a1" style="flex:1; gap:12px"><p class="nm">General use</p><p class="mono">login23-1 … -4</p><p class="mono">login25-1 … -3</p><p class="sub">Same software as the compute nodes of that cluster</p></div><div class="vbox  anim a2" style="flex:1; gap:12px"><p class="nm">Remote desktop</p><p class="mono">login23-x-1, -x-2</p><p class="mono">login25-x-1</p><p class="sub">FastX, in the browser or the client</p></div><div class="vbox cool anim a3" style="flex:1; gap:12px"><p class="nm">GPU testing</p><p class="mono">login23-g-1</p><p class="mono">login25-g-1</p><p class="sub">4 × H100 each, short tests only</p></div><div class="vbox hot anim a4" style="flex:1; gap:12px"><p class="nm">Data transfer</p><p class="mono">copy23-1, -2</p><p class="sub">No SLURM, no modules · 2 × 100 Gbit/s</p></div></div>
+<div class="rowc anim a5"><p class="chip">SHARED</p><p class="small">4 cores and 25 % of memory per user · rebooted every Monday 06:00</p></div>
+<div class="chrome">
+<p class="brand">Simulation and Data Lab Digital Patient<span>Getting Started with HPC &middot; Richard Polzin</span></p>
+<p class="where">Getting in<span>13 / 66</span></p>
+</div>
+<div class="prog"><div style="width:19.7%"></div></div>
+<aside>All hosts end in .hpc.itc.rwth-aachen.de. A job submitted without a partition goes to the cluster of the login node it was submitted from, so NHR users working mostly on CLAIX-2025 log in to login25. The GPU login nodes are for checking that code sees a GPU; on login23-g-1 one GPU process may run 30 minutes. The copy nodes are used in part 4; storage is shared, so they serve both clusters.</aside>
+</section>

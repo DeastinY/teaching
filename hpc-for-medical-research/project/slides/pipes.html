@@ -1,0 +1,23 @@
+<section id="pipes" class="content top" data-transition="fade">
+<h2>Pipes and Redirection</h2>
+<div class="flow anim a1" style="gap:20px">
+<div class="vbox " style="flex:1; padding:24px"><p class="nm" style="font-family:var(--mono)">logs/*.out</p><p class="sub">15 log files</p></div><div class="col" style="gap:6px; align-items:center; flex-shrink:0"><p class="lbl" style="font-family:var(--mono); font-size:24px; color:var(--accent); text-align:center">|</p><svg width="70" height="24" viewBox="0 0 70 24" aria-label="An arrow pointing right"><path d="M2 12 H48" stroke="#4A5668" stroke-width="4" stroke-linecap="round"/><polygon points="68,12 44,2 44,22" fill="#4A5668"/></svg></div><div class="vbox " style="flex:1; padding:24px"><p class="nm" style="font-family:var(--mono)">grep</p><p class="sub">final lines</p></div><div class="col" style="gap:6px; align-items:center; flex-shrink:0"><p class="lbl" style="font-family:var(--mono); font-size:24px; color:var(--accent); text-align:center">|</p><svg width="70" height="24" viewBox="0 0 70 24" aria-label="An arrow pointing right"><path d="M2 12 H48" stroke="#4A5668" stroke-width="4" stroke-linecap="round"/><polygon points="68,12 44,2 44,22" fill="#4A5668"/></svg></div><div class="vbox " style="flex:1; padding:24px"><p class="nm" style="font-family:var(--mono)">sort -k3 -n</p><p class="sub">by AUROC</p></div><div class="col" style="gap:6px; align-items:center; flex-shrink:0"><p class="lbl" style="font-family:var(--mono); font-size:24px; color:var(--accent); text-align:center">|</p><svg width="70" height="24" viewBox="0 0 70 24" aria-label="An arrow pointing right"><path d="M2 12 H48" stroke="#4A5668" stroke-width="4" stroke-linecap="round"/><polygon points="68,12 44,2 44,22" fill="#4A5668"/></svg></div><div class="vbox hot" style="flex:1; padding:24px"><p class="nm" style="font-family:var(--mono)">tail -n 3</p><p class="sub">best three</p></div>
+</div>
+<div class="wire anim a2"><svg style="position:absolute; left:0; top:0" width="1664" height="44" viewBox="0 0 1664 44" aria-label="A wire between the boxes above, with data moving along it"><path d="M167 22 H1497" stroke="#2A323D" stroke-width="4" stroke-linecap="round"/><circle cx="167" cy="22" r="7" fill="#4A5668"/><circle cx="610" cy="22" r="7" fill="#4A5668"/><circle cx="1054" cy="22" r="7" fill="#4A5668"/><circle cx="1497" cy="22" r="7" fill="#4A5668"/></svg><div class="mover pkt" style="offset-path:path('M167 22 H1497'); animation-delay:-0.0s"></div><div class="mover pkt" style="offset-path:path('M167 22 H1497'); animation-delay:-1.2s"></div><div class="mover pkt" style="offset-path:path('M167 22 H1497'); animation-delay:-2.4s"></div></div>
+<div class="term anim a2">
+<p class="cmd"><span class="pr">$</span> grep -h "final val_auroc" logs/*.out | sort -k3 -n | tail -n 3</p>
+<p class="out">fold1 final val_auroc 0.806</p>
+<p class="out">fold4 final val_auroc 0.811</p>
+</div>
+<div class="row anim a3" style="gap:24px">
+<div class="vbox" style="flex:1"><p class="nm" style="font-family:var(--mono)">&gt; file</p><p class="sub">Write, replacing</p></div>
+<div class="vbox" style="flex:1"><p class="nm" style="font-family:var(--mono)">&gt;&gt; file</p><p class="sub">Append</p></div>
+<div class="vbox" style="flex:1"><p class="nm" style="font-family:var(--mono)">2&gt; file</p><p class="sub">Errors only</p></div>
+</div>
+<div class="chrome">
+<p class="brand">Simulation and Data Lab Digital Patient<span>Getting Started with HPC &middot; Richard Polzin</span></p>
+<p class="where">Command line<span>22 / 66</span></p>
+</div>
+<div class="prog"><div style="width:33.3%"></div></div>
+<aside>A pipe passes one command's output to the next. The example finds the three best folds among fifteen logs. Numbers made up.</aside>
+</section>

@@ -1,0 +1,15 @@
+<section id="slurm-idea" class="content top" data-transition="fade">
+<h2>SLURM</h2>
+<div style="position:relative; width:1664px; height:380px">
+<svg style="position:absolute; left:0; top:0" width="1664" height="380" viewBox="0 0 1664 380" aria-label="Arrows from job scripts to the queue, to a compute node, to a log file"><path d="M300 270 H402" stroke="#4A5668" stroke-width="4" stroke-linecap="round"/><polygon points="418,270 398,260 398,280" fill="#4A5668"/><path d="M900 270 H1002" stroke="#4A5668" stroke-width="4" stroke-linecap="round"/><polygon points="1018,270 998,260 998,280" fill="#4A5668"/><path d="M1320 270 H1422" stroke="#4A5668" stroke-width="4" stroke-linecap="round"/><polygon points="1438,270 1418,260 1418,280" fill="#4A5668"/></svg>
+<div class="box anim a1" style="left:0px; top:90px; width:300px; height:240px; "><p class="nm">Job scripts</p><p class="sub">What to run, and what it needs</p></div><div class="box anim a2" style="left:420px; top:40px; width:480px; height:330px; background:none; border:2px dashed #4A5668"><p class="nm">Queue</p><p class="sub">Waiting for free resources and for its turn</p></div><div class="box hot anim a3" style="left:1020px; top:90px; width:300px; height:240px; "><p class="nm">Compute node</p><p class="sub">Runs with exactly what was asked for</p></div><div class="box anim a4" style="left:1440px; top:90px; width:224px; height:240px; "><p class="nm">Log file</p><p class="sub">Everything the job printed</p></div>
+<p class="mlab anim a2" style="left:300px; top:226px; width:120px; text-align:center">sbatch</p><p class="mlab anim a3" style="left:900px; top:226px; width:120px; text-align:center">start</p><p class="mlab anim a4" style="left:1320px; top:226px; width:120px; text-align:center">done</p>
+<div class="qjob" style="background:#F2884E; offset-path:path('M150 270 H1552'); animation-delay:-0s"></div><div class="qjob" style="background:#5EA9E8; offset-path:path('M150 270 H1552'); animation-delay:-2s"></div><div class="qjob" style="background:#9AA7B8; offset-path:path('M150 270 H1552'); animation-delay:-4s"></div><div class="qjob" style="background:#F2884E; offset-path:path('M150 270 H1552'); animation-delay:-6s"></div><div class="qjob" style="background:#5EA9E8; offset-path:path('M150 270 H1552'); animation-delay:-8s"></div><div class="qjob" style="background:#9AA7B8; offset-path:path('M150 270 H1552'); animation-delay:-10s"></div>
+</div>
+<div class="chrome">
+<p class="brand">Simulation and Data Lab Digital Patient<span>Getting Started with HPC &middot; Richard Polzin</span></p>
+<p class="where">Running jobs<span>37 / 66</span></p>
+</div>
+<div class="prog"><div style="width:56.1%"></div></div>
+<aside>The moving cards are jobs: submitted with sbatch, waiting in the queue until resources are free and it is their turn, running on a node, and leaving a log file. A job does not print to the screen and runs on a node you never log into. Requested resources are reserved for it, and it is stopped when its time is up.</aside>
+</section>

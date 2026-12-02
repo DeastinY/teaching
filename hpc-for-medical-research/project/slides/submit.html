@@ -1,0 +1,21 @@
+<section id="submit" class="content top" data-transition="fade">
+<h2>Submitting Jobs</h2>
+<div class="term anim a1">
+<p class="cmd"><span class="pr">$</span> sbatch jobs/preprocess.sh</p>
+<p class="out">Submitted batch job 48213377</p>
+<p class="cmd"><span class="pr">$</span> squeue --me</p>
+<p class="out">   JOBID  PARTITION  NAME            ST   TIME  NODES</p>
+<p class="out">48213377  c23ms      icu-preprocess  R    0:42      1</p>
+<p class="cmd"><span class="pr">$</span> scancel 48213377</p>
+</div>
+<div class="flow anim a2" style="gap:16px">
+<div class="vbox glow3" style="width:270px; align-items:center; animation-delay:0s"><p class="nm" style="font-family:var(--mono)">PD</p><p class="sub">pending</p></div><svg width="70" height="24" viewBox="0 0 70 24" aria-label="An arrow pointing right"><path d="M2 12 H48" stroke="#4A5668" stroke-width="4" stroke-linecap="round"/><polygon points="68,12 44,2 44,22" fill="#4A5668"/></svg><div class="vbox glow3" style="width:270px; align-items:center; animation-delay:2s"><p class="nm" style="font-family:var(--mono)">R</p><p class="sub">running</p></div><svg width="70" height="24" viewBox="0 0 70 24" aria-label="An arrow pointing right"><path d="M2 12 H48" stroke="#4A5668" stroke-width="4" stroke-linecap="round"/><polygon points="68,12 44,2 44,22" fill="#4A5668"/></svg><div class="vbox glow3" style="width:270px; align-items:center; animation-delay:4s"><p class="nm" style="font-family:var(--mono)">CG</p><p class="sub">finishing</p></div><svg width="70" height="24" viewBox="0 0 70 24" aria-label="An arrow pointing right"><path d="M2 12 H48" stroke="#4A5668" stroke-width="4" stroke-linecap="round"/><polygon points="68,12 44,2 44,22" fill="#4A5668"/></svg>
+<div class="col" style="gap:10px"><p class="chip-b">COMPLETED</p><p class="chip">FAILED · TIMEOUT · OOM</p></div>
+</div>
+<div class="chrome">
+<p class="brand">Simulation and Data Lab Digital Patient<span>Getting Started with HPC &middot; Richard Polzin</span></p>
+<p class="where">Running jobs<span>40 / 66</span></p>
+</div>
+<div class="prog"><div style="width:60.6%"></div></div>
+<aside>A job that is gone from squeue has finished; sacct and the log show how. squeue --me --start gives an estimated start time. scancel --me cancels all of your jobs. Demo: submit the preprocessing job (or a short version), watch it with squeue, then show the log with tail -f.</aside>
+</section>

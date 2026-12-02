@@ -1,0 +1,21 @@
+<section id="clusters" class="content top" data-transition="fade">
+<h2>Choosing a Cluster</h2>
+<div class="col anim a1" style="gap:12px">
+<p class="codecap">CLAIX-2023</p>
+<div class="row" style="gap:20px"><div class="vbox " style="flex:1; gap:6px"><p class="nm" style="font-family:var(--mono)">c23ms</p><p class="sub">CPU, the default from login23</p></div><div class="vbox cool" style="flex:1; gap:6px"><p class="nm" style="font-family:var(--mono)">c23g</p><p class="sub">GPU · only half the nodes run jobs over 24 h</p></div><div class="vbox " style="flex:1; gap:6px"><p class="nm" style="font-family:var(--mono)">devel</p><p class="sub">free CPU tests, 1 h, no --account</p></div></div>
+</div>
+<div class="col anim a2" style="gap:12px">
+<p class="codecap">CLAIX-2025 · NHR and WestAI projects</p>
+<div class="row" style="gap:20px"><div class="vbox " style="flex:1; gap:6px"><p class="nm" style="font-family:var(--mono)">c25ms</p><p class="sub">CPU, the default from login25</p></div><div class="vbox " style="flex:1; gap:6px"><p class="nm" style="font-family:var(--mono)">c25ml</p><p class="sub">CPU nodes with 786 GB</p></div><div class="vbox cool" style="flex:1; gap:6px"><p class="nm" style="font-family:var(--mono)">c25g</p><p class="sub">GPU · jobs up to 48 h</p></div></div>
+</div>
+<div class="row anim a3" style="gap:20px">
+<div class="vbox hot" style="flex:1"><p class="nm">--account=&lt;project&gt;</p><p class="sub">Required on CLAIX-2025; the personal quota only runs on 2023</p></div>
+<div class="vbox" style="flex:1"><p class="nm">Separate software</p><p class="sub">AMD CPUs and their own modules: rebuild environments per cluster</p></div>
+</div>
+<div class="chrome">
+<p class="brand">Simulation and Data Lab Digital Patient<span>Getting Started with HPC &middot; Richard Polzin</span></p>
+<p class="where">Running jobs<span>38 / 66</span></p>
+</div>
+<div class="prog"><div style="width:57.6%"></div></div>
+<aside>Any login node can submit to either cluster by setting the partition; without one, a job goes to the cluster of the login node it came from. The examples from here on use CLAIX-2025, which is where NHR projects get the newest hardware. The devel partition exists only on CLAIX-2023, has no GPUs and is used without --account. sinfo lists all partitions and their limits.</aside>
+</section>
