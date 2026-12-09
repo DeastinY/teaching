@@ -1,0 +1,23 @@
+<section id="ssh-keys" class="content top" data-transition="fade">
+<h2>SSH Keys</h2>
+<div class="flow anim a1" style="gap:24px; align-items:stretch">
+<div class="vbox" style="flex:1"><p class="nm">Laptop</p><p class="mono">~/.ssh/id_ed25519</p><p class="sub">Private key. Never leaves the laptop</p></div>
+<div class="col" style="align-self:center; gap:6px; align-items:center"><p class="codecap" style="color:#F2884E">.pub</p><svg width="110" height="24" viewBox="0 0 110 24" aria-label="An arrow pointing right"><path d="M2 12 H88" stroke="#4A5668" stroke-width="4" stroke-linecap="round"/><polygon points="108,12 84,2 84,22" fill="#4A5668"/></svg></div>
+<div class="vbox hot" style="flex:1"><p class="nm">RegApp</p><p class="mono">My SSH Pubkeys</p><p class="sub">Upload the public key, type “interactive”</p></div>
+<div style="align-self:center"><svg width="90" height="24" viewBox="0 0 90 24" aria-label="An arrow pointing right"><path d="M2 12 H68" stroke="#4A5668" stroke-width="4" stroke-linecap="round"/><polygon points="88,12 64,2 64,22" fill="#4A5668"/></svg></div>
+<div class="vbox cool" style="flex:1"><p class="nm">Cluster</p><p class="sub">Key accepted at login</p></div>
+</div>
+<div class="wire anim a2"><svg style="position:absolute; left:0; top:0" width="1664" height="44" viewBox="0 0 1664 44" aria-label="A wire between the boxes above, with data moving along it"><path d="M228 22 H1436" stroke="#2A323D" stroke-width="4" stroke-linecap="round"/><circle cx="228" cy="22" r="7" fill="#4A5668"/><circle cx="842" cy="22" r="7" fill="#4A5668"/><circle cx="1436" cy="22" r="7" fill="#4A5668"/></svg><div class="mover pkt" style="offset-path:path('M228 22 H1436'); animation-delay:-0.0s"></div><div class="mover pkt" style="offset-path:path('M228 22 H1436'); animation-delay:-1.2s"></div><div class="mover pkt" style="offset-path:path('M228 22 H1436'); animation-delay:-2.4s"></div></div>
+<div class="term">
+<div class="fragment"><p class="cmd"><span class="pr">$</span> ssh-keygen -t ed25519</p></div>
+<div class="fragment"><p class="cmd"><span class="pr">$</span> cat ~/.ssh/id_ed25519.pub        <span class="cmt"># paste into the RegApp</span></p></div>
+<div class="fragment"><p class="cmd"><span class="pr">$</span> ssh claix</p></div>
+</div>
+<div class="rowc fragment" style="gap:18px"><p class="chip">EVERY 10 H</p><p class="small">password and 2FA again, key or not</p><p class="chip">12 MONTHS</p><p class="small">then the key expires</p></div>
+<div class="chrome">
+<p class="brand">Simulation and Data Lab Digital Patient<span>Getting Started with HPC &middot; Richard Polzin</span></p>
+<p class="where">Getting in<span>16 / 68</span></p>
+</div>
+<div class="prog"><div style="width:23.5%"></div></div>
+<aside>Keys are uploaded through the RWTH RegApp, not copied to authorized_keys. Even with a key, a login with password and 2FA is needed at least every ten hours. Keys expire after twelve months and cannot be re-added, so generate a new one. Do not set PreferredAuthentications publickey in the ssh config. Use a passphrase and an ssh agent.</aside>
+</section>

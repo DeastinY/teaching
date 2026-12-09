@@ -1,0 +1,30 @@
+<section id="scripts" class="content top big" data-transition="fade">
+<h2>Shell Scripts</h2>
+<div class="rowt" style="gap:40px">
+<div class="col grow">
+<p class="codecap anim a1">eval_all.sh</p>
+<div class="code anim a1">
+<p class="hot">#!/usr/bin/zsh</p>
+<p class="dim"># score every fold of one run</p>
+<p class="ln">run=$1</p>
+<p class="ln sp">for fold in 0 1 2 3 4; do</p>
+<p class="ln">    echo "fold $fold"</p>
+<p class="ln">    python eval.py --run "$run" --fold "$fold"</p>
+<p class="ln">done</p>
+</div>
+</div>
+<div class="col fragment" style="width:600px">
+<p class="codecap">run it</p>
+<div class="term">
+<p class="cmd"><span class="pr">$</span> chmod u+x eval_all.sh</p>
+<p class="cmd"><span class="pr">$</span> ./eval_all.sh baseline</p>
+</div>
+</div>
+</div>
+<div class="chrome">
+<p class="brand">Simulation and Data Lab Digital Patient<span>Getting Started with HPC &middot; Richard Polzin</span></p>
+<p class="where">Command line<span>27 / 68</span></p>
+</div>
+<div class="prog"><div style="width:39.7%"></div></div>
+<aside>A script is the commands you would type, in a file. zsh is the CLAIX default shell, so all scripts here use it; bash works the same for these examples. A SLURM job script is the same plus #SBATCH lines. Quote variables so paths with spaces work. The loop over folds becomes an array job in part 5.</aside>
+</section>

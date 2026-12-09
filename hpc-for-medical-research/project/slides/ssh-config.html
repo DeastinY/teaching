@@ -1,0 +1,37 @@
+<section id="ssh-config" class="content top" data-transition="fade">
+<h2>SSH Config</h2>
+<div class="rowt" style="gap:40px">
+<div class="col grow">
+<p class="codecap anim a1">~/.ssh/config</p>
+<div class="code anim a1">
+<p class="ln">Host claix</p>
+<p class="dim">    HostName login25-1.hpc.itc.rwth-aachen.de</p>
+<p class="dim">    User ab123456</p>
+<p class="ln sp">Host claix-copy</p>
+<p class="dim">    HostName copy23-1.hpc.itc.rwth-aachen.de</p>
+<p class="dim">    User ab123456</p>
+<div class="fragment">
+<p class="ln sp">Host claix claix-copy</p>
+<p class="add">    ControlMaster auto</p>
+<p class="add">    ControlPath ~/.ssh/cm-%C</p>
+<p class="add">    ControlPersist 8h</p>
+</div>
+</div>
+</div>
+<div class="col" style="width:600px; gap:20px">
+<p class="codecap anim a2">then, everywhere</p>
+<div class="term anim a2">
+<p class="cmd"><span class="pr">$</span> ssh claix</p>
+<p class="cmd"><span class="pr">$</span> rsync -av data/ claix-copy:</p>
+<p class="cmd"><span class="pr">$</span> code --remote ssh-remote+claix</p>
+</div>
+<div class="vbox fragment"><p class="nm" style="color:var(--accent2)">Log in once</p><p class="sub">Password and 2FA once; further sessions reuse the connection</p></div>
+</div>
+</div>
+<div class="chrome">
+<p class="brand">Simulation and Data Lab Digital Patient<span>Getting Started with HPC &middot; Richard Polzin</span></p>
+<p class="where">Getting in<span>15 / 68</span></p>
+</div>
+<div class="prog"><div style="width:22.1%"></div></div>
+<aside>The file is on the laptop, in the .ssh folder of the home directory; on Windows C:\Users\name\.ssh\config without a file extension. ssh, scp, rsync and VS Code all read it. The blue block is connection sharing: after one login with password and 2FA, new terminals, rsync and tunnels reuse that connection. This is my own tip, not IT Center guidance; it does not work with the Windows built-in ssh. Do not set PreferredAuthentications publickey.</aside>
+</section>

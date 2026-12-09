@@ -1,0 +1,13 @@
+{
+ "f251e4131014ddb5ff929fc319fbbd59": "qr-website.png",
+ "78ffa8d1707535f5e4622c05a437dadc": "qr-feedback.png",
+ "da26e5d1f7b5465b7067ccf5824b480e": "perfmon-dashboard.png",
+ "341db16a1b3598eb2f1abedf283dff71": "qr-filesystems.svg",
+ "cb3060916a8ec3b26411c330ee488740": "qr-jards.svg",
+ "2812de48b55404e023820fc818e6d253": "qr-jupyterhub.svg",
+ "aa1ef837366fc5f796d9cf8bbf1a4be0": "qr-lichtenberg.svg",
+ "597b764a82aee1c9fdb17160be5b4f5d": "qr-nhr-template.svg",
+ "e6e853e039b4d0f80850ca922ec535bd": "qr-perfmon.svg",
+ "19fdc72277f558d0c4970d5e65c8e6e0": "qr-regapp.svg",
+ "26aa23edfa1de3e6cf860b3ce632c185": "qr-vscode-ssh.svg"
+}

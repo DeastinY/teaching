@@ -1,0 +1,17 @@
+<section id="errors" class="content tight top big" data-transition="fade">
+<h2>Common Errors</h2>
+<div class="egrid">
+<div class="erow fragment"><p class="errline">Detected 1 oom_kill event</p><p class="body">Out of memory. Ask for more, or load less at once</p></div>
+<div class="erow fragment"><p class="errline">CANCELLED … DUE TO TIME LIMIT</p><p class="body">Wall time ran out. Checkpoint, or ask for longer</p></div>
+<div class="erow fragment"><p class="errline">ST PD   (Resources)</p><p class="body">Waiting for free nodes. Shorter jobs start sooner</p></div>
+<div class="erow fragment"><p class="errline">CUDA out of memory</p><p class="body">The GPU is full. Smaller batches, mixed precision</p></div>
+<div class="erow fragment"><p class="errline">Disk quota exceeded</p><p class="body">r_quota, then tidy up or move to $HPCWORK</p></div>
+<div class="erow fragment"><p class="errline">Invalid account or account/partition combination</p><p class="body">Wrong --account, not in the project yet, or no project on a c25 partition</p></div>
+</div>
+<div class="chrome">
+<p class="brand">Simulation and Data Lab Digital Patient<span>Getting Started with HPC &middot; Richard Polzin</span></p>
+<p class="where">Running jobs<span>55 / 68</span></p>
+</div>
+<div class="prog"><div style="width:80.9%"></div></div>
+<aside>The first two are SLURM enforcing the requested limits; the log has the exact line. Pending with Resources or Priority is the queue, not an error. CUDA out of memory is GPU memory, which --mem does not change.</aside>
+</section>

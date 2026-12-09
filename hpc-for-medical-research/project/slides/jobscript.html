@@ -1,0 +1,35 @@
+<section id="jobscript" class="content top" data-transition="fade">
+<h2>Job Scripts</h2>
+<div class="rowt" style="gap:40px">
+<div class="code grow">
+<p class="hot fragment" data-fragment-index="1">#!/usr/bin/zsh</p>
+<div class="fragment" data-fragment-index="2">
+<p class="add sp">#SBATCH --job-name=icu-preprocess</p>
+<p class="add">#SBATCH --partition=c25ms</p>
+<p class="add">#SBATCH --cpus-per-task=16</p>
+<p class="add">#SBATCH --mem=64G</p>
+<p class="add">#SBATCH --time=02:00:00</p>
+<p class="add">#SBATCH --output=logs/%x_%j.out</p>
+<p class="add">#SBATCH --account=&lt;project-id&gt;</p>
+</div>
+<div class="fragment" data-fragment-index="3">
+<p class="ln sp">module load Python</p>
+<p class="ln">source $WORK/envs/icu/bin/activate</p>
+<p class="ln">python src/preprocess.py \</p>
+<p class="ln">    --raw $HPCWORK/icu-forecast/data/raw \</p>
+<p class="ln">    --out $HPCWORK/icu-forecast/data/processed</p>
+</div>
+</div>
+<div class="col" style="width:420px; gap:28px">
+<div class="nstep fragment" data-fragment-index="1"><p class="ncirc">1</p><p class="body"><b>Shebang</b>: the shell</p></div>
+<div class="nstep fragment" data-fragment-index="2"><p class="ncirc">2</p><p class="body"><b>#SBATCH</b>: resources</p></div>
+<div class="nstep fragment" data-fragment-index="3"><p class="ncirc">3</p><p class="body"><b>Commands</b></p></div>
+</div>
+</div>
+<div class="chrome">
+<p class="brand">Simulation and Data Lab Digital Patient<span>Getting Started with HPC &middot; Richard Polzin</span></p>
+<p class="where">Running jobs<span>41 / 68</span></p>
+</div>
+<div class="prog"><div style="width:60.3%"></div></div>
+<aside>Preprocessing for the ICU project, on CPUs of CLAIX-2025. #SBATCH lines are comments to the shell and instructions to SLURM; they must come before the first command. %x is the job name, %j the job ID. The logs folder must exist before submitting. The account line is required on CLAIX-2025.</aside>
+</section>

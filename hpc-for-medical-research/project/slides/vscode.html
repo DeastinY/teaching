@@ -1,0 +1,25 @@
+<section id="vscode" class="content top big" data-transition="fade">
+<h2>VS Code Remote</h2>
+<div class="flow anim a1" style="gap:28px; align-items:stretch">
+<div class="vbox" style="width:420px; padding:30px; min-height:300px"><p class="nm">Laptop</p><p class="sub">VS Code window</p><p class="mono">Remote - SSH</p></div>
+<div style="align-self:center"><div class="col" style="gap:6px; align-items:center; flex-shrink:0"><p class="lbl" style="font-family:var(--mono); font-size:24px; color:var(--accent); text-align:center">claix</p><svg width="130" height="24" viewBox="0 0 130 24" aria-label="An arrow pointing right"><path d="M2 12 H108" stroke="#4A5668" stroke-width="4" stroke-linecap="round"/><polygon points="128,12 104,2 104,22" fill="#4A5668"/></svg></div></div>
+<div class="vbox hot" style="flex:1; padding:30px"><p class="nm">Login node</p><p class="sub">Files, terminal, Git, Python, extensions</p></div>
+<div style="align-self:center"><svg width="90" height="24" viewBox="0 0 90 24" aria-label="An arrow pointing right"><path d="M2 12 H68" stroke="#333D4D" stroke-width="4" stroke-linecap="round"/><polygon points="88,12 64,2 64,22" fill="#333D4D"/></svg></div>
+<div class="vbox dash" style="width:330px; padding:30px"><p class="nm" style="color:var(--dim)">Compute node</p><p class="sub">Only through jobs</p></div>
+</div>
+<div class="wire anim a2"><svg style="position:absolute; left:0; top:0" width="1664" height="44" viewBox="0 0 1664 44" aria-label="A wire between the boxes above, with data moving along it"><path d="M241 22 H896" stroke="#2A323D" stroke-width="4" stroke-linecap="round"/><circle cx="241" cy="22" r="7" fill="#4A5668"/><circle cx="896" cy="22" r="7" fill="#4A5668"/></svg><div class="mover pkt" style="offset-path:path('M241 22 H896'); animation-delay:-0.0s"></div><div class="mover pkt" style="offset-path:path('M241 22 H896'); animation-delay:-1.2s"></div><div class="mover pkt" style="offset-path:path('M241 22 H896'); animation-delay:-2.4s"></div></div>
+<div class="row anim a2" style="gap:24px">
+<div class="nstep" style="flex:1"><p class="ncirc">1</p><p class="body">Install <b>Remote - SSH</b></p></div>
+<div class="nstep" style="flex:1"><p class="ncirc">2</p><p class="body"><b>Connect to Host</b> → claix</p></div>
+<div class="nstep" style="flex:1"><p class="ncirc">3</p><p class="body">Open the project folder</p></div>
+</div>
+<div class="rowc anim a3" style="gap:18px"><p class="chip">SETTING</p><p class="small" style="font-family:var(--mono)">"remote.SSH.showLoginTerminal": true</p><p class="small">so VS Code can ask for the 2FA code</p>
+</div>
+<div class="qrc anim a6"><p>Remote - SSH docs</p><div class="qr sm"><img src="/_blob/26aa23edfa1de3e6cf860b3ce632c185" alt="A QR code linking to Remote - SSH docs"></div></div>
+<div class="chrome">
+<p class="brand">Simulation and Data Lab Digital Patient<span>Getting Started with HPC &middot; Richard Polzin</span></p>
+<p class="where">Getting in<span>17 / 68</span></p>
+</div>
+<div class="prog"><div style="width:25.0%"></div></div>
+<aside>Uses the ssh config alias. Without showLoginTerminal VS Code has nowhere to type the 2FA code and the connection just fails; this is a VS Code setting, not something the IT Center documents. The VS Code server runs on the shared login node, so heavy extensions and notebook kernels there have the same problem as training there. Jupyter on a compute node is in part 5.</aside>
+</section>

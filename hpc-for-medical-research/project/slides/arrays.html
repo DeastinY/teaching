@@ -1,0 +1,39 @@
+<section id="arrays" class="content" data-transition="fade">
+<h2>Array Jobs</h2>
+<div class="rowt" style="gap:48px">
+<div class="code anim a1 grow">
+<p class="add">#SBATCH --array=0-14</p>
+<p class="add">#SBATCH --output=logs/%x_%A_%a.out</p>
+<p class="dim sp"># …the GPU lines from before…</p>
+<p class="ln sp">fold=$(( SLURM_ARRAY_TASK_ID % 5 ))</p>
+<p class="ln">seed=$(( SLURM_ARRAY_TASK_ID / 5 ))</p>
+<p class="ln sp">python src/train.py --fold $fold --seed $seed</p>
+</div>
+<div class="col" style="width:560px; gap:12px">
+<div class="row" style="gap:10px">
+<p class="codecap" style="width:110px">fold</p>
+<p class="codecap" style="flex:1; text-align:center">0</p><p class="codecap" style="flex:1; text-align:center">1</p><p class="codecap" style="flex:1; text-align:center">2</p><p class="codecap" style="flex:1; text-align:center">3</p><p class="codecap" style="flex:1; text-align:center">4</p>
+</div>
+<div class="row" style="gap:10px">
+<p class="codecap" style="width:110px">seed 0</p>
+<p class="chip-b pop" style="flex:1; text-align:center; padding:10px 0; animation-delay:400ms">0</p><p class="chip-b pop" style="flex:1; text-align:center; padding:10px 0; animation-delay:445ms">1</p><p class="chip-b pop" style="flex:1; text-align:center; padding:10px 0; animation-delay:490ms">2</p><p class="chip-b pop" style="flex:1; text-align:center; padding:10px 0; animation-delay:535ms">3</p><p class="chip-b pop" style="flex:1; text-align:center; padding:10px 0; animation-delay:580ms">4</p>
+</div>
+<div class="row" style="gap:10px">
+<p class="codecap" style="width:110px">seed 1</p>
+<p class="chip-b pop" style="flex:1; text-align:center; padding:10px 0; animation-delay:625ms">5</p><p class="chip-b pop" style="flex:1; text-align:center; padding:10px 0; animation-delay:670ms">6</p><p class="chip-b pop" style="flex:1; text-align:center; padding:10px 0; animation-delay:715ms">7</p><p class="chip-b pop" style="flex:1; text-align:center; padding:10px 0; animation-delay:760ms">8</p><p class="chip-b pop" style="flex:1; text-align:center; padding:10px 0; animation-delay:805ms">9</p>
+</div>
+<div class="row" style="gap:10px">
+<p class="codecap" style="width:110px">seed 2</p>
+<p class="chip-b pop" style="flex:1; text-align:center; padding:10px 0; animation-delay:850ms">10</p><p class="chip-b pop" style="flex:1; text-align:center; padding:10px 0; animation-delay:895ms">11</p><p class="chip-b pop" style="flex:1; text-align:center; padding:10px 0; animation-delay:940ms">12</p><p class="chip-b pop" style="flex:1; text-align:center; padding:10px 0; animation-delay:985ms">13</p><p class="chip-b pop" style="flex:1; text-align:center; padding:10px 0; animation-delay:1030ms">14</p>
+</div>
+</div>
+</div>
+
+<div class="rowc fragment" style="gap:18px"><p class="chip-b">%A_%a</p><p class="small">one log per task</p><p class="chip-b">--array=0-14%5</p><p class="small">at most five at once</p></div>
+<div class="chrome">
+<p class="brand">Simulation and Data Lab Digital Patient<span>Getting Started with HPC &middot; Richard Polzin</span></p>
+<p class="where">Running jobs<span>48 / 68</span></p>
+</div>
+<div class="prog"><div style="width:70.6%"></div></div>
+<aside>One sbatch, fifteen tasks. Each gets SLURM_ARRAY_TASK_ID; two lines turn it into fold and seed. Task 7 is fold 2, seed 1. The same pattern works for hyperparameter searches or one task per hospital site. Demo: submit a small array of 15 tasks that only print fold and seed, then list the 15 logs.</aside>
+</section>

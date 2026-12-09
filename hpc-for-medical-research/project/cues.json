@@ -1,0 +1,290 @@
+{
+ "cover": [
+  "Who has used a cluster? A GPU?",
+  "VPN if off eduroam"
+ ],
+ "part-1": [
+  "~15 min"
+ ],
+ "problem": [
+  "5 folds × 3 seeds = 15 runs",
+  "Click: 45 h vs 3 h"
+ ],
+ "anatomy": [
+  "ssh → sbatch → queue → node",
+  "Login node is shared"
+ ],
+ "claix": [
+  "RWTH: two clusters, shared storage",
+  "NHR: both · RWTH Small: 2023 only"
+ ],
+ "darmstadt": [
+  "Second NHR4CES site",
+  "TU-ID or guest TU-ID",
+  "Examples stay on CLAIX"
+ ],
+ "access": [
+  "Project first, then RegApp invitation",
+  "NHR login once"
+ ],
+ "part-2": [
+  "~25 min"
+ ],
+ "account": [
+  "Everything in the RegApp",
+  "Username under Registry info"
+ ],
+ "login": [
+  "DEMO: ssh claix",
+  "Password + 2FA code"
+ ],
+ "nodes": [
+  "login23 / login25",
+  "Submit host picks the default cluster"
+ ],
+ "ssh-config": [
+  "claix → login25-1",
+  "Blue block: log in once (own tip)"
+ ],
+ "ssh-keys": [
+  "Upload .pub in RegApp",
+  "Password + 2FA every 10 h",
+  "Keys expire after 12 months"
+ ],
+ "vscode": [
+  "showLoginTerminal for 2FA",
+  "Runs on the login node"
+ ],
+ "vscode-steps": [
+  "Install, connect, 2FA, connected",
+  "showLoginTerminal for the 2FA prompt"
+ ],
+ "part-3": [
+  "~30 min"
+ ],
+ "prompt": [
+  "Check the machine name",
+  "Program, option, argument"
+ ],
+ "navigate": [
+  "One tree, no drive letters",
+  "home, work, hpcwork are yours",
+  "cd alone = home"
+ ],
+ "files": [
+  "Six commands cover most of it",
+  "ls the pattern before rm",
+  "No recovery on $HPCWORK"
+ ],
+ "viewing": [
+  "tail -f follows a training log",
+  "less, never cat a big file"
+ ],
+ "pipes": [
+  "Fifteen logs: which fold won?",
+  "Small tools chained"
+ ],
+ "permissions": [
+  "Owner, group, others",
+  "o-rwx on project folders"
+ ],
+ "editors": [
+  "Esc, :q! — say it twice",
+  "nano to start, VS Code day to day"
+ ],
+ "scripts": [
+  "A job script is this plus #SBATCH",
+  "Quote variables",
+  "This loop becomes an array"
+ ],
+ "env": [
+  "$HOME, $WORK, $HPCWORK",
+  "Startup file makes it stick",
+  "Test .zshrc with a second terminal open"
+ ],
+ "running": [
+  "DEMO: tmux detach/attach",
+  "Disconnect kills processes",
+  "tmux keeps them"
+ ],
+ "part-4": [
+  "~30 min, break before"
+ ],
+ "filesystems": [
+  "250 GB / 250 GB / 1 TB",
+  "No backup on $HPCWORK",
+  "r_quota"
+ ],
+ "layout": [
+  "Code in Git, raw data read-only",
+  "Rest is regenerated"
+ ],
+ "small-files": [
+  "One file per stay = slow",
+  "Pack in preprocessing"
+ ],
+ "transfer": [
+  "rsync via copy node",
+  "Run on the laptop"
+ ],
+ "groups": [
+  "Owner, managers, members",
+  "Deleted 8 months after end"
+ ],
+ "modules": [
+  "module spider finds it",
+  "Look names up, don't copy slides",
+  "Load inside the job script"
+ ],
+ "python-env": [
+  "module load Python + venv",
+  "Conda only via Miniforge"
+ ],
+ "part-5": [
+  "~60 min"
+ ],
+ "slurm-idea": [
+  "Script → queue → node → log",
+  "Click: partitions"
+ ],
+ "jobscript": [
+  "Three clicks: shebang, #SBATCH, work",
+  "#SBATCH before the first command",
+  "logs/ must exist"
+ ],
+ "submit": [
+  "DEMO: sbatch, squeue, tail -f",
+  "sbatch, squeue, scancel",
+  "PD → R → CG"
+ ],
+ "params": [
+  "Command line overrides the script",
+  "d-hh:mm:ss",
+  "No --account = personal quota"
+ ],
+ "gpu-job": [
+  "c25g, 1 of 4 GPUs",
+  "Check per-GPU cap with scontrol"
+ ],
+ "multi-gpu": [
+  "CT segmentation, NVLink",
+  "ICU model: arrays first"
+ ],
+ "sizing": [
+  "sacct: used vs requested",
+  "Request measured + margin"
+ ],
+ "queue": [
+  "Big job holds four nodes",
+  "Short job fills the gap"
+ ],
+ "arrays": [
+  "DEMO: 15-task array",
+  "The payoff slide",
+  "Task 7 = fold 2, seed 1",
+  "%5 = polite on a busy queue"
+ ],
+ "chains": [
+  "Submit before going home",
+  "afterok on an array waits for all",
+  "Script it: run_experiment.sh"
+ ],
+ "traceable": [
+  "Which model made Table 2?",
+  "Commit, diff, packages, config",
+  "Git workshop pays off here"
+ ],
+ "interactive": [
+  "DEMO: salloc + nvidia-smi",
+  "Look at the prompt: hostname changed",
+  "Debug on real hardware",
+  "Billed while open"
+ ],
+ "jupyter": [
+  "Tunnel or JupyterHub",
+  "Hub URL on slide"
+ ],
+ "monitor": [
+  "Real job, redrawn",
+  "Idle 2.4 h, 38 core-h wasted"
+ ],
+ "errors": [
+  "PD is not an error",
+  "CUDA OOM ≠ --mem"
+ ],
+ "checkpoint": [
+  "Save every epoch",
+  "Resubmit resumes"
+ ],
+ "part-6": [
+  "~15 min"
+ ],
+ "core-hours": [
+  "Cores × hours",
+  "GPU-h billed separately now"
+ ],
+ "estimate": [
+  "1 800 GPU-h",
+  "Fits NHR Starter"
+ ],
+ "projects": [
+  "NHR sizes, log scale"
+ ],
+ "nhr": [
+  "50 % before peer review",
+  "Large: four deadlines"
+ ],
+ "acknowledge": [
+  "Exact NHR4CES text",
+  "Publications into JARDS"
+ ],
+ "cheatsheet": [
+  "Leave up during questions",
+  "People photograph this"
+ ],
+ "summary": [
+  "One line per part",
+  "Apply for NHR Starter now"
+ ],
+ "questions": [
+  "Point at the feedback QR",
+  "IT Center for accounts and quota"
+ ],
+ "workloads": [
+  "ICU, imaging, genomics, clinical text",
+  "Only ICU is followed through"
+ ],
+ "scaling": [
+  "Week 1: 2 days of setup, workstation first",
+  "Sunday: 56 vs 510 runs",
+  "Click: 1,500 runs, 187 vs 17 days",
+  "Click: 20 Mio core-h, laptop since 1741"
+ ],
+ "memory": [
+  "Data that does not fit",
+  "Both clusters"
+ ],
+ "measure": [
+  "10 % data, 1 epoch",
+  "Scale by data and epochs",
+  "Check GPU busy"
+ ],
+ "array-waves": [
+  "%5 = three waves",
+  "Same work, 3× longer, 5 GPUs max"
+ ],
+ "which-project": [
+  "ICU → NHR Starter",
+  "Prep, Normal, Large"
+ ],
+ "clusters": [
+  "Partition picks the cluster",
+  "--account required on c25",
+  "Rebuild envs per cluster"
+ ],
+ "nhr-docs": [
+  "Template ≤ 10 pages",
+  "Scaling analysis",
+  "Final report in 3 months"
+ ]
+}

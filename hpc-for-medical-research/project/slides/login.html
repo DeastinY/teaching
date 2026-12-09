@@ -1,0 +1,23 @@
+<section id="login" class="content top big" data-transition="fade">
+<h2>Logging In</h2>
+<div class="flow anim a1" style="gap:24px">
+<div class="vbox" style="width:340px"><p class="nm">Laptop</p><p class="sub">Terminal or PowerShell</p></div>
+<div class="col" style="gap:6px; align-items:center; flex-shrink:0"><p class="lbl" style="font-family:var(--mono); font-size:24px; color:var(--accent); text-align:center">ssh</p><svg width="110" height="24" viewBox="0 0 110 24" aria-label="An arrow pointing right"><path d="M2 12 H88" stroke="#4A5668" stroke-width="4" stroke-linecap="round"/><polygon points="108,12 84,2 84,22" fill="#4A5668"/></svg></div>
+<div class="vbox dash" style="width:340px"><p class="nm">RWTH VPN</p><p class="sub">Only when not on eduroam</p></div>
+<svg width="110" height="24" viewBox="0 0 110 24" aria-label="An arrow pointing right"><path d="M2 12 H88" stroke="#4A5668" stroke-width="4" stroke-linecap="round"/><polygon points="108,12 84,2 84,22" fill="#4A5668"/></svg>
+<div class="vbox hot" style="flex:1"><p class="nm">login25-1</p><p class="sub">.hpc.itc.rwth-aachen.de</p></div>
+</div>
+<div class="wire anim a2"><svg style="position:absolute; left:0; top:0" width="1664" height="44" viewBox="0 0 1664 44" aria-label="A wire between the boxes above, with data moving along it"><path d="M209 22 H1409" stroke="#2A323D" stroke-width="4" stroke-linecap="round"/><circle cx="209" cy="22" r="7" fill="#4A5668"/><circle cx="786" cy="22" r="7" fill="#4A5668"/><circle cx="1409" cy="22" r="7" fill="#4A5668"/></svg><div class="mover pkt" style="offset-path:path('M209 22 H1409'); animation-delay:-0.0s"></div><div class="mover pkt" style="offset-path:path('M209 22 H1409'); animation-delay:-1.2s"></div><div class="mover pkt" style="offset-path:path('M209 22 H1409'); animation-delay:-2.4s"></div></div>
+<div class="term anim a2">
+<p class="cmd"><span class="pr">$</span> ssh ab123456@login25-1.hpc.itc.rwth-aachen.de</p>
+<p class="out">Password:      <span class="cmt"># the HPC password</span></p>
+<p class="out">2FA token:     <span class="cmt"># code from the authenticator app</span></p>
+<p class="cmd sp"><span class="pr">[ab123456@login25-1 ~]$</span></p>
+</div>
+<div class="chrome">
+<p class="brand">Simulation and Data Lab Digital Patient<span>Getting Started with HPC &middot; Richard Polzin</span></p>
+<p class="where">Getting in<span>13 / 68</span></p>
+</div>
+<div class="prog"><div style="width:19.1%"></div></div>
+<aside>ssh is built into Linux, macOS and Windows 10 and later. Every login asks for the HPC password and a two-factor code from the token set up in the RegApp. Without the VPN the connection hangs and times out rather than giving an error. The password prompt shows nothing while you type; the exact prompt wording may differ. Demo: log in live with ssh claix and show the prompt and hostname.</aside>
+</section>

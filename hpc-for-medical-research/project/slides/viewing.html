@@ -1,0 +1,24 @@
+<section id="viewing" class="content top big" data-transition="fade">
+<h2>Viewing Files</h2>
+<div class="term">
+<div class="fragment">
+<p class="cmd"><span class="pr">$</span> less cohort.csv         <span class="cmt"># scroll; / searches, q quits</span></p>
+<p class="cmd"><span class="pr">$</span> head -n 5 cohort.csv    <span class="cmt"># the first lines</span></p>
+</div>
+<div class="fragment">
+<p class="cmd sp"><span class="pr">$</span> tail -f logs/train_4711.out</p>
+<p class="out">epoch 12  loss 0.412  val_auroc 0.781</p>
+<p class="out">epoch 13  loss 0.405  val_auroc 0.784</p>
+</div>
+<div class="fragment">
+<p class="cmd sp"><span class="pr">$</span> grep -i "error" logs/*.out</p>
+<p class="cmd"><span class="pr">$</span> grep -rn "learning_rate" configs/</p>
+</div>
+</div>
+<div class="chrome">
+<p class="brand">Simulation and Data Lab Digital Patient<span>Getting Started with HPC &middot; Richard Polzin</span></p>
+<p class="where">Command line<span>23 / 68</span></p>
+</div>
+<div class="prog"><div style="width:33.8%"></div></div>
+<aside>tail -f follows a log as a job writes it; Ctrl-C stops following, not the job. less and head read only what they show, so large files open instantly. The training numbers are made up.</aside>
+</section>

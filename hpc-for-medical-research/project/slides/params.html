@@ -1,0 +1,20 @@
+<section id="params" class="content top big" data-transition="fade">
+<h2>Job Parameters</h2>
+<table class="tbl anim a1">
+<tr><th style="width:38%">Option</th><th style="width:34%">Means</th><th>Example</th></tr>
+<tr><td class="mono">-c, --cpus-per-task</td><td>Cores</td><td class="mono">16</td></tr>
+<tr><td class="mono">--mem</td><td>Memory per node</td><td class="mono">64G</td></tr>
+<tr><td class="mono">-t, --time</td><td>Wall time limit</td><td class="mono">1-12:00:00</td></tr>
+<tr><td class="mono">--gres</td><td>GPUs</td><td class="mono">gpu:1</td></tr>
+<tr><td class="mono">-p, --partition</td><td>Kind of node</td><td class="mono">c25g</td></tr>
+<tr><td class="mono">-A, --account</td><td>Whose compute time</td><td class="mono">&lt;project-id&gt;</td></tr>
+<tr><td class="mono">-J, --job-name</td><td>Name in the queue</td><td class="mono">icu-train</td></tr>
+<tr><td class="mono">-o, --output</td><td>Log file</td><td class="mono">logs/%x_%j.out</td></tr>
+</table>
+<div class="chrome">
+<p class="brand">Simulation and Data Lab Digital Patient<span>Getting Started with HPC &middot; Richard Polzin</span></p>
+<p class="where">Running jobs<span>43 / 68</span></p>
+</div>
+<div class="prog"><div style="width:63.2%"></div></div>
+<aside>Every option works as an #SBATCH line or on the sbatch command line, which overrides the script. Time is days-hours:minutes:seconds; CLAIX-2025 allows up to 48 hours. Without --account a job uses the personal quota, which only exists on CLAIX-2023. sinfo lists the partitions.</aside>
+</section>

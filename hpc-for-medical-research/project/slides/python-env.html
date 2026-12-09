@@ -1,0 +1,29 @@
+<section id="python-env" class="content top big" data-transition="fade">
+<h2>Python Environments</h2>
+<div class="rowt" style="gap:40px">
+<div class="col grow">
+<p class="codecap anim a1">once</p>
+<div class="term anim a1">
+<p class="cmd"><span class="pr">$</span> module load Python</p>
+<p class="cmd"><span class="pr">$</span> python -m venv $WORK/envs/icu</p>
+<p class="cmd"><span class="pr">$</span> source $WORK/envs/icu/bin/activate</p>
+<p class="cmd"><span class="pr">$</span> pip install -r requirements.txt</p>
+</div>
+</div>
+<div class="col fragment" style="width:600px">
+<p class="codecap">in every job script</p>
+<div class="code">
+<p class="ln">module load Python</p>
+<p class="ln">source $WORK/envs/icu/bin/activate</p>
+<p class="ln">python src/train.py</p>
+</div>
+</div>
+</div>
+<div class="rowc fragment" style="gap:18px"><p class="chip-b">requirements.txt in Git</p><p class="chip-b">one env per cluster</p><p class="chip-b">conda: Miniforge</p><p class="chip-b">Apptainer</p></div>
+<div class="chrome">
+<p class="brand">Simulation and Data Lab Digital Patient<span>Getting Started with HPC &middot; Richard Polzin</span></p>
+<p class="where">Data and software<span>37 / 68</span></p>
+</div>
+<div class="prog"><div style="width:54.4%"></div></div>
+<aside>The IT Center recommends the Python module with a venv. Conda works too, but only as your own Miniforge install, because the Anaconda repositories are blocked on the cluster. One environment per project, on $WORK, since an environment is many small files. Containers make sense when the same stack has to run on several machines.</aside>
+</section>

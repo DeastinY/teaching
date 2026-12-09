@@ -1,0 +1,15 @@
+<section id="measure" class="content top" data-transition="fade">
+<h2>Measuring One Run</h2>
+<div class="hbars" style="gap:30px"><div class="hrow2 seg" style="--i:0"><p class="hl" style="width:480px">Test job: 10 % of the data, 1 epoch</p><div class="track"><div class="fill b" style="width:1.5%"></div></div><p class="hv">1.8 min</p><p class="small" style="width:150px">measured</p></div><div class="hrow2 seg" style="--i:5"><p class="hl" style="width:480px">All data, 1 epoch</p><div class="track"><div class="fill g" style="width:10.0%"></div></div><p class="hv">18 min</p><p class="small" style="width:150px">× 10</p></div><div class="hrow2 seg" style="--i:10"><p class="hl" style="width:480px">All data, 10 epochs</p><div class="track"><div class="fill " style="width:100.0%"></div></div><p class="hv">3 h</p><p class="small" style="width:150px">× 10</p></div></div>
+<div class="row" style="gap:24px">
+<div class="vbox anim a5" style="flex:1"><p class="nm">1 · Test small</p><p class="sub">A 15-minute c25g job on a slice of the data; CPU steps free on devel</p></div>
+<div class="vbox anim a6" style="flex:1"><p class="nm">2 · Scale up</p><p class="sub">Time grows with data size and with epochs</p></div>
+<div class="vbox anim a7" style="flex:1"><p class="nm">3 · Check the GPU</p><p class="sub">nvidia-smi or the dashboard: a GPU at 30 % means the estimate is too high</p></div>
+</div>
+<div class="chrome">
+<p class="brand">Simulation and Data Lab Digital Patient<span>Getting Started with HPC &middot; Richard Polzin</span></p>
+<p class="where">Compute time<span>59 / 68</span></p>
+</div>
+<div class="prog"><div style="width:86.8%"></div></div>
+<aside>Where the 3 hours per run on the next slide come from. A fifteen-minute test job on a tenth of the data gives the time per epoch; scale by data size and number of epochs. Check that the GPU was busy during the test, otherwise you are measuring the data loader. Numbers illustrative.</aside>
+</section>

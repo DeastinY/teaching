@@ -1,0 +1,21 @@
+<section id="checkpoint" class="content top" data-transition="fade">
+<h2>Checkpointing</h2>
+<div class="col anim a1" style="gap:26px">
+<div class="lane"><p class="lname">Job 1</p><div class="flow" style="gap:6px; flex:1"><div style="width:720px; height:56px; border-radius:8px; background:#F2884E; display:flex; align-items:center; padding:0 18px; flex-shrink:0"><p class="codecap" style="color:#14181F">epochs 0–11</p></div><p class="chip pop d4" style="margin-left:14px">TIME LIMIT</p></div></div>
+<div class="lane"><p class="lname">Job 2</p><div class="flow" style="gap:6px; flex:1"><div style="width:726px; flex-shrink:0"></div><div class="fade d6" style="width:520px; height:56px; border-radius:8px; background:#5EA9E8; display:flex; align-items:center; padding:0 18px; flex-shrink:0"><p class="codecap" style="color:#14181F">resumes at epoch 12</p></div></div></div>
+</div>
+<div class="code anim a2">
+<p class="hot">if ckpt.exists():</p>
+<p class="ln">    state = torch.load(ckpt); model.load_state_dict(state["model"])</p>
+<p class="ln">    optim.load_state_dict(state["optim"]); start = state["epoch"] + 1</p>
+<p class="ln sp">for epoch in range(start, epochs):</p>
+<p class="ln">    train_one_epoch(model, optim, loader)</p>
+<p class="hot">    torch.save({"model": model.state_dict(), "optim": optim.state_dict(), "epoch": epoch}, ckpt)</p>
+</div>
+<div class="chrome">
+<p class="brand">Simulation and Data Lab Digital Patient<span>Getting Started with HPC &middot; Richard Polzin</span></p>
+<p class="where">Running jobs<span>56 / 68</span></p>
+</div>
+<div class="prog"><div style="width:82.4%"></div></div>
+<aside>Jobs end early from time limits, node failures or maintenance. Save model and optimizer state every epoch; a resubmitted job continues from the last one. Most training frameworks have this built in.</aside>
+</section>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Presenter · Getting Started with HPC in Medical Research</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>
+/* First thing on the page: catch anything the module throws and put it on
+   screen. A presenter that fails silently has cost us six rounds. */
+window.__errs = [];
+function __showErr(txt) {
+  window.__errs.push(txt);
+  var box = document.getElementById('errbox');
+  if (!box) {
+    box = document.createElement('div');
+    box.id = 'errbox';
+    box.style.cssText = 'position:fixed;inset:0;z-index:99;background:#2A1512;color:#FFD9D2;'
+      + 'font:15px/1.6 ui-monospace,Menlo,monospace;padding:28px;overflow:auto;white-space:pre-wrap';
+    (document.body || document.documentElement).appendChild(box);
+  }
+  box.textContent = 'PRESENTER SCRIPT ERROR\n\n' + window.__errs.join('\n\n');
+}
+addEventListener('error', function (e) {
+  __showErr((e.message || 'error') + '\n  at ' + (e.filename || '?') + ':' + (e.lineno || '?'));
+});
+addEventListener('unhandledrejection', function (e) {
+  __showErr('unhandled rejection: ' + (e.reason && (e.reason.stack || e.reason.message) || e.reason));
+});
+</script>
+<link rel="stylesheet" href="presenter.css?v=10">
+</head>
+<body>
+<header>
+  <div id="pos">—</div>
+  <div id="title">—</div>
+  <div id="clock">--:--</div>
+</header>
+
+<main>
+  <section id="left">
+    <div id="cues"></div>
+    <details id="full">
+      <summary>Full note</summary>
+      <p id="full-body"></p>
+    </details>
+  </section>
+
+  <aside id="right">
+    <div class="pane">
+      <p class="plabel">Now</p>
+      <div class="frame"><iframe id="now" title="Current slide"></iframe></div>
+    </div>
+    <div class="pane">
+      <p class="plabel">Next <span id="next-title"></span></p>
+      <div class="frame"><iframe id="next" title="Next slide"></iframe></div>
+      <ul id="next-cues"></ul>
+    </div>
+  </aside>
+</main>
+
+<footer>
+  <div id="timer">0:00</div>
+  <div id="tkeys"><span id="pbuild"></span> space start / pause &middot; R reset &middot; &larr; &rarr; move the deck</div>
+  <div id="steps">—</div>
+</footer>
+
+<div id="offline" hidden><div><p class="big"><strong id="headline">Not connected to the deck.</strong></p><p id="why"></p><p class="fix">Reload the deck window with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> (it may be running a cached script), then press <kbd>P</kbd> there again. The deck must be open in this same browser.</p></div></div>
+<script src="presenter.js?v=10" type="module"></script>
+<script>
+/* Inline on purpose: this travels with the page, so it cannot be served from
+ * a cache that is older than the page itself. If the module above is stale or
+ * failed, this still says why we are not connected. */
+setTimeout(function () {
+  var box = document.getElementById('offline');
+  var why = document.getElementById('why');
+  if (!box || box.hidden) return;                 // connected, nothing to say
+  var op;
+  try {
+    var o = window.opener;
+    if (!o) op = 'NO OPENER (presenter was not opened by the deck)';
+    else if (o.closed) op = 'OPENER CLOSED';
+    else if (typeof o.__deckState !== 'function') op = 'OPENER IS AN OLD DECK SCRIPT';
+    else op = 'opener ok but it returned no state';
+  } catch (e) { op = 'OPENER BLOCKED (' + e.name + ')'; }
+  var st;
+  try { st = localStorage.getItem('vcfr-state') ? 'storage has state' : 'STORAGE EMPTY'; }
+  catch (e) { st = 'STORAGE BLOCKED (' + e.name + ')'; }
+  var line = op + '  ·  ' + st + '  ·  page b10, script b' + (window.__PBUILD || '?');
+  var h = document.getElementById('headline');
+  if (h) h.textContent = line;
+  if (why) why.textContent = line;
+  document.title = line;
+  console.warn('[presenter]', line);
+}, 3000);
+</script>
+</body>
+</html>

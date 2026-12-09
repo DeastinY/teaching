@@ -1,0 +1,20 @@
+<section id="permissions" class="content top" data-transition="fade">
+<h2>Permissions</h2>
+<div class="parts anim a1" style="gap:14px"><div class="part"><p class="tok ">d</p><p class="lab">type</p></div><div class="part"><p class="tok o">rwx</p><p class="lab">owner</p></div><div class="part"><p class="tok b">r-x</p><p class="lab">group</p></div><div class="part"><p class="tok ">---</p><p class="lab">others</p></div><div class="part" style="margin-left:28px"><p class="tok">ab123456  rwth1234  cohort/</p><p class="lab">owner · group · name</p></div></div>
+<div class="row anim a2" style="gap:24px">
+<div class="vbox" style="flex:1"><p class="nm">r</p><p class="sub">read · list a folder</p></div>
+<div class="vbox" style="flex:1"><p class="nm">w</p><p class="sub">change · add or delete in a folder</p></div>
+<div class="vbox" style="flex:1"><p class="nm">x</p><p class="sub">run · enter a folder</p></div>
+</div>
+<div class="term fragment">
+<p class="cmt"># project group may read, nobody else may</p>
+<p class="cmd"><span class="pr">$</span> chgrp -R rwth1234 $HPCWORK/icu-forecast</p>
+<p class="cmd"><span class="pr">$</span> chmod -R g+rX,o-rwx $HPCWORK/icu-forecast</p>
+</div>
+<div class="chrome">
+<p class="brand">Simulation and Data Lab Digital Patient<span>Getting Started with HPC &middot; Richard Polzin</span></p>
+<p class="where">Command line<span>25 / 68</span></p>
+</div>
+<div class="prog"><div style="width:36.8%"></div></div>
+<aside>Check ls -l on project folders and close them with o-rwx. Capital X gives the group entry to folders without making data files executable. The group name is a placeholder; each project has one.</aside>
+</section>
