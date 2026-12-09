@@ -19,6 +19,7 @@
     "problem",
     "anatomy",
     "claix",
+    "darmstadt",
     "scaling",
     "memory",
     "workloads",
@@ -30,6 +31,7 @@
     "ssh-config",
     "ssh-keys",
     "vscode",
+    "vscode-steps",
     "part-3",
     "prompt",
     "navigate",
@@ -83,7 +85,7 @@
   ],
   "sections": {
     "s1": {
-      "description": "Why a cluster, the two CLAIX clusters, medical workloads, and how NHR users get access.",
+      "description": "Why a cluster, the resources at RWTH Aachen and TU Darmstadt, medical workloads, and how NHR users get access.",
       "start": "cover"
     },
     "s2": {

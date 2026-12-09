@@ -15,8 +15,13 @@
   "Login node is shared"
  ],
  "claix": [
-  "Two clusters, shared storage",
+  "RWTH: two clusters, shared storage",
   "NHR: both · RWTH Small: 2023 only"
+ ],
+ "darmstadt": [
+  "Second NHR4CES site",
+  "TU-ID or guest TU-ID",
+  "Examples stay on CLAIX"
  ],
  "access": [
   "Project first, then RegApp invitation",
@@ -49,6 +54,10 @@
  "vscode": [
   "showLoginTerminal for 2FA",
   "Runs on the login node"
+ ],
+ "vscode-steps": [
+  "Install, connect, 2FA, connected",
+  "showLoginTerminal for the 2FA prompt"
  ],
  "part-3": [
   "~30 min"
@@ -246,9 +255,10 @@
   "Only ICU is followed through"
  ],
  "scaling": [
-  "1 run: laptop wins",
-  "2+ runs: cluster wins",
-  "ICU: 45 h vs 3.5 h"
+  "Week 1: 2 days of setup, workstation first",
+  "Sunday: 56 vs 510 runs",
+  "Click: 1,500 runs, 187 vs 17 days",
+  "Click: 20 Mio core-h, laptop since 1741"
  ],
  "memory": [
   "Data that does not fit",
