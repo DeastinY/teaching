@@ -34,7 +34,7 @@ const el = {
   jumpN: document.getElementById('jump-n'),
 };
 
-/** @type {{id:string, slot:HTMLElement, section:HTMLElement, frags:HTMLElement[], notes:string, transition:string}[]} */
+/** @type {{id:string, slot:HTMLElement, section:HTMLElement, frags:HTMLElement[][], notes:string, transition:string}[]} */
 const slides = [];
 let cur = 0;        // slide index
 let step = 0;       // how many fragments are revealed on the current slide
@@ -43,7 +43,7 @@ let step = 0;       // how many fragments are revealed on the current slide
  * this window owns the position and announces it, and echoes back arrow keys
  * sent from over there. ?preview=1 strips the chrome so the same page can be
  * used as a thumbnail inside it. */
-const BUILD = 10;                       // bump when present.js changes materially
+const BUILD = 12;                       // bump when present.js changes materially
 const PREVIEW = new URLSearchParams(location.search).has('preview');
 if (PREVIEW) document.body.classList.add('preview');
 const bus = 'BroadcastChannel' in window ? new BroadcastChannel('hpcmr-deck') : null;
@@ -92,7 +92,7 @@ async function load() {
       id,
       slot,
       section,
-      frags: [...section.querySelectorAll('.fragment')],
+      frags: groupFragments(section),
       notes: aside ? aside.textContent.trim() : '',
       transition: section.dataset.transition || 'fade',
     });
@@ -202,13 +202,36 @@ function runTransition(from, to, forward) {
   }, TRANSITION_MS + 20);
 }
 
-/** Re-run the deck's own .anim keyframes, which otherwise only play on load. */
+/** Re-run the slide's CSS animations, which otherwise only play once, on load,
+ * while the slide is still hidden. Every animation restarts from its start:
+ * arrivals (.anim), drawn lines, staggered bars, and the looping ones. */
 function replayArrival(slide) {
+  const running = slide.section.getAnimations
+    ? slide.section.getAnimations({ subtree: true }) : [];
+  if (running.length) {
+    running.forEach(a => { a.currentTime = 0; a.play(); });
+    return;
+  }
   slide.section.querySelectorAll('.anim').forEach(node => {
     node.style.animation = 'none';
     void node.offsetWidth;
     node.style.animation = '';
   });
+}
+
+/** One click per step. Fragments that share a data-fragment-index form one
+ * step and appear together, so a code block and the note beside it arrive on
+ * the same click; any other fragment is a step of its own, in document order. */
+function groupFragments(section) {
+  const steps = [];
+  const byIndex = new Map();
+  section.querySelectorAll('.fragment').forEach(f => {
+    const key = f.dataset.fragmentIndex;
+    if (key === undefined) { steps.push([f]); return; }
+    if (!byIndex.has(key)) { byIndex.set(key, []); steps.push(byIndex.get(key)); }
+    byIndex.get(key).push(f);
+  });
+  return steps;
 }
 
 /* `instant` is for a slide change. Without it, arriving on a slide that was
@@ -217,7 +240,8 @@ function replayArrival(slide) {
  * transition for one frame makes the new slide arrive already at its step. */
 function applyFragments(slide, n, instant) {
   if (instant) slide.section.classList.add('no-fx');
-  slide.frags.forEach((f, idx) => f.classList.toggle('visible', idx < n));
+  slide.frags.forEach((group, idx) =>
+    group.forEach(f => f.classList.toggle('visible', idx < n)));
   if (instant) {
     void slide.section.offsetWidth;
     slide.section.classList.remove('no-fx');

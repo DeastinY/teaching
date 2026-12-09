@@ -1,26 +1,10 @@
-<section id="files" class="content top big" data-transition="fade">
+<section id="files" class="content top" data-transition="fade">
 <h2>Working with Files</h2>
-<div class="rowt" style="gap:40px">
-<table class="tbl anim a1" style="width:980px">
-<tr><th style="width:52%">Command</th><th>Does</th></tr>
-<tr><td class="mono">mkdir -p runs/fold0</td><td>Make folders</td></tr>
-<tr><td class="mono">cp -r src/ backup/</td><td>Copy</td></tr>
-<tr><td class="mono">mv old.csv new.csv</td><td>Move or rename</td></tr>
-<tr><td class="mono">rm file · rm -r dir/</td><td>Delete</td></tr>
-<tr><td class="mono">ls *.csv</td><td>All .csv files</td></tr>
-<tr><td class="mono">ls fold?.log</td><td>One character</td></tr>
-</table>
-<div class="vbox hot anim a2" style="flex:1; padding:34px; gap:14px">
-<p class="nm" style="font-size:44px">rm</p>
-<p class="sub">No bin, no undo. Nothing on $HPCWORK can be restored.</p>
-<p class="mono">ls *.tmp   # check first</p>
-<p class="mono">rm *.tmp</p>
-</div>
-</div>
+<div class="sh"><div class="shl anim a1"></div><div class="sht anim a2"></div><div class="shs0 anim a2"><div class="state"><p class="tr b" style="top:28px">~/icu-forecast/</p><p class="tr " style="top:80px">├── data.csv</p><p class="tr " style="top:132px">├── notes.tmp</p><p class="tr " style="top:184px">└── train.py</p></div></div><div class="shs fragment"><p class="tc" style="left:790px; top:28px"><span class="cwd">~/icu-forecast</span> <span class="pr">$</span> mkdir -p runs/fold0</p><p class="tcm" style="left:820px; top:74px"># make folders, parents too</p><div class="state"><p class="tr b" style="top:28px">~/icu-forecast/</p><p class="tr " style="top:80px">├── data.csv</p><p class="tr " style="top:132px">├── notes.tmp</p><p class="tr new" style="top:184px">├── runs/</p><p class="tr new" style="top:236px">│   └── fold0/</p><p class="tr " style="top:288px">└── train.py</p></div></div><div class="shs fragment"><p class="tc" style="left:790px; top:120px"><span class="cwd">~/icu-forecast</span> <span class="pr">$</span> cp train.py runs/fold0/</p><p class="tcm" style="left:820px; top:166px"># copy · cp -r for folders</p><div class="state"><p class="tr b" style="top:28px">~/icu-forecast/</p><p class="tr " style="top:80px">├── data.csv</p><p class="tr " style="top:132px">├── notes.tmp</p><p class="tr " style="top:184px">├── runs/</p><p class="tr " style="top:236px">│   └── fold0/</p><p class="tr new" style="top:288px">│       └── train.py</p><p class="tr " style="top:340px">└── train.py</p></div></div><div class="shs fragment"><p class="tc" style="left:790px; top:212px"><span class="cwd">~/icu-forecast</span> <span class="pr">$</span> mv data.csv cohort.csv</p><p class="tcm" style="left:820px; top:258px"># move or rename</p><div class="state"><p class="tr b" style="top:28px">~/icu-forecast/</p><p class="tr chg" style="top:80px">├── cohort.csv</p><p class="tr " style="top:132px">├── notes.tmp</p><p class="tr " style="top:184px">├── runs/</p><p class="tr " style="top:236px">│   └── fold0/</p><p class="tr " style="top:288px">│       └── train.py</p><p class="tr " style="top:340px">└── train.py</p></div></div><div class="shs fragment"><p class="tc" style="left:790px; top:304px"><span class="cwd">~/icu-forecast</span> <span class="pr">$</span> ls *.csv</p><p class="to" style="left:820px; top:350px">cohort.csv</p><p class="tcm" style="left:820px; top:396px"># * any characters · ? exactly one</p><div class="state"><p class="tr b" style="top:28px">~/icu-forecast/</p><p class="tr hit" style="top:80px">├── cohort.csv</p><p class="tr " style="top:132px">├── notes.tmp</p><p class="tr " style="top:184px">├── runs/</p><p class="tr " style="top:236px">│   └── fold0/</p><p class="tr " style="top:288px">│       └── train.py</p><p class="tr " style="top:340px">└── train.py</p></div></div><div class="shs fragment"><p class="tc" style="left:790px; top:442px"><span class="cwd">~/icu-forecast</span> <span class="pr">$</span> rm notes.tmp</p><p class="tcm" style="left:820px; top:488px"># delete · rm -r for folders</p><div class="state"><p class="tr b" style="top:28px">~/icu-forecast/</p><p class="tr " style="top:80px">├── cohort.csv</p><p class="tr gone" style="top:132px">├── notes.tmp</p><p class="tr " style="top:184px">├── runs/</p><p class="tr " style="top:236px">│   └── fold0/</p><p class="tr " style="top:288px">│       └── train.py</p><p class="tr " style="top:340px">└── train.py</p></div><div class="rmwarn"><p class="nm">No bin, no undo</p><p class="sub">Nothing on $HPCWORK can be restored. Run ls with the same pattern first.</p></div></div></div>
 <div class="chrome">
 <p class="brand">Simulation and Data Lab Digital Patient<span>Getting Started with HPC &middot; Richard Polzin</span></p>
-<p class="where">Command line<span>20 / 66</span></p>
+<p class="where">Command line<span>22 / 68</span></p>
 </div>
-<div class="prog"><div style="width:30.3%"></div></div>
-<aside>Before rm with a wildcard, run ls with the same wildcard. Quote patterns passed to find, for example find . -name "*.parquet".</aside>
+<div class="prog"><div style="width:32.4%"></div></div>
+<aside>Each click runs one command; the folder on the left shows what it did. mkdir -p makes a folder and any missing parents. cp copies, cp -r whole folders. mv moves or renames. Wildcards: * matches any characters, ? exactly one; quote patterns passed to find, for example find . -name "*.parquet". rm deletes for good: there is no bin, and nothing on $HPCWORK can be restored, so run ls with the same wildcard first.</aside>
 </section>

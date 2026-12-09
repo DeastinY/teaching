@@ -19,8 +19,8 @@
 </div>
 <div class="chrome">
 <p class="brand">Simulation and Data Lab Digital Patient<span>Getting Started with HPC &middot; Richard Polzin</span></p>
-<p class="where">Running jobs<span>43 / 66</span></p>
+<p class="where">Running jobs<span>45 / 68</span></p>
 </div>
-<div class="prog"><div style="width:65.2%"></div></div>
+<div class="prog"><div style="width:66.2%"></div></div>
 <aside>Example: a 3D segmentation model on CT scans, too slow on one GPU. The CLAIX-2025 nodes link their four H100s with NVLink, which helps exactly this kind of job. The ICU model fits on one GPU, so for it arrays come first. Multi-GPU training needs DistributedDataParallel or a framework that wraps it; four GPUs give somewhat less than four times the speed. A whole-node job waits for a whole node to be free.</aside>
 </section>

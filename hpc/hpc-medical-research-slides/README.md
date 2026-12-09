@@ -29,17 +29,21 @@ can be open on the same site without talking to each other.
 
 ## Structure
 
-66 slides for an NHR audience, one running example throughout: a forecasting
+68 slides for an NHR audience, one running example throughout: a forecasting
 model trained on ICU time series, 5 folds × 3 seeds, sized as an NHR Starter
 project. Each part opens with a light divider.
 
-1. **Why a cluster** — the running example, architecture, CLAIX-2023 and
-   CLAIX-2025, time to results, memory per machine, medical workloads, access
+1. **Why a cluster** — the running example, architecture, the resources at RWTH Aachen
+   (CLAIX-2023, CLAIX-2025) and TU Darmstadt (Lichtenberg II), effort and
+   payoff on a timeline (a week, a year, 285 years), memory from Apollo 11 to
+   many nodes, medical workloads, access
    for NHR users (JARDS → RegApp invitation → NHR login → HPC service → member add)
-2. **Getting in** — the account in the RegApp, logging in with 2FA, login nodes
-   on both clusters, ssh config (with connection sharing as a personal tip),
-   RegApp SSH keys, VS Code Remote (showLoginTerminal for 2FA)
-3. **The command line** — a survival kit
+2. **Getting in** — the account in the RegApp, logging in with 2FA, the four kinds of
+   login node, ssh config (with connection sharing as a personal tip),
+   RegApp SSH keys, VS Code Remote and a drawn step-by-step walkthrough
+   (showLoginTerminal for 2FA)
+3. **The command line** — a survival kit; navigating and working with files
+   run one command per click with the effect shown beside it
 4. **Data and software** — file systems, layout, small files, transfer, groups,
    modules and Python environments per cluster
 5. **Running jobs** — SLURM, choosing a cluster, job scripts on c25ms/c25g,
@@ -52,6 +56,14 @@ project. Each part opens with a light divider.
 Then cheat sheet, summary, questions with feedback and website QR codes.
 
 `project/cues.json` holds short cues per slide for the local presenter view.
+
+QR codes in `project/assets/qr-*.svg` link to the RegApp, the Lichtenberg pages,
+perfmon, JupyterHub, JARDS, the NHR template, the Remote - SSH docs and the IT
+Center file-systems page. They were generated with a small encoder and checked
+by decoding them in the browser; regenerate them if a link changes.
+
+The present.js replays every CSS animation on a slide each time it is entered,
+not only the .anim arrivals, so animated diagrams start over on each visit.
 
 ## Check before each run
 
