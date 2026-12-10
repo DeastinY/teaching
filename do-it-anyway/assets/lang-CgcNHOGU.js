@@ -1,0 +1,1 @@
+var e=`doitanyway:lang`;function t(){try{let t=localStorage.getItem(e);return t===`en`||t===`de`?t:``}catch{return``}}var n=t();typeof location<`u`&&/\/(worksheet|arbeitsblatt)\/?$|\/blog(\/|$)/.test(location.pathname);var r=e=>`/do-it-anyway/`+(e===`de`?`de/`:``);function i(t){try{t?localStorage.setItem(e,t):localStorage.removeItem(e)}catch{}}export{n,i as r,r as t};

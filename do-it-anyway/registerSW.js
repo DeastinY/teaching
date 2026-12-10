@@ -1,0 +1,1 @@
+if('serviceWorker' in navigator) {window.addEventListener('load', () => {navigator.serviceWorker.register('/do-it-anyway/sw.js', { scope: '/do-it-anyway/' })})}
