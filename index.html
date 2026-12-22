@@ -437,6 +437,13 @@
            margin:clamp(2.4rem,5vh,3.6rem) 0 0; }
   .skills article h3{ font-size:clamp(1.05rem,1rem + .3vw,1.28rem); font-weight:500; margin:0 0 .45rem; }
   .skills article p{ margin:0 0 .55rem; color:var(--ink-2); font-size:.97rem; max-width:38ch; }
+  .consult-lead{ margin:0 0 clamp(1.6rem,3vw,2.6rem); color:var(--ink-2); font-size:clamp(1.02rem,.98rem + .3vw,1.28rem); max-width:56ch; }
+  .consult-contact{ display:flex; flex-wrap:wrap; gap:.6rem; margin:1.2rem 0 0; }
+  .consult-contact a{ padding:.6rem 1.1rem; border:1px solid var(--line); border-radius:99px; text-decoration:none; color:var(--ink); font-size:.95rem; background:var(--bg); }
+  .consult-contact a:hover{ border-color:var(--accent); color:var(--accent); }
+  .consult-contact a.primary{ background:var(--ink); border-color:var(--ink); color:var(--bg); }
+  .consult-contact a.primary:hover{ background:var(--accent); border-color:var(--accent); color:var(--bg); }
+  .consult-how{ margin:clamp(1.6rem,3vw,2.6rem) 0 0; color:var(--ink); font-weight:500; max-width:56ch; }
   .skills .ev{ margin:0; font-size:.83rem; color:var(--ink-3); }
   .skills .ev a{ color:var(--ink-3); text-decoration:none; border-bottom:1px solid var(--line); }
   .skills .ev a:hover{ color:var(--accent); border-color:var(--accent); }
@@ -480,6 +487,7 @@
     <a class="home" href="#top">Richard Polzin</a>
     <ul>
       <li><a href="#open">Open to work</a></li>
+      <li><a href="#consulting">Consulting</a></li>
       <li><a href="#papers">Papers</a></li>
       <li><a href="#talks">Talks</a></li>
       <li><a href="#workshops">Workshops</a></li>
@@ -638,6 +646,35 @@
         <p class="ev">See: <a href="#workshops">the workshops below</a>, PAML at the RWTH International Academy</p>
       </article>
     </div>
+  </div>
+</section>
+
+<section id="consulting">
+  <div class="shell">
+    <div class="head rise"><h2>Consulting</h2><span class="rule"></span></div>
+    <p class="consult-lead rise">Next to my research job I take on a few consulting days a year. What I offer is a second opinion: you have a plan for an AI project, an offer from a vendor or a pilot with good-looking numbers, and you want someone from outside to look at it before you spend more money. I only review, I don't build the thing afterwards.</p>
+    <div class="skills">
+      <article class="rise">
+        <h3>Reviewing a plan</h3>
+        <p>Can a model solve this problem at all? Is the data there, and how would you know it worked? I go through the plan with you and write down what I would change, starting with what is most likely to go wrong.</p>
+      </article>
+      <article class="rise">
+        <h3>Reading a vendor's offer</h3>
+        <p>You got an offer from an agency or a software company. I read it and tell you what it really promises, what it leaves out and what I would ask them before signing.</p>
+      </article>
+      <article class="rise">
+        <h3>Checking a model or pilot</h3>
+        <p>The pilot reports 95 % accuracy. I look at how that was measured. In my own work the usual problems were information leaking from the future, a baseline that was too weak, and test data that looked nothing like real use.</p>
+        <p class="ev">See: <a href="#papers">my papers on ICU prediction</a></p>
+      </article>
+      <article class="rise">
+        <h3>LLMs in your organisation</h3>
+        <p>Which model fits the task, how to test it on your own documents, and whether it should run on your own hardware because the data can't leave the building.</p>
+        <p class="ev">See: <a href="azurellm/">LLMs at CCLS</a></p>
+      </article>
+    </div>
+    <p class="consult-how rise">If that sounds useful, write me a few lines about what you are planning. We talk for half an hour first, and after that I send you a short proposal. I also run workshops for teams.</p>
+    <p class="consult-contact rise"><a class="primary" href="mailto:richard.polzin@posteo.de?subject=Consulting">Write me an email</a><a href="https://signal.me/#eu/Lap7ZFK-xjpQbNY1eeTPpWOEQ_UPCA6zLsA0XzUoX0f7VOnZqrpB2bR3tXfJVOqD">Message me on Signal</a><a href="https://www.linkedin.com/in/richard-polzin">LinkedIn</a></p>
   </div>
 </section>
 
